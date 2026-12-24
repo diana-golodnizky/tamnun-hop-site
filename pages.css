@@ -26,8 +26,10 @@
 .pg h1{font-size:var(--h1);font-weight:400;line-height:1;letter-spacing:-.05em;color:var(--ink);text-wrap:balance}
 .pg h2{font-size:var(--h2);font-weight:400;line-height:1.05;letter-spacing:-.045em;color:inherit;max-width:none;text-wrap:initial}
 .pg-crumb{font-size:14px;font-weight:400;line-height:19px;color:var(--copy);white-space:pre-wrap}
-.pg-crumb a{transition:color .2s ease}
-.pg-crumb a:hover{color:var(--ink)}
+/* the menu's hover: brand colour on a soft blue ground, no underline and no layout shift */
+.pg-crumb a{margin:-4px -8px;padding:4px 8px;border-radius:6px;transition:color .45s var(--ease),background-color .45s var(--ease)}
+.pg-crumb a:focus-visible{color:#087d9f;background:#30b4e821}
+@media(hover:hover){.pg-crumb a:hover{color:#087d9f;background:#30b4e821}}
 .pg-dark{background:radial-gradient(78.9% 78.9% at 92% 8%,#30b4e847,#30b4e800),radial-gradient(78.4% 76.3% at 3% 92%,#ff9c3636,#ff9c3600),var(--dark);color:#fff}
 
 /* Icons and buttons. The roll itself is the home page's .boa-action. */
@@ -112,15 +114,16 @@
 .pg-window::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .pg-num{position:absolute;top:24px;right:22px;display:flex;align-items:center;justify-content:flex-start;gap:3px;width:64px;height:38px;padding:0 0 1px 20px;border-radius:5px;background:#080f16a8;font-size:17px;font-weight:500;line-height:22px;letter-spacing:-.009em;direction:ltr}
 .pg-num i{font-style:normal;color:#f7a14b}
-.pg-window-copy{position:absolute;right:30px;bottom:9px;left:78px;display:flex;flex-direction:column}
+.pg-window-copy{position:absolute;right:30px;bottom:34px;left:78px;display:flex;flex-direction:column}
 .pg-window-copy small{white-space:pre-wrap;font-size:23px;font-weight:400;line-height:31px;letter-spacing:-.009em}
 .pg-window-copy h2{margin-top:1px;font-size:clamp(38px,3.8889vw,68px);line-height:1.1;white-space:nowrap}
 .pg-window-copy p{width:297px;max-width:100%;min-height:54px;margin-top:17px;font-size:18px;font-weight:400;line-height:27px;letter-spacing:-.009em;opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.pg-window .pg-tile{position:absolute;left:16px;bottom:21px;border-radius:6px}
+.pg-window .pg-tile{position:absolute;left:16px;bottom:38px;border-radius:6px;transition:background-color .45s var(--ease)}
 .pg-window:is(:focus-visible,.is-active) p{opacity:1;transform:none}
 .pg-window:is(:focus-visible,.is-active)::after{transform:none}
+.pg-window:focus-visible .pg-tile{background:#68cbef}
 .pg-window:focus-visible{outline-offset:-6px}
-@media(hover:hover){.pg-window:hover p{opacity:1;transform:none}.pg-window:hover::after{transform:none}.pg-window:hover>img{scale:1.065}}
+@media(hover:hover){.pg-window:hover p{opacity:1;transform:none}.pg-window:hover::after{transform:none}.pg-window:hover>img{scale:1.065}.pg-window:hover .pg-tile{background:#68cbef}}
 @media(hover:none){.pg-window-copy p{opacity:1;transform:none}.pg-window::after{transform:none}}
 
 /* Four facts on white. */
@@ -149,6 +152,18 @@
 .pg-step p{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:16px;line-height:1.6;color:#f7fbffd9}
 .pg-step p svg{flex:none;width:22px;height:22px}
 @media(hover:hover){.pg-step:hover{background:#ffffff17;border-color:#30b4e8cc}}
+/* The process section of the home page: the picture and the heading stay, the cards pile up on one another. engineering-scroll.js sets the depth. */
+@media(min-width:1001px) and (min-height:601px) and (prefers-reduced-motion:no-preference){
+ .pg-place[data-stack]{overflow:clip}
+ .pg-place[data-stack] figure{position:sticky;top:112px;align-self:start;height:calc(100svh - 152px);min-height:460px;max-height:774px}
+ /* the heading's bottom margin holds the last card, so heading and cards let go together */
+ [data-stack] .pg-stack-head{position:sticky;top:124px;margin-bottom:215px}
+ [data-stack] .pg-steps{display:block;margin-top:-171px}
+ [data-stack] .pg-steps::after{content:"";display:block;height:18vh}
+ [data-stack] .pg-step{--card-depth:0;position:sticky;top:calc(168px + var(--stack-head,210px) + var(--card-index)*14px);z-index:calc(var(--card-index) + 1);transform:scale(calc(1 - var(--card-depth)*.035));transform-origin:center top;opacity:calc(1 - var(--card-depth)*.22);filter:blur(calc(var(--card-depth)*3px));will-change:transform,filter}
+ /* the gap is a top margin: a bottom one would make the card let go early */
+ [data-stack] .pg-step+.pg-step{margin-top:42vh;background:#14222df0}
+}
 .pg-models{margin-top:28px}
 .pg-models>span{display:block;font-size:14px;font-weight:500;line-height:21px;color:var(--on-dark)}
 .pg-models ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}
