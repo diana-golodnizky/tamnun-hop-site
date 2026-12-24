@@ -404,7 +404,7 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
 .pg-clients .pg-hero-photo>div{position:absolute;z-index:1;right:64px;bottom:176px;color:#fff}
 .pg-clients .pg-hero-photo h2{font-size:clamp(32px,3.0556vw,58px);line-height:1.15;letter-spacing:-.04em}
 .pg-clients .pg-hero-photo p{margin-top:8px;font-size:18px;line-height:1.55;letter-spacing:-.01em}
-/* A still grid of eight: every two seconds four logos, in a zigzag, fade into the other four (pages.js) */
+/* A still grid of eight: every few seconds four logos, in a zigzag, fade into the other four (pages.js) */
 .pg-logos{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:-140px 64px 0;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 16px 40px #080f171f;overflow:hidden}
 .pg-logos li{display:grid;place-items:center;height:149px;padding-inline:14px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 -1px -1px}
 .pg-logos li>*{grid-area:1/1}
