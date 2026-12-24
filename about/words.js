@@ -45,6 +45,7 @@ function prepare(beat){
  }
  const list=root.querySelectorAll('li .l>span');if(list.length)beat.parts.push([[...list],rioMotion.lines]);
  const facts=root.querySelectorAll('dl>div');if(facts.length)beat.parts.push([[...facts],{...rioMotion.rise,stagger:.125}]);
+ const logos=root.querySelectorAll('.partner-box img');if(logos.length)beat.parts.push([[...logos],{...rioMotion.fade,stagger:.05,delay:.2}]);
  const actions=root.querySelectorAll('.acts>*');if(actions.length)beat.parts.push([[...actions],{...rioMotion.rise,delay:.35,stagger:.125,clearProps:'transform,opacity'}]);
  root.style.transform=shift;
 }
