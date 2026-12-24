@@ -1,0 +1,3 @@
+# Draft for client review: keep out of search engines. Delete this rule when the official site goes live.
+/*
+  X-Robots-Tag: noindex
