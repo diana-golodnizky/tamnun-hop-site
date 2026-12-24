@@ -1,5 +1,5 @@
 // Landing-page reference: stationary labels and a 450ms icon exit/re-entry.
-const actionSelector='button,a.button,a.text-link,.sticky-contact>a,.back-top,a:has(svg.brand-social-icon),.contact-direct-links>a';
+const actionSelector='button,a.button,a.text-link,.sticky-contact>a,.back-top,a:has(svg.brand-social-icon),.contact-direct-links>a,[data-boa]';
 function sizeWindow(window){
  const svg=window.querySelector('svg:not(.boa-icon-copy)');if(!svg)return;
  const style=getComputedStyle(svg);
@@ -12,7 +12,7 @@ function enhanceAction(action){
  if(action.matches('.contact-direct-links>a'))action.classList.add('contact-action');
  action.classList.add('boa-action');
  for(const svg of action.querySelectorAll('svg')){
-  if(svg.closest('.boa-icon-window'))continue;
+  if(svg.closest('.boa-icon-window,.pg-empty'))continue;
   const style=getComputedStyle(svg),window=document.createElement('span');
   window.className='boa-icon-window';window.setAttribute('aria-hidden','true');
   window.style.setProperty('--boa-icon-width',style.width);

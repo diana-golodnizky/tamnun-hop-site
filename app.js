@@ -6,9 +6,9 @@ let cancelHeroScroll=()=>{};
 function returnToHero(event){
  event.preventDefault();
  cancelHeroScroll();
- const hero=$('#hero');
- const target=()=>hero.getBoundingClientRect().top+window.scrollY;
- history.replaceState(history.state,'','#hero');
+ const hero=$('#hero'); // inner pages have no hero section and return to the top
+ const target=()=>hero?hero.getBoundingClientRect().top+window.scrollY:0;
+ if(hero)history.replaceState(history.state,'','#hero');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.scrollTo({top:target(),behavior:'instant'});return;}
  // ScrollTrigger refreshes during chapter changes interrupt native smooth scroll.
  // Drive this return explicitly so it reaches the hero through every chapter.
@@ -26,12 +26,12 @@ function returnToHero(event){
  frame=requestAnimationFrame(step);
 }
 backTop.addEventListener('click',returnToHero);
-document.querySelector('[data-home-link]').addEventListener('click',returnToHero);
+document.querySelector('[data-home-link]')?.addEventListener('click',returnToHero);
 let scrollFrame=false;
 function updateScroll(){if(scrollFrame)return;scrollFrame=true;requestAnimationFrame(()=>{const y=scrollY,showBackTop=y>650;header.classList.toggle('scrolled',y>12);backTop.classList.toggle('visible',showBackTop);backTop.setAttribute('aria-hidden',String(!showBackTop));backTop.tabIndex=showBackTop?0:-1;scrollFrame=false})}
 addEventListener('scroll',updateScroll,{passive:true});updateScroll();
 const triggers=[...document.querySelectorAll('.nav-trigger')],panels=[...document.querySelectorAll('.mega-panel')],mobile=matchMedia('(max-width: 1100px)');
-document.querySelector('[data-open-products]').addEventListener('click',()=>{
+document.querySelector('[data-open-products]')?.addEventListener('click',()=>{
  const productsTrigger=document.querySelector('[aria-controls="mega-products"].nav-trigger');
  if(productsTrigger.getAttribute('aria-expanded')!=='true')productsTrigger.click();
  document.querySelector('#mega-products .official-group-title').focus({preventScroll:true});
