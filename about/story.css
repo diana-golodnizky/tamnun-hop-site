@@ -91,7 +91,8 @@ dt{font:300 25px/1.35 var(--show);letter-spacing:-.01em;margin-top:10px;max-widt
 .go{display:flex;align-items:center;gap:14px;height:47px;padding:5px 16px 5px 5px;border:0;border-radius:10px;background:#fffffff0;box-shadow:0 8px 30px #080f1626;color:var(--ink);font:500 15px/1 var(--mono);cursor:pointer}
 .go:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .go>span{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:7px;background:var(--cyan);overflow:hidden;transition:background-color .45s var(--ease)}
-.go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:down 2s cubic-bezier(.215,.61,.355,1) infinite}
+/* the arrow of the site's other buttons, turned down */
+.go svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:down 2s cubic-bezier(.215,.61,.355,1) infinite}
 @keyframes down{0%{transform:translateY(-32px)}35%,65%{transform:none}100%{transform:translateY(32px)}}
 @media(hover:hover){.go:hover>span{background:#68cbef}}
 body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
@@ -99,10 +100,10 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
 #veil{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:#080f168f}
 .intro h2{font-size:clamp(28px,2.4*var(--u),44px);line-height:1.2;letter-spacing:-.03em}
 .intro p{margin-top:12px;font-size:clamp(17px,1.25*var(--u),22px)}
-.intro .acts{margin-top:18px}
+.intro .acts{margin-top:24px}
 .intro.on .acts{pointer-events:auto}
-.intro .go{flex-direction:column;gap:14px;height:auto;padding:6px 12px;background:none;box-shadow:none;color:#fff;font-size:17px;font-weight:300}
-.intro .go>span{width:28px;height:32px;background:none!important}.intro .go svg{width:24px;height:24px;stroke-width:1.5}
+.intro .go{height:auto;padding:0;border-radius:8px;background:none;box-shadow:none}
+.intro .go>span{width:44px;height:44px;border-radius:8px}
 @media(max-width:879px) and (min-aspect-ratio:1/1){.hint em{display:none}.hint .go{padding:5px}}
 
 .end{justify-content:flex-end;padding-bottom:calc(5.5*var(--u))}.end h2{margin-bottom:calc(2.6*var(--u))}
@@ -124,7 +125,7 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .beat.beat p{position:static;width:auto;max-width:34em;font-size:max(17px,2.6vw);margin-top:14px}
  .hero h1{white-space:normal}.hero.beat h1{font-size:min(16.4vw,9vh)}.corner{bottom:82px;right:0;left:0;text-align:center}
  .hint{bottom:72px;left:0;right:0;justify-content:center;pointer-events:none}.hint .go{height:44px;pointer-events:auto}.hint .go>span{width:34px;height:34px}
- .intro.beat{justify-content:center;padding:70px 20px 80px}.intro.beat h2{font-size:30px;line-height:1.2}.intro.beat p{margin-top:10px;font-size:17px;text-wrap:balance}.intro.beat .acts{margin-top:16px}
+ .intro.beat{justify-content:center;padding:70px 20px 80px}.intro.beat h2{font-size:30px;line-height:1.2}.intro.beat p{margin-top:10px;font-size:17px;text-wrap:balance}.intro.beat .acts{margin-top:22px}
  .beat.year h2{font-size:8.3vw;white-space:nowrap}
  .steps.beat p{margin:0 0 10px}.steps ol{font-size:min(11vw,4.8vh);padding:0 0 6px}
  .top h2.big{font-size:12.6vw}.logo-strip{position:static;width:100vw;margin-top:10px}.logo-strip:before{display:none}
