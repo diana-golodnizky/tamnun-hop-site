@@ -70,7 +70,6 @@ async function loadAll(){let left=clips.slice();
 let W=0,H=0,D=1;
 function size(){D=Math.min(devicePixelRatio||1,narrow()?2:1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);shown=-1}
 addEventListener('resize',size);size();
-let mx=0,my=0,sx=0,sy=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}},{passive:true});
 // on phones the picture fills the top 64%; this says which part of the wide frame to centre there, per chapter
 const FOCUS=[.42,.5,.4,.38,.5,.42,.36,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
 // wide screens: [chapter, zoom, move right, move down] makes room for the words
@@ -99,7 +98,7 @@ function paint(p,ch,push){
       side=c=>Math.max(c[2],-(w*Math.max(cw/w,chh/h)*c[1]/cw-1)/2),
       // where words are laid on a wall, the frame moves over just enough for them to stay inside it
       onWall=Math.max(span(ch,3.06,3.34)*(1-span(ch,3.92,4)),span(ch,6.1,6.42)*(1-span(ch,6.92,7))),room=Math.min(0,cw*.965-(cw/2+(1822-960)*over*w/1920)),
-      right=onWall*onWall*(3-2*onWall)*room+mix(side(a),side(b),e)*cw-sx*cw*.012,down=mix(a[3],b[3],e)*chh-sy*chh*.012;
+      right=onWall*onWall*(3-2*onWall)*room+mix(side(a),side(b),e)*cw,down=mix(a[3],b[3],e)*chh;
     // normally the picture covers the window; standing back it fits inside. Between the two it moves in one straight glide
     const fit=Math.min(cw/w,chh/h)*(BACKUP.zoom+push*.5);
     const at=(size,full,shift,more)=>{const m=(size-full*over)/2;return mix(clamp(m+shift,2*m,0),(size-full*fit)/2+shift+more,back)},s=mix(over,fit,back);
@@ -149,7 +148,7 @@ const wordsReady=new Promise(r=>addEventListener('words-ready',r,{once:true}));
 Promise.race([Promise.all([matReady,wordsReady]),new Promise(r=>setTimeout(r,3000))]).then(()=>setTimeout(()=>ready=true,150));
 function words(ch){
   const i=Math.min(7,Math.floor(ch)),p=ch-i;
-  const push=still||narrow()?1:1+creep(ch%1),px=narrow()?0:-sx*1.2,py=narrow()?0:-sy*1.2;
+  const push=still||narrow()?1:1+creep(ch%1);
   for(const b of beats){const q=ch-b.i,[a,z]=b.r,on=a<0?ready&&q<z+.06&&q<1:q>=a&&q<z+.06&&q<=1,o=z>1?0:span(q,z,z+.07);
     if(on!==b.on){b.on=on;b.e.classList.toggle('on',on);b.e.dispatchEvent(new CustomEvent('beat',{detail:on}))}
     // the scrim and the cut-outs follow the words in and out
@@ -157,7 +156,7 @@ function words(ch){
     const seen=b.v>.004;if(seen!==b.seen){b.e.style.visibility=seen?'visible':'hidden';b.seen=seen}if(!seen)continue;
     b.e.style.opacity=b.on?1-o:Math.min(1-o,b.k);
     // the words are held by the same camera as the picture
-    if(!b.wall||narrow())b.e.style.transform=`translate(${px.toFixed(3)}vw,${py.toFixed(3)}vh) scale(${(push*(1-o*.1)).toFixed(4)})`}
+    if(!b.wall||narrow())b.e.style.transform=`scale(${(push*(1-o*.1)).toFixed(4)})`}
   $('.hint').style.opacity=$('#about').style.opacity=1-span(ch,.01,.07);
   shades.forEach((s,k)=>{let v=0;for(const b of beats)v=Math.max(v,b.v*SHADE[b.i][k]*(b.r[0]<0&&k===0?0:1));s.style.opacity=v});
   const e=span(p,.44,.8);if(i===3)$('#deg').textContent=Math.round(Math.max(0,Math.min(150,DEG(frameAt(ch)))))+'°';
@@ -170,7 +169,6 @@ const ANG=[[0,0],[.7,0],[1.3,18],[1.7,35],[2,55],[2.35,85],[2.7,105],[3,120],[3.
 function DEG(f){const c=clips.find(c=>c.name==='E');if(!c)return 0;const t=(f-c.from)/24;if(t<=0)return 0;let i=0;while(i<ANG.length-2&&t>ANG[i+1][0])i++;return mix(ANG[i][1],ANG[i+1][1],span(t,ANG[i][0],ANG[i+1][0]))}
 function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1000||.016);last=now;if(total)slow=Math.max(mix(slow,dt,.03),slow>.021?.0211:0);
   const goal=chapter(),was=cur;cur=still?goal:Math.abs(goal-cur)>1.2?goal:mix(cur,goal,1-Math.exp(-dt*9));if(Math.abs(goal-cur)<.00005)cur=goal;moving=cur!==was;
-  sx=mix(sx,mx,1-Math.exp(-dt*4));sy=mix(sy,my,1-Math.exp(-dt*4));
   frame=dt;
   words(cur);if(!total)return;
   const c=Math.min(7.9999,cur),f=clamp(Math.round(frameAt(cur)),0,total-1);
