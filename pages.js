@@ -5,6 +5,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const page=$('.pg');
 const pad=n=>String(n).padStart(2,'0');
+// Texts that enter like the home page's texts. Marked here, before rio-motion.js starts reading the page.
+// Copy that is replaced in place (data-live) plays through playText instead.
+for(const [type,selector]of Object.entries({
+ words:'.pg-card h3,.pg-row h3,.pg-ask h3,.pg-aside-help h3,.pg-block h3,.pg-more h3,.pg-model-row>b',
+ lines:'.pg-row p,.pg-ask p,.pg-aside-help p,.pg-window-copy small,.pg-block figcaption',
+}))$$(selector,page).forEach(text=>{if(!text.closest('[data-rio],[data-rio-text],[data-live]')&&!text.hasAttribute('data-d'))text.dataset.rioText=type});
+$$('.pg-card time,.pg-card .pg-read,.pg-more .pg-read,.pg-aside nav a,.pg-rows-side>.pg-btn,.pg-reel-side>.pg-btn,.pg-reviews-head>.pg-btn,.pg-ask .pg-btn,.pg-aside-help .pg-btn,.pg-actions>.pg-btn,.pg-list-head .pg-chip,.pg-article-meta>*',page).forEach(item=>{if(!item.closest('[data-rio]'))item.dataset.rio='fade'});
+$$('.pg-cards b',page).forEach(item=>{if(!item.closest('[data-rio]'))item.dataset.rio='rise'});
 const ready=(async()=>{
  if(document.readyState!=='complete'&&!(window.gsap&&window.ScrollTrigger&&window.SplitText))await new Promise(done=>{
   document.addEventListener('DOMContentLoaded',done,{once:true});addEventListener('load',done,{once:true});
@@ -175,7 +183,8 @@ $$('.pg-list').forEach(list=>{
   const tools=await ready;if(!tools)return;
   const fresh=added===undefined?[]:visible.slice(added);
   if(fresh.length&&!reduce.matches)fresh.forEach((card,index)=>{
-   tools.gsap.from(card,{...rioMotion.rise,delay:(index%4)*.125,clearProps:'transform,opacity'});
+   // opacity only: a moving card would give its texts a wrong starting line
+   tools.gsap.from(card,{...rioMotion.fade,delay:(index%4)*.125,clearProps:'opacity'});
    const picture=$('.pg-card-photo>*',card);if(picture)tools.gsap.from(picture,{scale:1.25,duration:3,ease:'power3.out',clearProps:'transform'});
   });
   tools.ScrollTrigger.refresh();
