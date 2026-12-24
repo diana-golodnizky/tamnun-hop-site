@@ -106,6 +106,12 @@ function paint(p,ch,push){
     const at=(size,full,shift,more)=>{const m=(size-full*over)/2;return mix(clamp(m+shift,2*m,0),(size-full*fit)/2+shift+more,back)},s=mix(over,fit,back);
     rect={x:at(cw,w,right,0),y:at(chh,h,down,BACKUP.down*w*fit),w:w*s,h:h*s};g.drawImage(p,rect.x,rect.y,rect.w,rect.h);if(back)beyond(p,w,h,cw,chh)}}
 let rect=null;
+// behind the opening message the picture is out of focus: drawn small and back up, which costs far less than a filter
+const tiny=[4,20].map(by=>({by,c:document.createElement('canvas')}));
+function soften(k){const w=cv.width,h=cv.height;let from=cv;
+  for(const t of tiny){const tw=Math.ceil(w/t.by),th=Math.ceil(h/t.by);if(t.c.width!==tw||t.c.height!==th){t.c.width=tw;t.c.height=th}const x=t.c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(from,0,0,tw,th);from=t.c}
+  const mid=tiny[0].c;mid.getContext('2d').drawImage(tiny[1].c,0,0,mid.width,mid.height);
+  g.save();g.globalAlpha=k;g.imageSmoothingQuality='high';g.drawImage(mid,0,0,w,h);g.restore()}
 
 // ---------- words inside the picture ----------
 // 1. cut-outs: the helicopter, the tower and the skyline are drawn again in front of the words that stand behind them
@@ -159,15 +165,16 @@ function words(ch){
     b.e.style.opacity=b.on?1-o:Math.min(1-o,b.k);
     // the words are held by the same camera as the picture
     if(!b.wall||narrow())b.e.style.transform=`scale(${(push*(1-o*.1)).toFixed(4)})`}
-  $('#about').style.opacity=1-span(ch,.01,.07);
+  $('#about').style.opacity=1-span(ch,.005,.035);$('#veil').style.opacity=beats[0].v;
   document.body.classList.toggle('moved',ch>.05);document.body.classList.toggle('ended',i===7&&p>.96);
-  shades.forEach((s,k)=>{let v=0;for(const b of beats)v=Math.max(v,b.v*SHADE[b.i][k]*(b.r[0]<0&&k===0?0:1));s.style.opacity=v});
+  shades.forEach((s,k)=>{let v=0;for(const b of beats)if(b!==beats[0])v=Math.max(v,b.v*SHADE[b.i][k]*(b===beats[1]&&k===0?0:1));s.style.opacity=v});
   const e=span(p,.44,.8);if(i===3)$('#deg').textContent=Math.round(Math.max(0,Math.min(150,DEG(frameAt(ch)))))+'°';
   if(i===4){const m=clamp(Math.floor(span(p,.52,.85)*5),0,4);steps.forEach((l,k)=>l.classList.toggle('on',k===m))}
   const c=Math.min(i,6);document.body.classList.toggle('hero-on-stage',narrow()||!(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
   if(c!==on){on=c;nav.forEach((a,k)=>a.classList.toggle('on',k===c));const n=$('#chapters'),a=nav[c];n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
 }
-$('.hint button').addEventListener('click',()=>scrollBy({top:innerHeight*1.2,behavior:still?'auto':'smooth'}));
+// from the opening message to the first title, and from there on a little over one screen at a time
+$$('.go').forEach(b=>b.addEventListener('click',()=>scrollTo({top:chapter()<.06?hs[0]*.12:scrollY+innerHeight*1.2,behavior:still?'auto':'smooth'})));
 // angle of the rack in the film, read off the clip: second in clip E -> degrees
 const ANG=[[0,0],[.7,0],[1.3,18],[1.7,35],[2,55],[2.35,85],[2.7,105],[3,120],[3.35,130],[3.7,138],[4.2,146],[4.8,150],[9,150]];
 function DEG(f){const c=clips.find(c=>c.name==='E');if(!c)return 0;const t=(f-c.from)/24;if(t<=0)return 0;let i=0;while(i<ANG.length-2&&t>ANG[i+1][0])i++;return mix(ANG[i][1],ANG[i+1][1],span(t,ANG[i][0],ANG[i+1][0]))}
@@ -182,7 +189,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(!pic&&clip.video){const v=clip.video,t=(f-clip.from+(clip.cut||0)+.5)/24;if(!v.seeking&&Math.abs(v.currentTime-t)>.02)v.currentTime=t;if(v.readyState>=2)pic=v}
   if(!pic&&clip.data){let best=99;for(const[k,p]of pics)if(Math.abs(k-f)<best&&clipAt(k)===clip){best=Math.abs(k-f);pic=p;seen=k}}
   if(!pic&&!clip.data&&!clip.video&&clip.img?.complete&&clip.img.naturalWidth){const n=clips[clips.indexOf(clip)+1];pic=(f-clip.from)/clip.n>.6&&n?.img.complete&&n.img.naturalWidth?n.img:clip.img}
-  if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);front(pic,seen);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
+  if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);if(beats[0].v>.004)soften(beats[0].v);front(pic,seen);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
 (async()=>{
   const all=await(await fetch('film.json?v=2')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;

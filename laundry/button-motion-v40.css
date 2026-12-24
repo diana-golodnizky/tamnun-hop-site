@@ -25,3 +25,9 @@ body.design-boa .boa-action:focus-visible .boa-icon-window>.boa-icon-copy{transf
 body.design-boa.motion-paused .boa-action,body.design-boa.motion-paused .boa-action *{transition:none!important}
 body.design-boa.motion-paused .boa-action:is(:hover,:focus-visible){transform:none}
 @media(prefers-reduced-motion:reduce){body.design-boa .boa-action,body.design-boa .boa-action *{transition:none!important}body.design-boa .boa-action:is(:hover,:focus-visible){transform:none}}
+
+/* Arrows in pairs: the arrow stays in place and only leans 3px the way it points. */
+body.design-boa .field-gallery-controls button.boa-action .boa-icon-window>.boa-icon-copy{display:none!important}
+body.design-boa .field-gallery-controls button.boa-action .boa-icon-window>.icon:not(.boa-icon-copy){transform:none!important;opacity:1!important}
+body.design-boa .field-gallery-controls button.boa-action:is(:hover,:focus-visible):not(:disabled) .boa-icon-window>.icon:not(.boa-icon-copy){transform:translateX(-3px)!important}
+body.design-boa .field-gallery-controls button.boa-action[data-field-step="-1"]:is(:hover,:focus-visible):not(:disabled) .boa-icon-window>.icon:not(.boa-icon-copy){transform:translateX(3px)!important}
