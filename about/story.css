@@ -48,13 +48,13 @@ h2 .l+.l{margin-top:-.43em}
 .hero .l>span,.year .l>span,.top h2 .l>span,.high h2 .l>span,.end h2 .l>span,.mid h2 .l>span,.side h2 .l>span{color:transparent;background:var(--light) 50%/100% 100%;-webkit-background-clip:text;background-clip:text;padding:.12em .06em;margin:-.12em -.06em}
 .hero{--light:linear-gradient(180deg,#fffaf4 30%,#ffdcb8 88%)}.side{--light:linear-gradient(200deg,#fffdfd 35%,#f3dcc6)}.high{--light:linear-gradient(180deg,#fffdfd 30%,#dbe9f7)}
 .year{--light:linear-gradient(90deg,#f1c7a0,#f4f2ef 42%,#c9e2ec)}.mid{--light:linear-gradient(180deg,#fffdfd 40%,#cfd9de)}.top{--light:linear-gradient(180deg,#fffdfd 30%,#ffe3c6 92%)}.end{--light:linear-gradient(100deg,#e9eef2,#fffdfd 45%,#fff0dc)}
-.hero h1{font-size:calc(9.3*var(--u));white-space:nowrap}
+.hero h1{font-size:calc(8.1*var(--u));white-space:nowrap}
 .hero .l{overflow:visible}
 .corner{position:fixed;z-index:3;right:var(--gx);bottom:32px;margin:0;color:var(--paper);font:400 14px/1 var(--mono);letter-spacing:0;transition:opacity .4s}
 .side{align-items:flex-start;justify-content:center;text-align:right;padding:0 calc(50vw - 45.5*var(--u)) 6vh}
 .side h2{font-size:calc(8*var(--u))}.side p{width:calc(26*var(--u));margin-top:calc(2.2*var(--u))}
-.high{justify-content:flex-start;padding-top:calc(50vh - 18*var(--u))}.high h2{font-size:calc(6.1*var(--u))}.high p{width:calc(18.6*var(--u));margin-top:calc(2.4*var(--u))}
-.year h2{font-size:calc(4.5*var(--u));margin-top:calc(50vh - 23.4*var(--u))}.year p{position:absolute;bottom:calc(84px + 1*var(--u))}
+.high{justify-content:flex-start;padding-inline:max(36px,2.7vw);padding-top:calc(50vh - 18*var(--u))}.high h2{font-size:calc(6.1*var(--u))}.high p{width:calc(18.6*var(--u));margin-top:calc(2.4*var(--u))}
+.year h2{font-size:calc(4.5*var(--u));margin-top:calc(50vh - 22.7*var(--u))}.year p{position:absolute;bottom:calc(84px + 1.7*var(--u))}
 .mid{justify-content:center}.mid p{margin-top:calc(1.9*var(--u));font-size:calc(1.75*var(--u))}
 .steps{justify-content:center}.steps p{margin:0 0 calc(2*var(--u))}
 .steps ol{list-style:none;margin:0;padding:0 0 4vh;font:400 calc(5.4*var(--u))/1.18 var(--show);letter-spacing:-.045em}

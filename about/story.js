@@ -74,7 +74,7 @@ let mx=0,my=0,sx=0,sy=0;addEventListener('pointermove',e=>{if(e.pointerType==='m
 // on phones the picture fills the top 64%; this says which part of the wide frame to centre there, per chapter
 const FOCUS=[.42,.5,.4,.38,.5,.42,.36,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
 // wide screens: [chapter, zoom, move right, move down] makes room for the words
-const CAM=[[0,1.13,0,-.06],[.14,1.13,0,-.06],[.4,1.025,0,0],[2.2,1.025,0,0],[2.46,1.13,-.06,0],[2.84,1.13,-.06,0],[3.1,1.025,0,0],[8,1.025,0,0]];
+const CAM=[[0,1.13,0,-.06],[.14,1.13,0,-.06],[.4,1.025,0,0],[2.2,1.025,0,0],[2.46,1.15,-.12,0],[2.84,1.15,-.12,0],[3.1,1.025,0,0],[8,1.025,0,0]];
 // 1987: while its words are on screen the camera stands back, so the whole number fits between them in any window
 const BACKUP={from:1.2,full:1.46,hold:1.87,to:2.05,zoom:1,down:.014};
 function stepBack(ch){const t=ch<BACKUP.hold?span(ch,BACKUP.from,BACKUP.full):1-span(ch,BACKUP.hold,BACKUP.to);return t*t*(3-2*t)}
@@ -95,9 +95,11 @@ function paint(p,ch,push){
     const top=Math.max(0,y),bot=Math.min(box,y+h*s),f=(bot-top)*.3,a=g.createLinearGradient(0,bot-f,0,bot+1);a.addColorStop(0,'#080f1600');a.addColorStop(1,'#080f16');g.fillStyle=a;g.fillRect(0,bot-f,cw,f+2);
     if(top>0){const t=g.createLinearGradient(0,top-1,0,top+f*.6);t.addColorStop(0,'#080f16');t.addColorStop(1,'#080f1600');g.fillStyle=t;g.fillRect(0,top-1,cw,f*.6+2)}
   }else{let i=0;while(i<CAM.length-2&&ch>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=span(ch,a[0],b[0]),e=k*k*(3-2*k),back=stepBack(ch),over=Math.max(cw/w,chh/h)*(mix(a[1],b[1],e)+push),
+      // no further sideways than the picture reaches, so that the move ends softly in every window
+      side=c=>Math.max(c[2],-(w*Math.max(cw/w,chh/h)*c[1]/cw-1)/2),
       // where words are laid on a wall, the frame moves over just enough for them to stay inside it
       onWall=Math.max(span(ch,3.06,3.34)*(1-span(ch,3.92,4)),span(ch,6.1,6.42)*(1-span(ch,6.92,7))),room=Math.min(0,cw*.965-(cw/2+(1822-960)*over*w/1920)),
-      right=onWall*onWall*(3-2*onWall)*room+mix(a[2],b[2],e)*cw-sx*cw*.012,down=mix(a[3],b[3],e)*chh-sy*chh*.012;
+      right=onWall*onWall*(3-2*onWall)*room+mix(side(a),side(b),e)*cw-sx*cw*.012,down=mix(a[3],b[3],e)*chh-sy*chh*.012;
     // normally the picture covers the window; standing back it fits inside. Between the two it moves in one straight glide
     const fit=Math.min(cw/w,chh/h)*(BACKUP.zoom+push*.5);
     const at=(size,full,shift,more)=>{const m=(size-full*over)/2;return mix(clamp(m+shift,2*m,0),(size-full*fit)/2+shift+more,back)},s=mix(over,fit,back);
