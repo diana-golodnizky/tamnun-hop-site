@@ -98,7 +98,8 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
 /* the opening: the film waits behind a dark, soft veil until the first scroll */
 #veil{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:#080f168f}
 .intro h2{font-size:clamp(28px,2.4*var(--u),44px);line-height:1.2;letter-spacing:-.03em}
-.intro .acts{margin-top:10px}
+.intro p{margin-top:12px;font-size:clamp(17px,1.25*var(--u),22px)}
+.intro .acts{margin-top:18px}
 .intro.on .acts{pointer-events:auto}
 .intro .go{flex-direction:column;gap:14px;height:auto;padding:6px 12px;background:none;box-shadow:none;color:#fff;font-size:17px;font-weight:300}
 .intro .go>span{width:28px;height:32px;background:none!important}.intro .go svg{width:24px;height:24px;stroke-width:1.5}
@@ -123,7 +124,7 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .beat.beat p{position:static;width:auto;max-width:34em;font-size:max(17px,2.6vw);margin-top:14px}
  .hero h1{white-space:normal}.hero.beat h1{font-size:min(16.4vw,9vh)}.corner{bottom:82px;right:0;left:0;text-align:center}
  .hint{bottom:72px;left:0;right:0;justify-content:center;pointer-events:none}.hint .go{height:44px;pointer-events:auto}.hint .go>span{width:34px;height:34px}
- .intro.beat{justify-content:center;padding:70px 20px 80px}.intro.beat h2{font-size:30px;line-height:1.2}.intro.beat .acts{margin-top:8px;font-size:17px}
+ .intro.beat{justify-content:center;padding:70px 20px 80px}.intro.beat h2{font-size:30px;line-height:1.2}.intro.beat p{margin-top:10px;font-size:17px;text-wrap:balance}.intro.beat .acts{margin-top:16px}
  .beat.year h2{font-size:8.3vw;white-space:nowrap}
  .steps.beat p{margin:0 0 10px}.steps ol{font-size:min(11vw,4.8vh);padding:0 0 6px}
  .top h2.big{font-size:12.6vw}.logo-strip{position:static;width:100vw;margin-top:10px}.logo-strip:before{display:none}
