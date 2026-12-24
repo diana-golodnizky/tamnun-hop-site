@@ -75,6 +75,16 @@ let mx=0,my=0,sx=0,sy=0;addEventListener('pointermove',e=>{if(e.pointerType==='m
 const FOCUS=[.42,.5,.4,.38,.5,.42,.36,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
 // wide screens: [chapter, zoom, move right, move down] makes room for the words
 const CAM=[[0,1.13,0,-.06],[.14,1.13,0,-.06],[.4,1.025,0,0],[2.2,1.025,0,0],[2.46,1.13,-.06,0],[2.84,1.13,-.06,0],[3.1,1.025,0,0],[8,1.025,0,0]];
+// 1987: while its words are on screen the camera stands back, so the whole number fits between them in any window
+const BACKUP={from:1.2,full:1.46,hold:1.87,to:2,zoom:.97,down:.012};
+function stepBack(ch){const t=ch<BACKUP.hold?span(ch,BACKUP.from,BACKUP.full):1-span(ch,BACKUP.hold,BACKUP.to);return t*t*(3-2*t)}
+// where the picture ends before the window does, the dark hall goes on: its outermost pixels, drawn out and dimmed
+function beyond(p,w,h,cw,chh){
+  const {x,y,w:rw,h:rh}=rect,l=x,t=y,r=cw-x-rw,b=chh-y-rh;if(Math.max(l,t,r,b)<=0)return;
+  const e=16,X=[[0,e,0,x+1],[0,w,x,rw],[w-e,e,x+rw-1,r+1]],Y=[[0,e,0,y+1],[0,h,y,rh],[h-e,e,y+rh-1,b+1]];
+  X.forEach(([a,aw,dx,dw],i)=>Y.forEach(([c,ch,dy,dh],j)=>{if((i!==1||j!==1)&&dw>1&&dh>1)g.drawImage(p,a,c,aw,ch,dx,dy,dw,dh)}));
+  const dim=(gap,x0,y0,x1,y1)=>{if(gap<=0)return;const a=g.createLinearGradient(x0,y0,x1,y1);a.addColorStop(0,'#080f16');a.addColorStop(1,'#080f1600');g.fillStyle=a;g.fillRect(0,0,cw,chh)};
+  dim(l,0,0,l*1.35,0);dim(r,cw,0,cw-r*1.35,0);dim(t,0,0,0,t*1.35);dim(b,0,chh,0,chh-b*1.35)}
 function paint(p,ch,push){
   const w=p.width||p.videoWidth||p.naturalWidth,h=p.height||p.videoHeight||p.naturalHeight,cw=cv.width,chh=cv.height;
   if(narrow()){const box=chh*.64,i=Math.floor(ch),k=clamp((ch-i-.75)/.25),z=mix(ZOOM[i],ZOOM[Math.min(7,i+1)],k),fx=mix(FOCUS[i],FOCUS[Math.min(7,i+1)],k);
@@ -82,8 +92,10 @@ function paint(p,ch,push){
     rect=null;g.fillStyle='#080f16';g.fillRect(0,0,cw,chh);const x=clamp(cw/2-w*s*fx,cw-w*s,0);g.save();g.beginPath();g.rect(0,0,cw,box);g.clip();g.drawImage(p,x,y,w*s,h*s);g.restore();
     const top=Math.max(0,y),bot=Math.min(box,y+h*s),f=(bot-top)*.3,a=g.createLinearGradient(0,bot-f,0,bot+1);a.addColorStop(0,'#080f1600');a.addColorStop(1,'#080f16');g.fillStyle=a;g.fillRect(0,bot-f,cw,f+2);
     if(top>0){const t=g.createLinearGradient(0,top-1,0,top+f*.6);t.addColorStop(0,'#080f16');t.addColorStop(1,'#080f1600');g.fillStyle=t;g.fillRect(0,top-1,cw,f*.6+2)}
-  }else{let i=0;while(i<CAM.length-2&&ch>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=span(ch,a[0],b[0]),e=k*k*(3-2*k),z=mix(a[1],b[1],e)+push,s=Math.max(cw/w,chh/h)*z,mxs=(cw-w*s)/2,mys=(chh-h*s)/2;
-    rect={x:clamp(mxs+mix(a[2],b[2],e)*cw-sx*cw*.012,2*mxs,0),y:clamp(mys+mix(a[3],b[3],e)*chh-sy*chh*.012,2*mys,0),w:w*s,h:h*s};g.drawImage(p,rect.x,rect.y,rect.w,rect.h)}}
+  }else{let i=0;while(i<CAM.length-2&&ch>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=span(ch,a[0],b[0]),e=k*k*(3-2*k),z=mix(a[1],b[1],e)+push,back=stepBack(ch),s=mix(Math.max(cw/w,chh/h)*z,Math.min(cw/w,chh/h)*(BACKUP.zoom+push*.5),back),mxs=(cw-w*s)/2,mys=(chh-h*s)/2;
+    // the picture always covers the window, except where the camera stands back
+    const at=(m,v)=>m<0?clamp(m+v,2*m,0):m+v*back;
+    rect={x:at(mxs,mix(a[2],b[2],e)*cw-sx*cw*.012),y:at(mys,mix(a[3],b[3],e)*chh-sy*chh*.012+BACKUP.down*back*w*s),w:w*s,h:h*s};g.drawImage(p,rect.x,rect.y,rect.w,rect.h);if(back)beyond(p,w,h,cw,chh)}}
 let rect=null;
 
 // ---------- words inside the picture ----------
