@@ -156,3 +156,12 @@ body #top .restored-product-card:is(:hover,:focus-within) .product-submenu-toggl
 body #top .restored-product-card:focus-within>img,body #top .restored-mega .mega-tile:focus-visible>img{filter:saturate(1.05) brightness(1.05)}
 body #top .nav-trigger[aria-expanded=true]{text-decoration:none}
 @media(prefers-reduced-motion:reduce){body #top .restored-product-copy a,body #top .restored-mega .mega-tile strong,body #top .product-submenu-toggle,body #top .restored-mega .tile-arrow{transition:none}}
+
+/* The word opens a page; the arrow beside it opens the submenu. */
+body #top .nav-split{display:flex;align-items:center;gap:12px}
+body #top .nav-split>a{padding-block:18px;color:var(--ink);white-space:nowrap}
+body.hero-on-stage:not(.navigation-open) #top .nav-split>a{color:#fff}
+body.hero-on-stage:not(.navigation-open) #top .nav-split>a:is(:hover,:focus-visible){color:var(--text-inverse-link)}
+@media(min-width:1101px) and (max-width:1370px){body #top .nav-split{gap:5px}}
+@media(min-width:1101px) and (max-width:1250px){body #top #navigation .nav-split>a{font-size:14px}}
+@media(max-width:1100px){body #top .nav-split>a{flex:1;padding-block:13px}body #top .nav-split>.nav-trigger{width:58px;justify-content:flex-end}}
