@@ -220,10 +220,27 @@ if(body){
  links.forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();glide(blocks[index])}));
 }
 
-/* ---- Client logos and reviews: pairs of opposite belts that pause, and a zoom window ---- */
+/* ---- Client logos: a still grid where one logo at a time fades into the next one waiting ---- */
+const logos=$('.pg-logos');
+if(logos){
+ const images=$$('img',logos),cells=$$('li',logos).slice(0,8),order=[0,6,3,5,1,7,2,4],waiting=reduce.matches?[]:images.slice(8);
+ let turn=0,held=false,timer;
+ logos.setAttribute('aria-label',`לקוחות: ${images.map(image=>image.alt).join(', ')}`);
+ const swap=()=>{
+  if(held||document.hidden||reduce.matches||!waiting.length)return;
+  const cell=cells[order[turn++%order.length]],old=$('img',cell),next=waiting.shift(),ease={duration:900,easing:'cubic-bezier(.215,.61,.355,1)',fill:'both'};
+  cell.append(next);waiting.push(old);
+  const enter=next.animate([{opacity:0},{opacity:1}],{...ease,delay:350});enter.finished.then(()=>enter.cancel());
+  const leave=old.animate([{opacity:getComputedStyle(old).opacity},{opacity:0}],ease);leave.finished.then(()=>{old.remove();leave.cancel()});
+ };
+ logos.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')held=true});logos.addEventListener('pointerleave',()=>{held=false});
+ new IntersectionObserver(([entry])=>{clearInterval(timer);if(entry.isIntersecting)timer=setInterval(swap,2400)},{threshold:.3}).observe(logos);
+}
+
+/* ---- Reviews: pairs of opposite belts that pause, and a zoom window ---- */
 const lightbox=$('.pg-lightbox');
 $$('.pg-belt').forEach((belt,place)=>{
- const index=place%2,logos=!!belt.closest('.pg-logos');
+ const index=place%2;
  const strip=$('div',belt),row=$('ul',strip),copy=row.cloneNode(true);
  copy.setAttribute('aria-hidden','true');$$('button',copy).forEach(button=>{button.tabIndex=-1});$$('img',copy).forEach(image=>{image.alt=''});strip.append(copy);
  let animation,seen=false,held=false;
@@ -231,7 +248,7 @@ $$('.pg-belt').forEach((belt,place)=>{
  const build=()=>{
   animation?.cancel();animation=null;belt.style.overflowX=reduce.matches?'auto':'';copy.hidden=reduce.matches;
   if(reduce.matches)return;
-  const time=logos?44000:64000;
+  const time=64000;
   const frames=[{transform:'translateX(0)'},{transform:'translateX(-50%)'}];
   animation=strip.animate(index?frames.reverse():frames,{duration:time,iterations:Infinity,easing:'linear'});
   const start=(index?340:200)/row.offsetWidth;
