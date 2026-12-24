@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1375" preserveAspectRatio="none">
+ <defs><filter id="edge" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceGraphic" operator="dilate" radius="24" result="protected"/><feGaussianBlur in="protected" stdDeviation="26"/></filter></defs><rect width="2200" height="1375" fill="white"/>
+
+ <!-- A protected foreground core with a broad soft transition into the surroundings. -->
+ <path fill="black" stroke="black" stroke-width="2" stroke-linejoin="round" filter="url(#edge)" d="M144 1375 L53 1215 L52 1083 L91 1026 L182 1010 L153 746 L146 724 L157 705 L187 650 L213 636 L278 620 L358 640 L388 665 L443 651 L495 648 L370 565 L370 562 L493 539 L493 493 L503 462 L532 427 L557 426 L563 455 L618 450 L618 366 L775 346 L765 187 L800 183 L800 140 L831 128 L915 125 L916 119 L1090 114 L1274 126 L2153 180 L2137 335 L2121 340 L2096 553 L2077 725 L2069 738 L2072 745 L2003 1349 L1995 1352 L1992 1375 Z"/>
+</svg>

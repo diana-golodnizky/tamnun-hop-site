@@ -1,0 +1,1 @@
+var t=document.getElementById("testimonial-reel");if(t){let n=()=>import("./mount-testimonials-7YBMKS5Q.js").then(({mountTestimonials:e})=>e(t)).catch(()=>{});if("IntersectionObserver"in window){let e=new IntersectionObserver(o=>{o.some(i=>i.isIntersecting)&&(e.disconnect(),n())},{rootMargin:"500px"});e.observe(t)}else n()}
