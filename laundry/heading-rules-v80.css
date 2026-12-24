@@ -1,0 +1,13 @@
+/* Keep heading boxes, wrapping and section spacing unchanged. The rule alone follows rendered text width. */
+body.design-boa :is(#models,#why,#reviews,#faq,#more-models) .section-top{position:relative;border-bottom-color:transparent}
+body.design-boa :is(#gallery-title,#about-title,#contact-title){position:relative;border-bottom-color:transparent}
+body.design-boa .heading-rule-host::after,
+body.design-boa :is(#match-title,#why-title,#gallery-title,#reviews-title,#faq-title,#more-title,#about-title,#contact-title).heading-rule-host::after{
+  content:""!important;display:block!important;position:absolute;left:var(--heading-rule-left);right:auto;bottom:0;
+  width:var(--heading-rule-width);max-width:none;height:1px;background:var(--section-rule)!important;
+  margin:0!important;border:0;border-radius:0;pointer-events:none;
+}
+body.design-boa .footer.footer-editorial .footer-follow h2.heading-rule-host{position:relative;padding-bottom:15px}
+body.design-boa .footer.footer-editorial .footer-follow h2.heading-rule-host::after{width:var(--heading-rule-width);height:1px;left:var(--heading-rule-left);right:auto;bottom:0;background:#F79212!important;margin:0!important;border-radius:0}
+/* The partners heading stays without a divider, as requested. */
+body.design-boa #partners-title::after{content:none!important;display:none!important}

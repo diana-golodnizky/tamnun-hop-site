@@ -1,0 +1,150 @@
+@media (max-width: 1024px) {
+  body.design-boa main #models {
+    padding-block-start: calc(var(--chapter-space) + clamp(16px, 2.2vw, 24px));
+  }
+
+  body.design-boa #why .comfort-inner > .benefits-order {
+    --action-height: 52px;
+    height: var(--action-height) !important;
+    min-height: var(--action-height) !important;
+  }
+
+  body.design-boa #why .comfort-benefits {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 14px;
+  }
+
+  body.design-boa #why .comfort-benefits > .reason {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  body.design-boa #why .comfort-benefits > .product-motion {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  body.design-boa .hero .hero-enquiry {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  body.design-boa .hero .hero-enquiry .hero-lead-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.design-boa .hero .hero-enquiry .hero-lead-form .hero-submit {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100% !important;
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  body.design-boa #partners .partners-heading {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  body.design-boa #partners .partners-heading #partners-title {
+    min-width: 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  body.design-boa #partners .partners-heading-logo {
+    order: -1;
+    align-self: center;
+    width: clamp(132px, 21vw, 184px);
+  }
+
+  body.design-boa #more-models .extra-copy .extra-order {
+    --catalog-action-inset: clamp(8px, 1.2vw, 12px);
+    margin-inline-start: var(--catalog-action-inset);
+    max-inline-size: calc(100% - var(--catalog-action-inset));
+    padding-inline-start: 18px !important;
+  }
+
+  body.design-boa .footer.footer-editorial .footer-nav {
+    row-gap: 4px;
+    padding-block: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  body.design-boa .sticky-contact {
+    gap: 2px;
+    padding: 4px;
+  }
+
+  body.design-boa .sticky-contact > a {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    height: 44px;
+    gap: clamp(4px, 1.2vw, 8px);
+  }
+
+  body.design-boa .sticky-contact > .sticky-order {
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 4px 9px 4px 5px;
+    border-radius: var(--ui-radius) !important;
+  }
+
+  body.design-boa .sticky-contact > .sticky-order > .boa-icon-window {
+    order: 1;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: #ffffff38;
+  }
+}
+
+@media (max-width: 360px) {
+  body.design-boa .sticky-contact > .sticky-order {
+    gap: 4px;
+    padding-inline-start: 6px;
+  }
+
+  body.design-boa .sticky-contact > .sticky-order > .boa-icon-window {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Add room after the film when it sits above the headline. */
+@media (width < 700px), (max-width: 760px) and (orientation: portrait) {
+  body.design-boa .hero-photo .hero-photo-inner {
+    padding-top: clamp(26px, 4.4vw, 32px);
+  }
+}
+
+/* Centered section headings in the single-column layout. */
+@media (max-width: 760px) {
+  body.design-boa main .hero-copy #hero-title,
+  body.design-boa #about .company-story #about-title,
+  body.design-boa #contact .order-story #contact-title,
+  body.design-boa main :is(
+    #match-title, #gallery-title, #reviews-title, #why-title,
+    #faq-title, #partners-title, #more-title
+  ) {
+    text-align: center;
+  }
+
+  body.design-boa #contact .order-story {
+    min-width: 0;
+  }
+
+  body.design-boa #contact-title {
+    margin-inline: auto;
+    justify-self: center;
+  }
+}

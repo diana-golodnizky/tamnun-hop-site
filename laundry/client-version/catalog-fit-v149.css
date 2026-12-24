@@ -1,0 +1,8 @@
+/* Fill the existing image frame; remove the legacy 20px reserved strip. */
+body.design-boa #more-models #catalog .extra-image{padding:0!important;overflow:hidden}
+body.design-boa #more-models #catalog .extra-image>img:is(.product-cutout,.product-photo){
+ inset:0!important;width:100%!important;height:100%!important;max-width:none;
+ display:block;object-fit:cover!important;object-position:center!important;
+}
+/* Only the four kit contents tiles are white; keep their existing rules/radii. */
+body.design-boa #more-models .fixed-kit.kit-v131 .kit-visual-list>li{background:#fff!important}

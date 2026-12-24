@@ -1,0 +1,236 @@
+/* One inset system for action surfaces and their nested arrow cells. */
+body.design-boa :is(.btn,.extra-order){
+  --action-height:52px;
+  --arrow-size:calc(var(--action-height) - 12px);
+  --arrow-icon:clamp(18px,calc(var(--arrow-size) / 2),24px);
+  border:0!important;
+  padding:6px 18px 6px 6px!important;
+  border-radius:var(--ui-radius)!important;
+  box-shadow:none!important;
+}
+body.design-boa .header .btn{--action-height:46px}
+body.design-boa #why .benefits-order{--action-height:64px}
+body.design-boa :is(.btn,.extra-order) .cta-arrow{
+  width:var(--arrow-size)!important;height:var(--arrow-size)!important;
+  flex:0 0 var(--arrow-size)!important;padding:8px!important;
+  border:0!important;border-radius:max(2px,calc(var(--ui-radius) - 6px))!important;
+  box-shadow:none!important;
+}
+body.design-boa .header .btn .cta-arrow{
+  width:var(--arrow-size)!important;height:var(--arrow-size)!important;
+  flex-basis:var(--arrow-size)!important;
+}
+body.design-boa :is(.btn,.extra-order) .cta-arrow .boa-icon-window{
+  width:var(--arrow-icon);height:var(--arrow-icon);
+}
+body.design-boa :is(.btn,.extra-order) .cta-arrow .icon{
+  width:var(--arrow-icon)!important;height:var(--arrow-icon)!important;
+}
+body.design-boa :is(button,.btn,.extra-order,.hero-model-link,.sticky-contact>a,.back-top):hover{
+  border-color:transparent!important;box-shadow:none!important;
+}
+body.design-boa :is(button,.btn,.extra-order,.hero-model-link,.sticky-contact>a,.back-top):hover:not(:focus-visible){outline:none!important}
+
+/* The scroll cue keeps its existing motion and uses the site's cyan on hover. */
+body.design-boa .hero .hero-copy .hero-model-link:is(:hover,:focus-visible),
+body.design-boa .hero .hero-copy .hero-model-link:is(:hover,:focus-visible) *{
+  color:#30B4E8!important;
+}
+
+/* Close the enquiry column gap and give its full label one uninterrupted line. */
+body.design-boa .hero .hero-enquiry{column-gap:20px}
+body.design-boa .hero .hero-enquiry .hero-lead-form{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) 284px;
+}
+body.design-boa .hero .hero-enquiry button.hero-submit{width:100%!important;height:52px!important;min-height:52px!important}
+body.design-boa .hero .hero-enquiry .hero-submit-label{white-space:nowrap!important;line-height:1.25!important}
+
+/* The opening frame starts mid-fade. Keep the centre clear for the filmed logo. */
+body.design-boa #about .company-film>.video-poster{overflow:hidden}
+body.design-boa #about .company-film>.video-poster>img{
+  transform:none!important;
+  filter:brightness(1.28);
+}
+body.design-boa #about .company-film>.video-poster>.play{
+  inset:auto auto clamp(13px,1.7vw,24px) clamp(13px,1.7vw,24px);
+  transform:none;
+  width:clamp(44px,4vw,54px);
+  height:clamp(44px,4vw,54px);
+}
+#media-content:has(iframe[data-media-kind="company"]){position:relative;overflow:hidden;aspect-ratio:16/9}
+#media-content iframe[data-media-kind="company"]{
+  position:absolute;inset:-1.75%;width:103.5%!important;height:103.5%!important;
+  max-width:none!important;max-height:none!important;aspect-ratio:auto;border:0;
+}
+
+/* Equal offsets from the image's left and lower edges. */
+body.design-boa #more-models .extra-image .extra-tags{
+  left:12px!important;bottom:12px!important;right:auto!important;top:auto!important;
+}
+
+/* Keep the RTL select affordance clear of the form's outer edge. */
+body.design-boa #contact #contact-model{
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='m208 96-80 80-80-80' fill='none' stroke='%23192832' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-size:18px 18px;background-position:left 18px center;
+  padding-inline-end:50px;
+}
+
+/* Footer links use the navigation row's quiet color-only hover. */
+body.design-boa .footer.footer-editorial :is(a,button){text-decoration:none!important;transition:color .2s ease}
+body.design-boa .footer.footer-editorial :is(a,button):is(:hover,:focus-visible){
+  color:#087d9f!important;text-decoration:none!important;box-shadow:none!important;
+}
+body.design-boa .footer.footer-editorial :is(a,button):is(:hover,:focus-visible) .icon:not(.brand-social-icon){color:inherit!important}
+body.design-boa .footer.footer-editorial .footer-follow :is(a,button):is(:hover,:focus-visible){color:#30B4E8!important}
+body.design-boa .footer.footer-editorial .social-labels>a:hover{border-color:transparent!important}
+body.design-boa .footer .boa-action:not(.social-action):is(:hover,:focus-visible) .boa-icon-window>.icon:not(.boa-icon-copy){transform:none!important;opacity:1!important}
+body.design-boa .footer .boa-action:not(.social-action) .boa-icon-copy{display:none!important}
+
+/* Header socials: color the glyph, never draw a frame or move its container. */
+body.design-boa .header :is(.social-icons,.mobile-social)>a{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  transition:color .2s ease;transform:none!important;
+}
+body.design-boa .header :is(.social-icons,.mobile-social)>a:is(:hover,:focus-visible){color:#30B4E8!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+body.design-boa .header :is(.social-icons,.mobile-social)>a:hover:not(:focus-visible){outline:none!important}
+
+@media(min-width:901px) and (max-width:1100px){
+  body.design-boa .hero .hero-enquiry{column-gap:16px}
+  body.design-boa .hero .hero-enquiry .hero-lead-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 270px}
+}
+@media(max-width:650px){
+  body.design-boa .hero .hero-enquiry .hero-lead-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.design-boa .hero .hero-enquiry button.hero-submit{width:min(100%,324px)!important;justify-self:center}
+  body.design-boa #more-models .extra-image .extra-tags{left:9px!important;bottom:9px!important}
+}
+@media(prefers-reduced-motion:reduce){body.design-boa .footer.footer-editorial :is(a,button),body.design-boa .header :is(.social-icons,.mobile-social)>a{transition:none}}
+
+body.design-boa .footer.footer-editorial .footer-follow .social-labels{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Filled calls to action share the landing page palette. */
+body.design-boa :is(.btn,.extra-order,.sticky-order) {
+  --cta-fill: #f4a04c;
+  --cta-hover: #e78e38;
+  background-color: var(--cta-fill) !important;
+  color: #192832 !important;
+}
+
+body.design-boa .header .nav-actions > .btn.order,
+body.design-boa .sticky-contact > .sticky-order {
+  --cta-fill: #f4a04c;
+  --cta-hover: #e78e38;
+}
+
+body.design-boa :is(.btn,.extra-order,.sticky-order):is(:hover,:focus-visible,:active) {
+  background-color: var(--cta-hover) !important;
+}
+
+/* Match the checkbox to the visible Hebrew text on the first 24px line. */
+body.design-boa .hero .hero-enquiry .hero-enquiry-heading label.hero-consent {
+  align-items: flex-start;
+}
+body.design-boa .hero .hero-enquiry .hero-enquiry-heading .hero-consent > span {
+  line-height: 24px;
+}
+body.design-boa .hero .hero-enquiry .hero-enquiry-heading .hero-consent input {
+  margin: 7px 0 0;
+  align-self: flex-start;
+}
+
+/* Give the desktop contact rail a little more presence. */
+@media (min-width: 901px) {
+  body.design-boa .sticky-contact > a {
+    width: 48px;
+    height: 48px;
+    border-color: #c6d8e1;
+    box-shadow: 0 5px 18px #19283226;
+    color: #192832;
+  }
+  body.design-boa .sticky-contact > a[data-whatsapp] { color: #1c8053; }
+  body.design-boa .sticky-contact > a .icon { width: 24px; height: 24px; }
+  body.design-boa .sticky-contact > a > span { left: 58px; }
+}
+
+/* A dedicated scroll cue, visually distinct from order buttons. */
+body.design-boa .hero .hero-copy .hero-model-link {
+  display: inline-flex; flex-direction: row; direction: rtl; align-items: center; justify-content: flex-start; text-align: right;
+  min-height: 64px; width: max-content; max-width: 100%; min-width: 0; box-sizing: border-box;
+  padding: 6px 0; gap: 10px; margin: 0;
+  border: 0; border-radius: 0; background: transparent;
+  color: #192832; font-weight: 700; line-height: 1.4; text-decoration: none;
+}
+body.design-boa .hero .hero-copy .hero-model-link,
+body.design-boa .hero .hero-copy .hero-model-link > span { font-size: 20px !important; font-weight: 700; color: #30b4e8 !important; }
+body.design-boa .hero .hero-copy .hero-model-link > .boa-icon-window {
+  order: 1; width: 26px; height: 26px; flex: 0 0 26px; overflow: visible;
+  border: 0; border-radius: 0; background: transparent; color: #30b4e8;
+  animation: hero-scroll-cue-v231 1.8s cubic-bezier(.45,0,.25,1) infinite;
+}
+body.design-boa .hero .hero-copy .hero-model-link .boa-icon-window > .icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 10; stroke-linejoin: round; }
+body.design-boa .hero .hero-copy .hero-model-link .boa-icon-window > .icon:not(.boa-icon-copy) { transform: none !important; opacity: 1 !important; }
+body.design-boa .hero .hero-copy .hero-model-link .boa-icon-copy { display: none !important; }
+body.design-boa .hero .hero-copy .hero-model-link:is(:hover,:focus-visible) { background: transparent; }
+body.design-boa .hero .hero-copy .hero-model-link:is(:hover,:focus-visible),
+body.design-boa .hero .hero-copy .hero-model-link:is(:hover,:focus-visible) * { color: #30b4e8 !important; }
+@keyframes hero-scroll-cue-v231 {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 6px; }
+}
+body.design-boa.motion-paused .hero .hero-copy .hero-model-link > .boa-icon-window { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  body.design-boa .hero .hero-copy .hero-model-link > .boa-icon-window { animation: none !important; translate: 0 0; }
+}
+
+/* Phone and WhatsApp glyphs use cyan on white; order controls use orange. */
+body.design-boa .sticky-contact > a:not(.sticky-order) { background: #fff !important; color: #192832 !important; border-color: transparent; }
+body.design-boa .sticky-contact > a:not(.sticky-order):is(:hover,:focus-visible) { background: #fff !important; }
+body.design-boa .sticky-contact > .sticky-order { background: #f4a04c !important; border-color: transparent !important; }
+body.design-boa .sticky-contact > .sticky-order:is(:hover,:focus-visible) { background: #e78e38 !important; }
+body.design-boa #contact .order-contact-links .order-phone { font-size: 25px; gap: 12px; align-items: center; }
+body.design-boa #contact .order-contact-links .order-phone > .icon { width: 36px; height: 36px; flex: 0 0 36px; color: #30b4e8; }
+body.design-boa #about .factory-address > .icon,
+body.design-boa #reviews .review-zoom,
+body.design-boa #reviews .review-zoom > .icon { color: #30b4e8 !important; }
+body.design-boa #faq .faq-item:is([open],:hover,:focus-within) .faq-toggle { color: #30b4e8 !important; background: #def3fc !important; }
+body.design-boa #faq .faq-item:is([open],:hover,:focus-within) .faq-toggle .icon { color: #30b4e8 !important; }
+@media (max-width: 900px) {
+  body.design-boa .hero .hero-copy .hero-model-link { grid-column: 1 / -1; justify-self: center; margin-inline: auto; }
+  body.design-boa #contact .order-contact-links .order-phone { font-size: 23px; gap: 10px; }
+  body.design-boa #contact .order-contact-links .order-phone > .icon { width: 32px; height: 32px; flex-basis: 32px; }
+}
+@media (max-width: 360px) {
+  body.design-boa .hero .hero-copy .hero-model-link { gap: 10px; padding-inline: 0; }
+}
+
+/* Align the scroll cue with the right edge of the existing Hero offer. */
+body.design-boa .hero .hero-copy .hero-actions {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  width: max-content; max-width: 100%; gap: 12px; margin-top: 16px; vertical-align: top;
+}
+body.design-boa .hero .hero-copy .hero-actions > .hero-offer {
+  width: 100%; max-width: 100%; box-sizing: border-box; margin: 0;
+}
+body.design-boa .hero .hero-copy .hero-actions > .hero-model-link { margin: 0; justify-self: start; }
+body.design-boa .sticky-contact > a:not(.sticky-order,.social-action) .icon { color: #192832 !important; }
+body.design-boa .header :is(.social-icons,.mobile-social) > a { color: #192832 !important; }
+@media (max-width: 900px) {
+  body.design-boa .hero .hero-copy .hero-actions { grid-column: 1 / -1; justify-self: center; margin-inline: auto; margin-top: 12px; }
+}
+
+/* The additional fixed models retain their cyan order controls. */
+body.design-boa #more-models .extra-order {
+  --cta-fill: #2ab3df;
+  --cta-hover: #159fc7;
+}
+
+/* The open disclosure retains the same opaque white/cyan surface as hover. */
+body.design-boa #faq .faq-item:is([open],:hover,:focus-within) {
+  --copy-color: var(--copy-on-light, #192832);
+  background: linear-gradient(110deg, #fff 22%, #f0faff 72%, #dff3fc);
+  border-color: #30b4e866;
+  color: #192832;
+}
+body.design-boa #faq .faq-item:is([open],:hover,:focus-within) > summary,
+body.design-boa #faq .faq-item:is([open],:hover,:focus-within) > summary h3 { color: #192832; }
+body.design-boa #faq .faq-item:is([open],:hover,:focus-within) .faq-answer a { color: #087d9f; }

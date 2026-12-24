@@ -1,0 +1,41 @@
+/* Retain the established framing and gradient, without the old film's card cutout. */
+body.design-boa .hero-media > :is(img, video) {
+  mask-image: linear-gradient(to right, #000 76%, transparent);
+  mask-composite: add;
+}
+body.design-boa .hero-model-card { display: none; }
+@media (min-width: 901px) {
+  body.design-boa .hero-photo > .hero-model-card.is-ready {
+    --hero-card-width: clamp(180px, 16.2vw, 250px);
+    display: block;
+    position: absolute;
+    z-index: 4;
+    left: calc(52% - var(--hero-card-width) + clamp(24px, 3.3vw, 56px));
+    bottom: calc(var(--hero-form-half) + 24px);
+    width: var(--hero-card-width);
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 6px 22px #19283224;
+    color: #192832;
+    pointer-events: none;
+    line-height: 1.4;
+  }
+  .hero-model-card strong { display: block; font-size: 16px; }
+  .hero-model-card small { font-size: 12px; font-weight: 400; }
+  .hero-model-card span { display: block; margin-top: 3px; font-size: 12px; }
+  .hero-model-card bdi { font-size: 14px; font-weight: 600; }
+}
+@media (900px < width <= 1100px) {
+  body.design-boa .hero-media > :is(img, video) {
+    mask-image: linear-gradient(to right, #000 71%, transparent 97%);
+  }
+}
+@media (max-width: 900px) {
+  body.design-boa .hero-media > :is(img, video) { mask-image: none; }
+}
+@media (700px <= width <= 900px) and (orientation: landscape) {
+  body.design-boa .hero-media > :is(img, video) {
+    mask-image: linear-gradient(to right, #000 79%, transparent 99%);
+  }
+}

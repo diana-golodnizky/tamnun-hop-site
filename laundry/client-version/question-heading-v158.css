@@ -1,0 +1,3 @@
+body.design-boa main #models details.model-question>summary{font-size:18px!important}
+body.design-boa #contact #order-form-title{width:100%;text-align:center;margin-inline:auto}
+@media(max-width:560px){body.design-boa main #models details.model-question>summary{font-size:17px!important}}

@@ -1,0 +1,71 @@
+/* Alternate from the first section BELOW the Hero; Hero retains its V33 styling. */
+body.design-boa,body.design-boa main{background:#fff;color:#192b35}
+body.design-boa .decision-chapter,body.design-boa .media-order-chapter{padding:0;margin:0;background:none;border:0;border-radius:0;overflow:visible}
+body.design-boa .additional-chapter{padding:0;margin:0;background:none}
+body.design-boa .decision-chapter>.reference-ambient,body.design-boa .media-order-chapter>.reference-ambient{display:none}
+body.design-boa main section.tone-light,body.design-boa main section.tone-dark{position:relative;isolation:isolate}
+body.design-boa main :is(#models,#about,#partners,#reviews,#more-models,#gallery,#contact,#faq,#who-we-are){width:100%;max-width:none;margin:0;border-radius:0;padding-block:var(--chapter-space)}
+body.design-boa main :is(#models,#about,#reviews,#more-models,#contact,#faq){padding-inline:var(--content-inset)}
+body.design-boa main :is(#why,#partners,#more-models,#contact,#who-we-are){background:radial-gradient(ellipse at 12% 20%,#12587570,transparent 58%),linear-gradient(120deg,#10232e,#192b35 65%,#11242e);color:#fff;overflow:hidden}
+body.design-boa main :is(#models,#about,#reviews,#gallery,#faq){background:#fff;color:#192b35}
+body.design-boa #why{padding-block:var(--chapter-space)}
+body.design-boa #why .comfort-inner{padding-bottom:0}
+body.design-boa .tone-dark>.reference-ambient{inset:0;z-index:-1}
+body.design-boa .tone-dark>.reference-ambient>img{opacity:.12}
+body.design-boa .tone-light>.reference-ambient{display:none}
+body.design-boa main .tone-dark :is(.section-top h2,.partners-v8 h2,.order-story h2,.order-story h2 span,.who-copy h2){color:#fff}
+body.design-boa main .tone-dark>.section-top{border-color:#ffffff26}
+body.design-boa main .tone-light :is(.section-top h2,.media-gallery-heading h2,.company-story h2,.company-story h2 span){color:#192b35}
+/* The original white comparison is supplied by refinement.css. */
+body.design-boa #models .comparison-board{background:#fff;border-color:#d7e4eb}
+/* White factory story and testimonial surfaces. */
+body.design-boa #about .company-panel{background:#f4f8fa;border-color:#d7e4eb;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.design-boa #about :is(.company-story p,.factory-address){color:#4a626f}
+body.design-boa #about .video-poster{border-color:#d7e4eb}
+body.design-boa #reviews .customer-review{border-color:#d7e4eb;background:#fff}
+body.design-boa #reviews :is(.review-arrow,.reviews-pause){color:#192b35;background:#f4f8fa;border-color:#cbdde7}
+body.design-boa #reviews .reviews-status{color:#536c79}
+body.design-boa #reviews>.section-top{border-color:#d7e4eb}
+/* Dark partners: original marks stay readable in their original white image canvases. */
+body.design-boa #partners .partner-box,body.design-boa #partners .partner-grid{background:transparent;border:0}
+body.design-boa #partners .partner-box img{mix-blend-mode:normal;background:#fff;border:0;border-radius:6px}
+body.design-boa #partners .partner-control{color:#fff;background:#ffffff12;border-color:#ffffff35}
+/* Dark additional models, including the dynamically rendered card copy. */
+body.design-boa #more-models .extra-product{color:#fff;background:#ffffff0d;border-color:#ffffff29}
+body.design-boa #more-models .extra-copy{color:#fff;background:transparent}
+body.design-boa #more-models .extra-copy h3{color:#fff}
+body.design-boa #more-models .extra-copy p{color:#d8e5ec}
+body.design-boa #more-models .extra-type{color:#83d8f1}
+body.design-boa #more-models .section-top{border-color:#ffffff26}
+body.design-boa #more-models .extra-image{background:#f0f5f8}
+/* White gallery controls and frames. */
+body.design-boa #gallery .media-gallery-heading{border-color:#d7e4eb}
+body.design-boa #gallery .field-gallery-controls button{color:#192b35;border-color:#cbdde7;background:#f4f8fa}
+body.design-boa #gallery .field-photo{border-color:#d7e4eb}
+/* Dark contact: retain glass form, white inputs, clear labels and consent. */
+body.design-boa #contact .order-surface{background:none;border:0;padding:0;backdrop-filter:none;box-shadow:none}
+body.design-boa #contact .full{background:var(--glass-primary);border:1px solid #ffffff36;color:#fff}
+body.design-boa #contact :is(h3,label,label>span,.order-phone,.order-path li span){color:#fff}
+body.design-boa #contact .order-path li{color:#83d8f1;border-color:#ffffff35;background:transparent}
+body.design-boa #contact :is(.consent span,.form-note){color:#d8e5ec}
+body.design-boa #contact :is(.consent a,.order-phone:hover){color:#83d8f1}
+body.design-boa #contact :is(input:not([type=checkbox]),select,textarea){background:#fff;color:#192b35;border-color:#c6d9e3}
+body.design-boa #contact :is(input,textarea)::placeholder{color:#6c808c}
+/* White FAQ, including open answers and inline links. */
+body.design-boa #faq .faq-item{background:#f4f8fa;border-color:#d7e4eb;color:#192b35}
+body.design-boa #faq .faq-item[open]{background:#edf6fa;border-color:#2ab3df80}
+body.design-boa #faq :is(summary,summary h3,.faq-toggle){color:#192b35;background:transparent}
+body.design-boa #faq .faq-answer p{color:#4a626f}
+body.design-boa #faq .faq-answer a{color:#087d9f}
+body.design-boa #faq .faq-toggle{border-color:#cbdde7}
+/* Who we are directly follows FAQ and returns to its original dark design. */
+body.design-boa #who-we-are :is(.who-intro,.who-description p){color:#dee5ea}
+body.design-boa #who-we-are .who-facts strong{color:#fff}
+body.design-boa #who-we-are .who-facts span{color:#dee5ea}
+/* The footer continues the alternating rhythm after the dark About section. */
+body.design-boa .footer{margin:0;border-radius:0;background:#fff;color:#192b35;border-top:1px solid #d7e4eb}
+body.design-boa .footer>.reference-ambient{display:none}
+body.design-boa .footer :is(h2,a,button,.icon){color:#192b35}
+body.design-boa .footer p{color:#536c79}
+body.design-boa .footer :is(.footer-nav,.footer-bottom){border-color:#d7e4eb}
+body.design-boa .footer .social-icon{background:#f4f8fa;border-color:#d7e4eb}

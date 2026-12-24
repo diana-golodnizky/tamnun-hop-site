@@ -1,0 +1,118 @@
+/* Order steps, service details and contact channels. */
+body.design-boa #contact .order-path li::marker {
+  color: #75ddfa;
+  font-weight: 650;
+}
+#about .factory-details {
+  display: grid;
+  gap: 12px;
+  margin-block: 24px;
+  text-align: right;
+}
+body.design-boa #about .factory-details > :is(.factory-address, span) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 450;
+  color: #192832;
+}
+#about .factory-details .icon {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  color: #30b4e8;
+}
+body.design-boa #contact .order-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  direction: rtl;
+  gap: 20px clamp(22px, 3.1vw, 50px);
+  width: 100%;
+  margin: 56px 0 0;
+  padding: 0;
+  border: 0;
+}
+body.design-boa #contact .order-contact-links .order-phone {
+  --mark-size: 27px;
+  --mark-color: #79dcfb;
+  --mark-bg: #18485a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  box-shadow: none;
+  font: 630 23px/1.2 "Noto Sans Hebrew", Arial, sans-serif;
+  letter-spacing: normal;
+  text-align: right;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body.design-boa #contact .order-contact-links .order-phone:not([data-phone]) {
+  --mark-color: #65eca1;
+  --mark-bg: #15483f;
+}
+#contact .contact-number small {
+  display: block;
+  font-size: 14px;
+  font-weight: 430;
+  line-height: 1.35;
+  margin-bottom: 4px;
+  color: #cfe4eb;
+}
+#contact .contact-number bdi {
+  color: white;
+  display: block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  transition: color .3s ease;
+}
+body.design-boa #contact .order-phone .contact-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--mark-bg);
+}
+body.design-boa #contact .order-phone .boa-icon-window,
+body.design-boa #contact .order-phone .contact-mark svg.icon {
+  width: var(--mark-size);
+  height: var(--mark-size);
+  color: var(--mark-color) !important;
+  line-height: 1;
+}
+body.design-boa #contact .order-phone[data-phone] .icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+#contact .order-phone:is(:hover,:focus-visible) bdi { color: var(--mark-color); }
+body.design-boa #contact .order-contact-links .order-phone:focus-visible {
+  outline: 2px solid #f79212;
+  outline-offset: 5px;
+}
+@media (max-width: 800px) {
+  body.design-boa #contact .order-contact-links {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 48px;
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact .contact-number bdi,
+  body.design-boa #contact .order-phone .boa-icon-window > .icon { transition: none; }
+  body.design-boa #contact .order-phone .boa-icon-window > .icon:not(.boa-icon-copy) { transform: none; opacity: 1; }
+  body.design-boa #contact .order-phone .boa-icon-copy { display: none; }
+}

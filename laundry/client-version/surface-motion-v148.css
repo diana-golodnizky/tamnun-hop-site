@@ -1,0 +1,19 @@
+/* The closed Adir/Yasmin question is the single light-surface design token. */
+body.design-boa{--light-frame-bg:#f4f7f9;--light-frame-rule:#19283233;--light-frame-radius:8px}
+body.design-boa .tone-light :is(.model-media,.company-panel,.video-poster,.customer-review,.extra-product,.extra-image,.fixed-kit,.kit-visual-list>li){
+ background:var(--light-frame-bg)!important;
+ border:0!important;
+ border-bottom:1px solid var(--light-frame-rule)!important;
+ border-radius:var(--light-frame-radius)!important;
+ box-shadow:none!important;
+}
+/* A nested copy area shares its card's surface instead of adding a white inset. */
+body.design-boa .tone-light .extra-copy{background:transparent!important;box-shadow:none!important}
+body.design-boa .tone-light :is(.model-media,.company-panel,.video-poster,.customer-review,.extra-product,.extra-image,.fixed-kit,.kit-visual-list>li):hover{
+ border-radius:var(--light-frame-radius)!important;box-shadow:none!important;
+}
+body.design-boa .k148-action-label{display:inline-block;min-width:0}
+/* Text is animated inside stationary cards, as in the selected reference. */
+body.design-boa .k148-media-pending{clip-path:inset(0 0 100% 0)}
+@media(prefers-reduced-motion:reduce){body.design-boa .k148-media-pending{clip-path:none!important}}
+body.design-boa.motion-paused .k148-media-pending{clip-path:none!important}

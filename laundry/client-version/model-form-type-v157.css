@@ -1,0 +1,12 @@
+/* Match the FAQ question typography while retaining model disclosure colors. */
+body.design-boa #models .model-question>summary{
+  font-family:"Noto Sans Hebrew",Arial,sans-serif;
+  font-size:var(--text-question)!important;
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-.02em;
+}
+body.design-boa #more-models .extra-image .extra-tags>span{border-radius:5px!important}
+body.design-boa #contact #order-form-title{font-size:32px!important;line-height:1.35}
+body.design-boa #contact :is(input:not([type="checkbox"]),select,textarea){color:var(--copy-on-light,#192832)!important}
+body.design-boa #contact :is(input,textarea)::placeholder{color:var(--copy-on-light,#192832)!important;opacity:1}

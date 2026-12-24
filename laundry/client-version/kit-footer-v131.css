@@ -1,0 +1,36 @@
+/* Selected option 4: Phosphor Regular icons and one navy text color. */
+body.design-boa .fixed-kit.kit-v131{display:block;width:100%;max-width:none;margin-top:24px;padding:24px;border:1px solid #d3e2ea;border-radius:8px;background:#fff;box-shadow:none;color:#192832;direction:rtl;text-align:right}
+body.design-boa .kit-v131 .kit-preview-heading{text-align:center;margin:0 0 20px}
+body.design-boa .kit-v131 h3{margin:0;font-size:22px;line-height:1.4;font-weight:700;color:#192832;letter-spacing:0}
+body.design-boa .kit-v131 .kit-visual-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+body.design-boa .kit-v131 .kit-visual-list li{display:flex;align-items:center;gap:14px;min-width:0;padding:20px 16px;border:1px solid #dce8ee;border-radius:8px;background:#f4f8fa;font-size:15px;line-height:1.5;font-weight:400;color:#192832}
+body.design-boa .kit-v131 .kit-visual-list li>div{display:flex;flex-direction:column;gap:4px}
+body.design-boa .kit-v131 .kit-visual-list strong{font-size:16px;line-height:1.5;font-weight:400;color:#192832}
+body.design-boa .kit-v131 .kit-visual-list li span,body.design-boa .kit-v131 .kit-assurance span{font-size:16px;line-height:1.5;font-weight:400;letter-spacing:0;color:#192832}
+body.design-boa .kit-v131 .kit-item-icon{width:32px;height:32px;flex:0 0 32px;fill:currentColor;stroke:none;color:#30B4E8}
+/* The second row has a clear two-part hierarchy, rather than scattered footnotes. */
+body.design-boa .kit-v131 .kit-assurances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 0;padding-top:18px;border-top:1px solid #d9e6ed}
+body.design-boa .kit-v131 .kit-assurance{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 18px;font-size:15px;line-height:1.5;color:#192832}
+body.design-boa .kit-v131 .kit-assurance+.kit-assurance{border-inline-start:1px solid #d9e6ed}
+body.design-boa .kit-v131 .kit-assurance>div{display:flex;flex-direction:column;gap:4px}
+body.design-boa .kit-v131 .kit-assurance strong{font-size:16px;line-height:1.5;font-weight:400;color:#192832}
+/* Separate the two model stories without changing their internal alignment. */
+body.design-boa #models .model-story:first-of-type{padding-bottom:72px}
+body.design-boa #models .model-story+.model-story{padding-top:72px}
+@media(max-width:1000px){
+ body.design-boa .kit-v131 .kit-visual-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ body.design-boa #models .model-story:first-of-type{padding-bottom:56px}
+ body.design-boa #models .model-story+.model-story{padding-top:56px}
+}
+@media(max-width:600px){
+ body.design-boa .fixed-kit.kit-v131{padding:20px 16px}
+ body.design-boa .kit-v131 h3{font-size:20px}
+ body.design-boa .kit-v131 .kit-visual-list{gap:10px}
+ body.design-boa .kit-v131 .kit-visual-list li{flex-direction:column;text-align:center;gap:10px;padding:16px 8px;font-size:15px}
+ body.design-boa .kit-v131 .kit-visual-list strong,body.design-boa .kit-v131 .kit-assurance strong{font-size:16px}
+ body.design-boa .kit-v131 .kit-assurances{grid-template-columns:1fr;gap:14px;margin-top:18px;padding-top:16px}
+ body.design-boa .kit-v131 .kit-assurance{justify-content:flex-start;padding:0 4px}
+ body.design-boa .kit-v131 .kit-assurance+.kit-assurance{border:0;padding-top:14px;border-top:1px solid #e1eaf0}
+}

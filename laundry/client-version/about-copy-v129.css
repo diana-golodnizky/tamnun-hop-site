@@ -1,0 +1,4 @@
+/* Client-selected introduction. Keep the existing section composition and animations. */
+body.design-boa #why .comfort-inner>.section-top{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+body.design-boa #why .about-subtitle{max-width:760px;margin:0 auto;color:#d6e5ed;font-size:18px;line-height:1.7;text-align:center;text-wrap:balance}
+@media(max-width:650px){body.design-boa #why .about-subtitle{font-size:16px}}

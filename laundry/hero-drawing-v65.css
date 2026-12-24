@@ -1,0 +1,10 @@
+/* Fixed framing: only the drawing and model callouts animate inside the film. */
+body.design-boa .hero-media>img,
+body.design-boa .hero-media>video { transform:none!important; scale:1!important; animation:none!important; }
+/* Preserve the normal image size while hovering media anywhere on the page. */
+body.design-boa :is(.model-video,.compare-product-video,.field-photo,.company-film,.extra-product,.video-poster,.who-photo):is(:hover,:focus-within) img { transform:none!important; scale:1!important; }
+@media(max-width:900px) {
+ /* Static crop, not a zoom animation: the left-hand drawing and readable cards. */
+ body.design-boa .hero-media>img,body.design-boa .hero-media>video { inset:-20px auto auto 0; width:230%; height:auto; min-height:0; object-fit:fill; }
+ body.design-boa .hero-media:after { background:linear-gradient(0deg,#edf3f6,transparent 14%); }
+}

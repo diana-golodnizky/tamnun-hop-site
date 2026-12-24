@@ -1,0 +1,8 @@
+/* A shallower media frame, with the full-bleed image fit retained. */
+body.design-boa #more-models #catalog .extra-image{aspect-ratio:2.05/1!important;height:auto!important}
+/* Group the two assurance lines instead of spreading them over two equal tracks. */
+body.design-boa #more-models .kit-v131 .kit-assurances{row-gap:10px;align-content:center}
+@media(min-width:1101px){
+ body.design-boa #more-models .kit-v131 .kit-assurances{grid-template-rows:repeat(2,auto)}
+ body.design-boa #more-models .kit-v131 .kit-assurance{min-height:32px}
+}

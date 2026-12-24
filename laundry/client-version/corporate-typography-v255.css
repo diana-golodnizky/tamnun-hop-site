@@ -1,0 +1,107 @@
+/* Corporate typography, measured from the approved corporate site.
+   Keep the landing's content, surfaces, centered hero and component layout.
+   The corporate hero's oversized single-word composition is not imported. */
+body.design-boa {
+  --text-body: 18px;
+  --text-question: 22px;
+  --text-section: clamp(48px, 4.9vw, 78px);
+  font-family: "Noto Sans Hebrew", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 300;
+}
+body.design-boa main :is(#match-title,#gallery-title,#reviews-title,#why-title,#about-title,#faq-title,#partners-title,#more-title,#contact-title) {
+  font-family: "Noto Sans Hebrew", Arial, sans-serif !important;
+  font-size: var(--text-section) !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.045em !important;
+  text-wrap: balance;
+}
+body.design-boa main .hero.hero-centered-v253 .hero-copy #hero-title {
+  font-family: "Noto Sans Hebrew", Arial, sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+}
+body.design-boa main :is(.hero-sub,.model-intro,.about-subtitle,.partners-subtitle,.company-story>p,.reason p,.extra-copy p,.model-kind,.model-answer,.faq-answer p,.order-path li,.kit-visual-list li,.kit-assurance) {
+  font-size: var(--text-body) !important;
+  font-weight: 300 !important;
+  line-height: 1.65 !important;
+  letter-spacing: normal !important;
+}
+body.design-boa main .partners-subtitle { line-height: 1.7 !important; }
+body.design-boa main :is(.model-title,.reason h3,.extra-copy h3) {
+  font-family: "Noto Sans Hebrew", Arial, sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.025em !important;
+}
+body.design-boa main #why .reason-number {
+  padding-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: 8px;
+}
+body.design-boa main :is(#why .reason, #more-models .extra-copy) h3 { font-size: 24px !important; }
+body.design-boa main #why .reason h3 {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2ab3df26;
+  margin: 0 0 16px;
+}
+body.design-boa main #models details.model-question>summary,
+body.design-boa main #faq .faq-item h3 {
+  font-family: "Noto Sans Hebrew", Arial, sans-serif !important;
+  font-size: var(--text-question) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -.02em !important;
+}
+body.design-boa main #models :is(.model-answer,.model-intro) { font-size: var(--text-body) !important; }
+body.design-boa main #fixed-kit-title {
+  font-size: 24px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.025em !important;
+}
+body.design-boa main #hero-form-title {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: normal !important;
+}
+body.design-boa main #order-form-title {
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -.03em !important;
+}
+body.design-boa :is(.btn,.hero-submit,.extra-order),
+body.design-boa .hero .hero-enquiry :is(button.hero-submit,.hero-submit-label) {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: normal !important;
+}
+body.design-boa main :is(input:not([type=checkbox]),select,textarea,.lead-form label,.hero-field,.consent) {
+  font-family: "Noto Sans Hebrew", Arial, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  letter-spacing: normal !important;
+}
+body.design-boa main .consent { font-weight: 300 !important; }
+@media (max-width: 800px) {
+  body.design-boa { --text-section: clamp(37px, 10.2vw, 52px); }
+}
+@media (max-width: 650px) {
+  body.design-boa { --text-body: 17px; --text-question: 18px; }
+  body.design-boa main :is(.reason h3,.extra-copy h3,#fixed-kit-title) { font-size: 22px !important; line-height: 1.3 !important; }
+  body.design-boa main :is(#why .reason, #more-models .extra-copy) h3 { font-size: 21px !important; }
+  body.design-boa main #why .reason h3 {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+  body.design-boa main .partners-subtitle { font-size: 16px !important; }
+  body.design-boa main #hero-form-title { font-size: 20px !important; }
+  body.design-boa :is(.btn,.hero-submit,.extra-order),
+  body.design-boa .hero .hero-enquiry :is(button.hero-submit,.hero-submit-label) { font-size: 15px !important; }
+}

@@ -1,0 +1,4 @@
+/* Keep product answers at the site's base running-copy size. */
+body.design-boa #models .model-answer {
+  font-size: 17px !important;
+}

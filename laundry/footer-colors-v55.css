@@ -1,0 +1,20 @@
+/* Match the white section canvas and established dark-blue/cyan palette. */
+body.design-boa .footer.footer-editorial { background:#fff; border-top-color:#19283226; }
+body.design-boa .footer.footer-editorial .footer-nav { border-color:#19283226; }
+body.design-boa .footer.footer-editorial .footer-top>.footer-contact .icon,
+body.design-boa .footer.footer-editorial .footer-top>.footer-address .icon { color:#30b4e8; }
+body.design-boa .footer.footer-editorial .footer-brand>a {
+  width:min(100%,320px);
+  min-height:0;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+body.design-boa .footer.footer-editorial .footer-brand img { width:100%; }
+@media(min-width:1101px) {
+  body.design-boa .footer.footer-editorial .footer-top {
+    grid-template-columns:minmax(240px,1.65fr) minmax(150px,1fr) minmax(110px,.8fr) minmax(120px,.8fr) minmax(230px,1.4fr);
+    gap:24px;
+  }
+}

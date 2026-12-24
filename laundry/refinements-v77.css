@@ -1,0 +1,17 @@
+/* Long hairline rules under centered main-section headings. */
+body.design-boa :is(#match-title,#why-title,#gallery-title,#reviews-title,#faq-title,#partners-title,#more-title)::after{width:min(76vw,760px);max-width:100%;height:1px;background:#192832!important;border-radius:0;margin:20px auto 0}
+/* The supplied artwork contains its own background: show the full product. */
+body.design-boa #more-models .extra-image{aspect-ratio:16/9}
+body.design-boa #more-models .extra-image img:is(.product-cutout,.product-photo){inset:0!important;width:100%!important;height:calc(100% - 20px)!important;object-fit:cover;object-position:center;max-width:none}
+body.design-boa #more-models .extra-image .extra-tags{top:12px;left:12px;right:auto;bottom:auto;max-width:calc(100% - 24px)}
+/* Identical icon and text columns align the RTL text starts exactly. */
+body.design-boa .footer.footer-editorial .footer-address>p,
+body.design-boa .footer.footer-editorial .footer-hours-group{display:grid;grid-template-columns:17px minmax(0,1fr);gap:8px;align-items:start;text-align:right;margin-inline:0}
+body.design-boa .footer.footer-editorial .footer-hours-group>.icon{position:static;right:auto;top:auto;width:17px;height:17px;margin:3px 0 0}
+body.design-boa .footer.footer-editorial .footer-address>p>.icon{width:17px;height:17px;margin:3px 0 0}
+body.design-boa .footer.footer-editorial .footer-hours{justify-self:start;text-align:right}
+/* Keep the actual playing iframe16:9 even when the viewport height is capped. */
+.media-dialog:has(iframe[data-media-kind="company"]){width:min(1050px,calc((100dvh - 120px)*16/9),calc(100vw - 40px));max-height:calc(100dvh - 40px)}
+#media-content:has(iframe[data-media-kind="company"]){aspect-ratio:16/9;overflow:hidden}
+#media-content iframe[data-media-kind="company"]{width:100%;height:auto;aspect-ratio:16/9;max-height:none;display:block}
+@media(max-width:650px){body.design-boa #more-models .extra-image .extra-tags{top:9px;left:9px;right:auto;bottom:auto;max-width:calc(100% - 18px)}body.design-boa #more-models .extra-image img:is(.product-cutout,.product-photo){height:calc(100% - 12px)!important}}

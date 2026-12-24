@@ -1,0 +1,27 @@
+/* Requested white company-logo section; all other section palettes stay intact. */
+body.design-boa main #partners{background:#fff;color:#192b35}
+body.design-boa #partners .partners-v8 h2{color:#192b35}
+body.design-boa #partners>.reference-ambient{display:none}
+
+/* Consistent button and icon motion; labels remain unchanged. */
+body.design-boa .boa-action{--boa-ease:cubic-bezier(.215,.61,.355,1);transition:background-color .45s var(--boa-ease),border-color .45s var(--boa-ease),color .45s var(--boa-ease),transform .45s var(--boa-ease)}
+body.design-boa .boa-icon-window{display:inline-grid;place-items:center;overflow:hidden;flex-shrink:0;--roll-x:-100%;--roll-y:0%}
+body.design-boa .boa-icon-window.roll-right{--roll-x:100%}
+body.design-boa .boa-icon-window.roll-up{--roll-x:0%;--roll-y:-100%}
+body.design-boa .boa-icon-window.roll-down{--roll-x:0%;--roll-y:100%}
+body.design-boa .boa-icon-window>.icon{grid-area:1/1;transition:opacity .45s var(--boa-ease),transform .45s var(--boa-ease)}
+body.design-boa .boa-icon-window>.boa-icon-copy{opacity:0;transform:translate(calc(-1 * var(--roll-x)),calc(-1 * var(--roll-y)))}
+body.design-boa .boa-action .cta-arrow{transition:background-color .45s var(--boa-ease);transform:none}
+@media(hover:hover){
+ body.design-boa .boa-action:hover:not(:disabled){transform:none}
+ body.design-boa :is(.btn.order,.extra-order):hover{background:#159fc7}
+ body.design-boa .boa-action:hover .cta-arrow{transform:none;background:#ffffff50}
+ body.design-boa .boa-action:hover .boa-icon-window>.icon{transform:translate(var(--roll-x),var(--roll-y));opacity:0}
+ body.design-boa .boa-action:hover .boa-icon-window>.boa-icon-copy{transform:translate(0);opacity:1}
+}
+body.design-boa .boa-action:focus-visible:not(:disabled){transform:none}
+body.design-boa .boa-action:focus-visible .boa-icon-window>.icon{transform:translate(var(--roll-x),var(--roll-y));opacity:0}
+body.design-boa .boa-action:focus-visible .boa-icon-window>.boa-icon-copy{transform:translate(0);opacity:1}
+body.design-boa.motion-paused .boa-action,body.design-boa.motion-paused .boa-action *{transition:none!important}
+body.design-boa.motion-paused .boa-action:is(:hover,:focus-visible){transform:none}
+@media(prefers-reduced-motion:reduce){body.design-boa .boa-action,body.design-boa .boa-action *{transition:none!important}body.design-boa .boa-action:is(:hover,:focus-visible){transform:none}}

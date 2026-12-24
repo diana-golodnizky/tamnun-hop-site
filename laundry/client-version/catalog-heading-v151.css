@@ -1,0 +1,2 @@
+/* Let the copy start below the full image frame, with 24px of breathing room. */
+body.design-boa #more-models #catalog .extra-copy{margin-top:0!important}

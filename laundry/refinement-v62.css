@@ -1,0 +1,64 @@
+/* Role-based typography: the user's 15px minimum applies to all page text. */
+body.design-boa { --text-caption:15px; --text-body:18px; --text-action:16px; --text-question:20px; --text-card-title:24px; --text-model-title:32px; --text-form-title:28px; --text-section-title:clamp(36px,4vw,64px); }
+body.design-boa :is(#match-title,#why-title,#about-title,#gallery-title,#reviews-title,#faq-title,#partners-title,#more-title,#contact-title) { font-size:var(--text-section-title)!important; }
+body.design-boa :is(.reason h3,.extra-copy h3) { font-size:var(--text-card-title)!important; line-height:1.3; }
+body.design-boa #models .model-title { font-size:var(--text-model-title)!important; }
+body.design-boa #order-form-title { font-size:var(--text-form-title)!important; line-height:1.35; }
+body.design-boa #hero-form-title { font-size:var(--text-card-title)!important; line-height:1.35; }
+body.design-boa :is(.reason p,.company-story>p,.model-answer,.model-intro,.extra-copy>p,.faq-answer p,.order-path li,.model-kind) { font-size:var(--text-body)!important; line-height:1.65; }
+body.design-boa :is(#models .model-question>summary,#faq .faq-item>summary h3) { font-size:var(--text-question)!important; line-height:1.45; }
+body.design-boa :is(label,label>span,label em,input,select,textarea,.consent,.consent>span,.hero-consent,.hero-consent>span,.hero-consent a,.form-note,.video-caption,.field-photo-number,.extra-tags,.extra-tags>span,.footer p,.footer a,.footer button,.footer span,.footer dt,.footer dd,.footer bdi,.sticky-contact>a>span,.nav-wrap nav,.hero-model-link,.hero-model-link>span) { font-size:var(--text-caption)!important; }
+body.design-boa :is(.btn,.extra-order,.header .btn,.hero-enquiry .hero-submit) { font-size:var(--text-action)!important; }
+body.design-boa .hero-copy .hero-model-link { gap:4px; }
+
+/* Same filled hover as the model disclosures, lifted for the dark FAQ canvas. */
+body.design-boa #faq .faq-item:is(:hover,:focus-within) { background:linear-gradient(110deg,#254454,#315b6b); border-color:#83d8f180; color:#fff; }
+body.design-boa #faq .faq-item:is(:hover,:focus-within)>summary h3 { color:#fff; }
+body.design-boa #faq .faq-toggle { border-radius:var(--ui-radius)!important; transition:background-color 160ms ease,color 160ms ease; }
+body.design-boa #faq .faq-item:is(:hover,:focus-within) .faq-toggle { color:#83d8f1; background:#83d8f118; }
+body.design-boa #models .model-story { padding-bottom:48px; }
+body.design-boa #models .model-story+.model-story { padding-top:48px; padding-bottom:0; }
+
+/* Reference card: large media, overlapping white copy panel, badge and action. */
+body.design-boa #more-models .extra-product { border:1px solid #d8e5ec; background:#fff; box-shadow:0 5px 16px #1928320d; }
+body.design-boa #more-models .extra-image { height:auto; aspect-ratio:1.2; background:linear-gradient(125deg,#e8f0f4,#c9e8f4 80%,#f6eadb); }
+body.design-boa #more-models .extra-copy { position:relative; z-index:2; margin-top:-20px; padding:24px 20px 22px; border:0; border-radius:var(--ui-radius)!important; display:flex; flex-direction:column; gap:12px; }
+body.design-boa #more-models .extra-copy h3 { margin:0; min-height:0; }
+body.design-boa #more-models .extra-tags { display:flex; flex-wrap:wrap; gap:6px; }
+body.design-boa #more-models .extra-tags>span { padding:3px 9px; line-height:1.4; color:#385567; border:1px solid #d5e2e9; border-radius:var(--ui-radius); background:#f4f8fa; }
+body.design-boa #more-models .extra-copy>p { margin:0 0 8px; }
+body.design-boa #more-models .extra-order { margin-top:auto; width:208px; max-width:100%; }
+body.design-boa #more-models .extra-image img.product-photo { position:absolute; width:110%; max-width:none; height:110%; left:-2%; top:-8%; object-fit:cover; object-position:center; }
+
+body.design-boa #contact .order-phone { font-size:26px; padding:10px 14px; gap:10px; }
+body.design-boa #contact .order-phone>.icon { width:24px; height:24px; flex-basis:24px; }
+body.design-boa .footer.footer-editorial .footer-top h2 { font-size:18px; }
+body.design-boa .footer.footer-editorial .footer-follow h2 { font-size:22px; }
+body.design-boa .footer.footer-editorial .footer-hours { width:max-content; max-width:100%; justify-items:start; }
+body.design-boa .footer.footer-editorial .footer-hours>div { width:100%; gap:7px; }
+body.design-boa .footer.footer-editorial .footer-hours dt { flex-basis:37px; }
+body.design-boa .footer.footer-editorial .footer-hours>div:last-child { width:max-content; }
+body.design-boa .footer.footer-editorial .footer-follow .social-labels { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 8px; }
+@media(min-width:1501px) { body.design-boa .footer.footer-editorial .footer-follow .social-labels { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:1100px) { body.design-boa #more-models .extra-image { height:auto; } }
+@media(max-width:900px) {
+  body.design-boa #models .model-story { padding-bottom:44px; }
+  body.design-boa #models .model-story+.model-story { padding-top:44px; }
+}
+@media(max-width:650px) {
+  body.design-boa { --text-body:17px; --text-action:15px; --text-question:18px; --text-card-title:22px; --text-form-title:26px; }
+  body.design-boa #more-models .extra-image { height:auto; aspect-ratio:1.1; }
+  body.design-boa #more-models .extra-copy { padding:18px 12px 16px; margin-top:-12px; gap:10px; }
+  body.design-boa #more-models .extra-copy h3 { min-height:0; }
+  body.design-boa #more-models .extra-order { width:100%; padding:5px!important; gap:5px!important; line-height:1.2!important; }
+  body.design-boa #contact .order-phone { font-size:24px; padding:9px 12px; gap:9px; }
+  body.design-boa #contact .order-phone>.icon { width:22px; height:22px; flex-basis:22px; }
+  body.design-boa .footer.footer-editorial .footer-hours-group { position:relative; display:block; }
+  body.design-boa .footer.footer-editorial .footer-hours-group>.icon { position:absolute; right:-16px; top:7px; margin:0; }
+  body.design-boa .footer.footer-editorial .footer-hours { max-width:none; }
+  body.design-boa .footer.footer-editorial .footer-hours>div { gap:6px; }
+  body.design-boa .footer.footer-editorial .footer-hours dt { flex-basis:38px; }
+}
+@media(min-width:361px) and (max-width:650px) { body.design-boa .footer.footer-editorial .footer-follow .social-labels { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(prefers-reduced-motion:reduce) { body.design-boa #faq .faq-toggle { transition:none; } }
+body.design-boa.motion-paused #faq .faq-toggle { transition:none; }

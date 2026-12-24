@@ -1,0 +1,5 @@
+/* Preserve the existing center product slot and responsive dimensions. */
+body.design-boa #laundry-scene[data-state="blueprint-wind"]{position:relative}
+body.design-boa #laundry-scene[data-state="blueprint-wind"] .scene-poster{opacity:1!important}
+body.design-boa #laundry-scene .blueprint-wind-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform:none!important;opacity:1!important;background:transparent}
+body.design-boa #laundry-scene[data-wind-ready="true"] .scene-poster{opacity:0!important}

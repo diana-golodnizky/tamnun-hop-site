@@ -1,0 +1,160 @@
+/* Match the corporate site's landing-dark-surfaces.css. */
+body.design-boa main :is(.duo-grid, #gallery, #why, #faq, #contact) {
+  background:
+    radial-gradient(ellipse at 92% 8%, #30b4e847 0%, #30b4e800 60%),
+    radial-gradient(ellipse at 4% 92%, #ff9c3636 0%, #ff9c3600 58%),
+    #080f16;
+}
+
+/* Lift dark panels off the gradient while preserving the light active FAQ. */
+body.design-boa #why .comfort-benefits .reason,
+body.design-boa #contact .lead-form.full,
+body.design-boa #faq .faq-item:not([open], :hover, :focus-within) {
+  background: linear-gradient(120deg, #30495aeb, #233c4dec);
+  border-color: rgb(164 223 244 / 43%);
+  box-shadow: inset 0 1px 0 #ffffff0d, 0 6px 20px #020d1714;
+}
+
+/* Give the rack more space only while the cards flank it. */
+@media (width > 1024px) {
+  body.design-boa #why .comfort-benefits > .product-motion {
+    width: 84%;
+    justify-self: center;
+    margin-right: 5%;
+  }
+}
+
+/* Round controls independently of the shared card and media frame radius. */
+body.design-boa :is(.btn, .extra-order, .order-phone, .icon-button, .dialog-close,
+    .duo-more, .plain-link, .field-gallery-controls button, .sticky-contact > a,
+    .sticky-contact > a > span, .field-photo-zoom, .review-zoom, .play,
+    .lead-form input:not([type="checkbox"]), .lead-form select),
+body.design-boa #faq .faq-toggle,
+body.design-boa :is(.btn, .extra-order) .cta-arrow,
+body.design-boa .sticky-contact > .sticky-order > .boa-icon-window {
+  border-radius: 999px !important;
+}
+
+body.design-boa #contact .lead-form textarea {
+  border-radius: 24px !important;
+}
+
+/* Keep the native resize target, inset its grip inside the rounded RTL field. */
+body.design-boa #contact .lead-form textarea::-webkit-resizer {
+  background: linear-gradient(45deg, transparent 39%, #637783 40% 47%,
+    transparent 48% 65%, #637783 66% 73%, transparent 74%) top right / 9px 9px no-repeat;
+}
+
+@media (max-width: 900px) {
+  body.design-boa .sticky-contact {
+    --ui-radius: 999px;
+  }
+}
+
+/* Keep the enquiry band white and distinguish its fields from the surface. */
+body.design-boa main .duo-hero #quick-contact.hero-enquiry {
+  background: #fff;
+  color: #142832;
+}
+body.design-boa main #quick-contact .hero-enquiry-heading :is(#hero-form-title, .hero-consent, .hero-consent span, .hero-consent a) {
+  color: #142832 !important;
+  text-shadow: none;
+  text-decoration-color: currentColor;
+  border-color: currentColor;
+}
+@media (max-width: 767px) {
+  body.design-boa { --mobile-rule-width: min(240px, 75vw); }
+  /* Set the variables on the line itself, overriding the inherited text measurements. */
+  body.design-boa .heading-rule-host::after {
+    --heading-rule-width: var(--mobile-rule-width);
+    --heading-rule-left: calc(50% - var(--mobile-rule-width) / 2);
+  }
+  body.design-boa main #quick-contact .hero-enquiry-heading #hero-form-title {
+    padding-bottom: 13px;
+    background: linear-gradient(#c5dce6, #c5dce6) center bottom / var(--mobile-rule-width) 1px no-repeat;
+  }
+}
+/* Keep the same length across sections when the footer uses two narrow columns. */
+@media (650px < width <= 767px) {
+  body.design-boa { --mobile-rule-width: calc(30vw - 10px); }
+}
+/* These two headings switch to right alignment above 760px. */
+@media (760px < width <= 767px) {
+  body.design-boa :is(#about-title, #contact-title).heading-rule-host::after {
+    --heading-rule-left: calc(100% - var(--mobile-rule-width));
+  }
+}
+body.design-boa main #quick-contact .hero-field input {
+  background: #f0f7fa;
+  border: 1px solid #748e9c;
+  border-radius: 999px !important;
+  box-shadow: none;
+  color: #142832;
+}
+body.design-boa main #quick-contact .hero-field input::placeholder {
+  color: #465f6e;
+  opacity: 1;
+}
+body.design-boa main #quick-contact .hero-field input:focus {
+  background: #fff;
+  border-color: transparent;
+  outline: 2px solid #077897;
+  outline-offset: 1px;
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  body.design-boa main #quick-contact .hero-field input:not(:focus) {
+    outline: 1px solid currentColor;
+  }
+}
+body.design-boa main #quick-contact .hero-consent a {
+  color: #006986 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.design-boa main #quick-contact button.btn.hero-submit {
+  --cta-fill: #2ab3df;
+  --cta-hover: #159fc7;
+  background: var(--cta-fill) !important;
+}
+body.design-boa main #quick-contact button.btn.hero-submit:is(:hover,:focus-visible) {
+  background: var(--cta-hover) !important;
+}
+body.design-boa main #quick-contact button.btn.hero-submit,
+body.design-boa main #quick-contact button.btn.hero-submit .hero-submit-label {
+  color: #102733 !important;
+}
+body.design-boa main #quick-contact button.hero-submit .cta-arrow {
+  background: #70ed9a !important;
+}
+
+body.design-boa main #quick-contact button.hero-submit .cta-arrow .icon {
+  color: #0a3625 !important;
+  width: 24px;
+  height: 24px;
+}
+body.design-boa main #quick-contact button.hero-submit .boa-icon-window {
+  width: 24px;
+  height: 24px;
+}
+
+body.design-boa main .tone-dark > .reference-ambient {
+  display: none;
+}
+
+/* Additional lower-right glow on the corporate contact section. */
+body.design-boa main #contact {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+body.design-boa main #contact::before {
+  content: "";
+  position: absolute;
+  right: -170px;
+  bottom: -100px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(ellipse, #30b4e817, transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+}

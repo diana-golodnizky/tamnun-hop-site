@@ -1,0 +1,15 @@
+/* Hero-only revision: identical layout, compact original-motion film. */
+body.design-boa .hero-media{background:#deeffb}
+body.design-boa .hero-media>img,
+body.design-boa .hero-media>video{width:100%;height:100%;min-height:100%;object-fit:contain;object-position:left center;mask-image:none;-webkit-mask-image:none}
+/* The outer icon window bobs; the existing inner hover animation stays intact. */
+body.design-boa .hero-copy .hero-model-link>.boa-icon-window{animation:hero-scroll-hint-v104 1.65s ease-in-out infinite;will-change:translate}
+@keyframes hero-scroll-hint-v104{0%,100%{translate:0 -3px}50%{translate:0 4px}}
+body.design-boa.motion-paused .hero-copy .hero-model-link>.boa-icon-window{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){body.design-boa .hero-copy .hero-model-link>.boa-icon-window{animation:none;translate:0 0}}
+@media(max-width:900px){
+ body.design-boa .hero-media{background-image:url('assets/hero-functional-v104.webp');background-size:auto 100%;background-position:right center;background-repeat:no-repeat}
+ body.design-boa .hero-media>img,
+ body.design-boa .hero-media>video{height:152px;min-height:0;object-position:left center;mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),transparent);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),transparent)}
+}
+@media(max-width:650px){body.design-boa .hero-media>img,body.design-boa .hero-media>video{height:124px}}

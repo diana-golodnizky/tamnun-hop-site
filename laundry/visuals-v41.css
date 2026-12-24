@@ -1,0 +1,29 @@
+/* Dark-dominant, drifting amber light replaces the previous photo backgrounds. */
+body.design-boa main :is(#why,#gallery,#faq,#contact){background:#192832}
+body.design-boa main .tone-dark>.reference-ambient{background:#192832;contain:paint}
+body.design-boa main .tone-dark>.reference-ambient>img{display:none}
+body.design-boa main .tone-dark>.reference-ambient:before,
+body.design-boa main .tone-dark>.reference-ambient:after{content:'';position:absolute;inset:-25%;pointer-events:none;animation-play-state:paused}
+body.design-boa main .tone-dark>.reference-ambient:before{background:radial-gradient(ellipse at 18% 36%,#f7921247,transparent 43%),radial-gradient(ellipse at 78% 76%,#f7921217,transparent 39%);animation:amber-drift-primary 22s ease-in-out infinite alternate;animation-play-state:paused}
+body.design-boa main .tone-dark>.reference-ambient:after{background:radial-gradient(ellipse at 83% 27%,#f792122e,transparent 36%),radial-gradient(ellipse at 37% 80%,#192832,transparent 48%);animation:amber-drift-secondary 29s ease-in-out infinite alternate;animation-play-state:paused}
+body.design-boa main .tone-dark.is-animated-visible>.reference-ambient:before,
+body.design-boa main .tone-dark.is-animated-visible>.reference-ambient:after{animation-play-state:running}
+body.design-boa #gallery>.reference-ambient:before{animation-delay:-8s}
+body.design-boa #faq>.reference-ambient:before{animation-delay:-15s}
+body.design-boa #contact>.reference-ambient:after{animation-delay:-12s}
+@keyframes amber-drift-primary{0%{transform:translate(-5%,-4%) scale(1)}50%{transform:translate(8%,3%) scale(1.08)}100%{transform:translate(15%,-6%) scale(1.03)}}
+@keyframes amber-drift-secondary{0%{transform:translate(6%,5%) scale(1.05)}50%{transform:translate(-6%,-3%) scale(1)}100%{transform:translate(-15%,8%) scale(1.1)}}
+body.design-boa.motion-paused main .tone-dark>.reference-ambient:before,
+body.design-boa.motion-paused main .tone-dark>.reference-ambient:after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){body.design-boa main .tone-dark>.reference-ambient:before,body.design-boa main .tone-dark>.reference-ambient:after{animation:none}}
+
+/* Preserve the button dimensions and use the requested orange in the header. */
+body.design-boa .header .nav-actions>.btn.order{background:#f79212;border-color:#f79212;color:#192832}
+body.design-boa .header .nav-actions>.btn.order:is(:hover,:focus-visible){background:#e98408;border-color:#e98408}
+@media(hover:hover){body.design-boa .boa-action:hover:not(:disabled){transform:translateY(-2px)}}
+body.design-boa .boa-action:focus-visible:not(:disabled){transform:translateY(-2px)}
+body.design-boa.motion-paused .boa-action:is(:hover,:focus-visible){transform:none}
+@media(prefers-reduced-motion:reduce){body.design-boa .boa-action:is(:hover,:focus-visible):not(:disabled){transform:none}}
+
+/* Thin, visible focus indication for every form field, including the Hero. */
+body.design-boa #main :is(input,select,textarea):is(:focus,:focus-visible){outline:1px solid #2ab3df;outline-offset:1px;box-shadow:none}

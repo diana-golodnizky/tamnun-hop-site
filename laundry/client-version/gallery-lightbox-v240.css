@@ -1,0 +1,173 @@
+/* Gallery photos determine their own dialog size; the complete image remains visible. */
+.installation-frame { position: relative; }
+/* The factory player shares the gallery controls' shape and placement. */
+body.design-boa :is(#gallery .field-photo-zoom, #about .company-film > .video-poster > .play, .field-photo-number) {
+  background: #192832c9;
+  color: white;
+  border: 0;
+  border-radius: 999px !important;
+  box-shadow: none;
+}
+body.design-boa :is(#gallery .field-photo-zoom, #about .company-film > .video-poster > .play) {
+  inset: auto auto 16px 17px;
+  width: 32px;
+  height: 32px;
+}
+body.design-boa #about .company-film > .video-poster > .play {
+  background: #fff;
+  color: #192832;
+}
+body.design-boa #about .company-film .play .icon {
+  width: 17px;
+  height: 17px;
+  margin-left: 1px;
+}
+body.design-boa :is(#gallery, .installation-frame) .field-photo-number {
+  position: absolute;
+  bottom: 16px;
+  right: 17px;
+  display: inline-flex;
+  direction: rtl;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px;
+  min-height: 32px;
+  font: 400 15px/1.35 "Noto Sans Hebrew", Arial, sans-serif;
+  pointer-events: none;
+}
+.field-photo-number bdi {
+  padding-left: 9px;
+  border-left: 1px solid #ffffff54;
+  color: #88e1f6;
+  font-weight: 500;
+}
+.rack-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #91e1f5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+  filter: drop-shadow(0 1px 1.5px #061c2a) drop-shadow(0 0 2px #061c2ac9);
+}
+.rack-motion .rack-height { vector-effect: non-scaling-stroke; }
+.installation-frame .rack-height { stroke-width: clamp(2px, .35vmin, 3px); }
+.field-photo .rack-motion { stroke-width: 2.4px; }
+.field-photo .rack-height { stroke-width: 2px; }
+@media (min-width: 720px) {
+  .installation-frame .rack-motion { stroke-width: 1.65px; }
+}
+/* Photo 04: the fixed spindle projects to (356.5, 282) in the 400-unit viewBox.
+   The tip follows the same ellipse as the dashed trail, tangent to the turn. */
+.rack-orbit { stroke-dasharray: 46 54; stroke-dashoffset: 46; }
+.rack-tip {
+  offset-path: path("M375 282a18.5 9 0 1 0-37 0 18.5 9 0 1 0 37 0Z");
+  offset-anchor: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.field-photo.show-motion, .installation-frame) .rack-motion path {
+    animation: var(--rack-movement) 4.8s cubic-bezier(.42,0,.71,.5) infinite;
+  }
+  .rack-height { --rack-movement: rack-lift; }
+  .rack-orbit { --rack-movement: rack-trail; }
+  .rack-tip { --rack-movement: rack-turn; }
+  body:is(.motion-paused,.rack-paused) :is(.field-photo, .installation-frame) .rack-motion path,
+  body.modal-open #gallery .rack-motion path {
+    animation-play-state: paused !important;
+  }
+}
+.field-gallery-track { position: relative; }
+.rack-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff61;
+  border-radius: 50%;
+  padding: 0;
+  color: white;
+  background: #102733c9;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+.field-gallery-track .rack-toggle { right: auto; }
+.rack-toggle .icon { width: 17px; height: 17px; fill: currentColor; }
+.rack-toggle:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+@media (hover: hover) {
+  .rack-toggle:not(:hover,:focus-visible,[aria-pressed="true"]) { opacity: 0; }
+  .field-photo:hover + .rack-toggle,
+  .installation-frame:hover .rack-toggle { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rack-toggle { display: none; }
+}
+@keyframes rack-lift {
+  0%, 100% { transform: translateY(0); animation-timing-function: ease-in-out; }
+  50% { transform: translateY(-12px); animation-timing-function: ease-in-out; }
+}
+/* Lift counterclockwise, then wind back clockwise. Keep a short arc
+   at the stops and switch it behind the tip when the direction changes. */
+@keyframes rack-trail {
+  0%, 100% { stroke-dashoffset: 15; stroke-dasharray: 15 85; opacity: .72; }
+  25% { stroke-dashoffset: -4; stroke-dasharray: 46 54; opacity: 1; animation-timing-function: cubic-bezier(.29,.5,.58,1); }
+  49.99% { stroke-dashoffset: -85; stroke-dasharray: 15 85; opacity: .72; }
+  50% { stroke-dashoffset: -100; stroke-dasharray: 15 85; opacity: .72; }
+  75% { stroke-dashoffset: -50; stroke-dasharray: 46 54; opacity: 1; animation-timing-function: cubic-bezier(.29,.5,.58,1); }
+  99.99% { stroke-dashoffset: 0; stroke-dasharray: 15 85; opacity: .72; }
+}
+@keyframes rack-turn {
+  0%, 100% { offset-distance: 0%; offset-rotate: auto; }
+  25%, 75% { offset-distance: 50%; animation-timing-function: cubic-bezier(.29,.5,.58,1); }
+  49.99% { offset-distance: 100%; offset-rotate: auto; }
+  50% { offset-distance: 100%; offset-rotate: auto 180deg; }
+  99.99% { offset-distance: 0%; offset-rotate: auto 180deg; }
+}
+/* Keep the annotated handle aligned with its arrow on hover. */
+body.design-boa #gallery .field-photo:has(.rack-motion):hover img { transform: none; }
+.installation-frame .field-photo-number { z-index: 1; }
+body.design-boa #media-dialog .installation-frame .field-photo-number {
+  font-size: clamp(15px, 2.1vmin, 21px);
+  bottom: 5%;
+  right: 5%;
+}
+body.design-boa #media-dialog.gallery-photo-dialog {
+  width: max-content;
+  max-width: min(84vw, 960px);
+  max-height: 78dvh;
+  padding: 0;
+  background: transparent;
+}
+body.design-boa #media-dialog.gallery-photo-dialog #media-content {
+  width: auto;
+  min-height: 0;
+  display: block;
+  line-height: 0;
+  border-radius: inherit;
+}
+body.design-boa #media-dialog.gallery-photo-dialog #media-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(84vw, 960px);
+  max-height: 78dvh;
+  margin: 0;
+  object-fit: contain;
+}
+body.design-boa #media-dialog.gallery-photo-dialog #media-title {
+  display: none;
+}
+
+@media (max-width: 600px) {
+ body.design-boa #media-dialog.gallery-photo-dialog,
+ body.design-boa #media-dialog.gallery-photo-dialog #media-content img {
+  max-width: 80vw;
+  max-height: 72dvh;
+ }
+}

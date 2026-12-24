@@ -1,0 +1,22 @@
+/* Match the main product CTA height without changing the form layout or width. */
+body.design-boa #contact form.full>button.btn.order {
+  height:52px;
+  min-height:52px;
+  padding:6px 18px 6px 6px;
+}
+
+/* The footer social panel uses the hero enquiry's dark base color. */
+body.design-boa .footer.footer-editorial .footer-follow { background:#192832; }
+body.design-boa .footer.footer-editorial .footer-follow h2 { color:#fff; }
+body.design-boa .footer.footer-editorial .footer-follow p { color:#dde8ee!important; }
+body.design-boa .footer.footer-editorial .footer-follow .social-labels>a { color:#dde8ee; }
+body.design-boa .footer.footer-editorial .footer-follow .social-labels .icon { color:#30b4e8; }
+body.design-boa .footer.footer-editorial .footer-follow .social-labels>a:is(:hover,:focus-visible) { color:#fff; }
+body.design-boa .footer.footer-editorial .footer-follow .social-labels>a:is(:hover,:focus-visible) .icon { color:#fff; }
+body.design-boa .footer.footer-editorial .footer-follow :focus-visible { outline-color:#30b4e8; }
+
+body.design-boa .footer.footer-editorial .footer-hours { display:grid; gap:4px; margin:12px 0 0; color:#536d7d; font-size:15px; line-height:1.65; }
+body.design-boa .footer.footer-editorial .footer-hours>div { display:grid; grid-template-columns:34px max-content; gap:6px; align-items:baseline; }
+body.design-boa .footer.footer-editorial .footer-hours :is(dt,dd) { margin:0; }
+body.design-boa .footer.footer-editorial .footer-nav a { display:inline-flex; align-items:center; gap:8px; }
+body.design-boa .footer.footer-editorial .footer-nav .icon { width:16px; height:16px; }

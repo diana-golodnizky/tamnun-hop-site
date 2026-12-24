@@ -1,0 +1,22 @@
+/* True line windows preserve the original selectable, accessible source text. */
+body.design-boa .k117-text{position:relative}
+body.design-boa .k117-source{display:block!important;position:relative;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;white-space:inherit!important}
+body.design-boa .k117-overlay{position:absolute!important;inset:0;display:block!important;pointer-events:none;user-select:none;font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+body.design-boa :is(.k117-line-mask,.k117-line,.k117-word){font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+body.design-boa .k117-line-mask{position:absolute;display:block!important;overflow:clip;text-align:inherit;white-space:nowrap}
+body.design-boa .k117-line{display:block!important;white-space:nowrap}
+body.design-boa .k117-word{display:inline-block!important}
+body.design-boa .k117-pending .k117-line,body.design-boa .k117-pending .k117-word{transform:translateY(101%)}
+body.design-boa .k117-pending .k117-line:has(.k117-word){transform:none}
+body.design-boa :is(.k117-pending,.k117-entering)>.k117-source{opacity:0}
+body.design-boa .k117-pending:not(.k117-text){opacity:0}
+body.design-boa .about-eyebrow{display:block;font-size:15px;line-height:1.5;color:#a8d9eb;letter-spacing:.04em;margin-bottom:12px;text-align:center}
+body.design-boa #models .model-video>img{object-fit:cover}
+@media(prefers-reduced-motion:reduce){
+ body.design-boa .k117-source{opacity:1!important}
+ body.design-boa .k117-overlay{display:none!important}
+ body.design-boa .k117-pending{opacity:1!important}
+}
+body.design-boa.motion-paused .k117-source{opacity:1!important}
+body.design-boa.motion-paused .k117-overlay{display:none!important}
+body.design-boa.motion-paused .k117-pending{opacity:1!important}

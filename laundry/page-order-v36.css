@@ -1,0 +1,29 @@
+/* Only palette changes for the new order; no section layout rules. */
+body.design-boa main :is(#gallery,#faq){background:radial-gradient(ellipse at 12% 20%,#12587570,transparent 58%),linear-gradient(120deg,#10232e,#192b35 65%,#11242e);color:#fff}
+body.design-boa main :is(#who-we-are,#more-models){background:#fff;color:#192b35}
+body.design-boa #gallery .media-gallery-heading h2,body.design-boa #faq .section-top h2{color:#fff}
+body.design-boa #gallery .media-gallery-heading{border-color:#ffffff26}
+body.design-boa #gallery .field-gallery-controls button{color:#fff;border-color:#ffffff35;background:#ffffff12}
+body.design-boa #gallery .field-photo{border-color:#ffffff26}
+body.design-boa #faq .faq-item{background:#ffffff0a;border-color:#ffffff26;color:#fff}
+body.design-boa #faq .faq-item[open]{background:#ffffff10;border-color:#2ab3df80}
+body.design-boa #faq :is(summary,summary h3,.faq-toggle){color:#fff;background:transparent}
+body.design-boa #faq .faq-answer p{color:#d8e5ec}
+body.design-boa #faq .faq-answer a{color:#83d8f1}
+body.design-boa #faq .faq-toggle{border-color:#ffffff35}
+body.design-boa #who-we-are .who-copy h2{color:#192b35}
+body.design-boa #who-we-are :is(.who-intro,.who-description p){color:#4a626f}
+body.design-boa #who-we-are .who-facts{background:#f4f8fa;border-color:#d7e4eb;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.design-boa #who-we-are .who-facts>div{border-color:#cbdde7}
+body.design-boa #who-we-are .who-facts strong{color:#192b35}
+body.design-boa #who-we-are .who-facts span{color:#536c79}
+body.design-boa #who-we-are .who-halo{display:none}
+body.design-boa #more-models .section-top h2{color:#192b35}
+body.design-boa #more-models .extra-product,body.design-boa #more-models .extra-copy{color:#192b35;background:#fff;border-color:#d7e4eb}
+body.design-boa #more-models .extra-copy h3{color:#192b35}
+body.design-boa #more-models .extra-copy p,body.design-boa #more-models .extra-type{color:#536c79}
+body.design-boa #more-models .section-top{border-color:#d7e4eb}
+/* The sole requested geometry adjustment: a slightly shorter Hero. */
+@media(min-width:901px){body.design-boa .hero-photo{height:clamp(560px,41.4vw,730px);min-height:560px}}
+@media(max-width:900px){body.design-boa .hero-photo{padding-top:308px}}
+@media(max-width:650px){body.design-boa .hero-photo{padding-top:216px}}

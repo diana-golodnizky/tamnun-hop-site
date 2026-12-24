@@ -1,0 +1,38 @@
+/* One section rhythm. Existing content grids, copy, media and section order stay intact. */
+body.design-boa{--chapter-space:clamp(72px,5.625vw,108px)}
+body.design-boa main :is(#models,#why,#about,#gallery,#reviews,#faq,#partners,#more-models,#contact){padding-block:var(--chapter-space);margin-block:0}
+body.design-boa :is(.decision-chapter,.additional-chapter,.media-order-chapter){padding-block:0}
+
+/* The floating enquiry is centered precisely on the Hero's lower edge. */
+body.design-boa .hero-photo{--hero-form-half:85px;margin-bottom:var(--hero-form-half);overflow:visible}
+body.design-boa .hero-photo .hero-enquiry{position:absolute;top:100%;bottom:auto;left:5.3%;right:5.3%;width:auto;margin:0;translate:0 -50%}
+
+/* The social heading uses the same text-width, 1px divider as a dark section. */
+body.design-boa .footer.footer-editorial .footer-follow{--section-rule:#ffffff29}
+body.design-boa .footer.footer-editorial .footer-follow h2.heading-rule-host::after{height:1px;background:var(--section-rule)!important;border-radius:0}
+
+/* Scale the phone glyph with the existing number rather than enlarging the pill. */
+body.design-boa #contact .order-phone>.icon{width:1.1em;height:1.1em;flex:0 0 1.1em}
+body.design-boa .footer.footer-editorial .footer-hours-group>.icon{margin:calc((var(--hours-first-row-height,32px) - 17px)/2) 0 0;width:17px;height:17px;align-self:start}
+
+/* Identical company-CTA motion: 450ms arrow exit/re-entry, no moving text or frames. */
+body.design-boa .boa-action{--boa-ease:cubic-bezier(.215,.61,.355,1)}
+body.design-boa .boa-action .boa-icon-window{--roll-x:-100%;--roll-y:0%}
+body.design-boa .boa-action .boa-icon-window>.icon{animation:none!important;translate:none!important;transition:opacity .45s var(--boa-ease),transform .45s var(--boa-ease)}
+body.design-boa .boa-action .boa-icon-window>.icon:not(.boa-icon-copy){transform:translate(0);opacity:1}
+body.design-boa .boa-action .boa-icon-window>.boa-icon-copy{transform:translate(100%,0);opacity:0}
+body.design-boa .boa-action:is(:hover,:focus-visible) .boa-icon-window>.icon:not(.boa-icon-copy){transform:translate(-100%,0);opacity:0}
+body.design-boa .boa-action:is(:hover,:focus-visible) .boa-icon-window>.boa-icon-copy{transform:translate(0);opacity:1}
+body.design-boa .hero-copy .hero-model-link::after{content:none!important;display:none!important}
+body.design-boa .hero-copy .hero-model-link>.boa-icon-window{width:16px;height:16px;flex:0 0 16px;color:var(--hero-ink)}
+body.design-boa .hero-copy .hero-model-link .boa-icon-window>.icon{width:16px;height:16px;color:inherit}
+body.design-boa .boa-action:is(:hover,:focus-visible){scale:1}
+body.design-boa.motion-paused .boa-action .boa-icon-window>.icon{transition:none}
+@media(min-width:901px){body.design-boa .hero-photo .hero-copy{top:calc(-1 * var(--hero-copy-lift,0px))}}
+@media(max-width:900px){
+  body.design-boa{--chapter-space:72px}
+  body.design-boa .hero-photo{--hero-form-half:150px}
+  body.design-boa .hero-photo .hero-photo-inner{padding-bottom:calc(var(--hero-form-half) + 24px)}
+}
+@media(max-width:650px){body.design-boa{--chapter-space:54px}body.design-boa .hero-photo{--hero-form-half:185px}}
+@media(prefers-reduced-motion:reduce){body.design-boa .boa-action .boa-icon-window>.icon{transition:none}}

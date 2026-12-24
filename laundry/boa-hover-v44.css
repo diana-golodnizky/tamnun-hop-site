@@ -1,0 +1,7 @@
+/* BOA's 450 ms icon re-entry, with stationary button frames and labels. */
+@media(hover:hover){body.design-boa .boa-action:hover:not(:disabled){transform:none}}
+body.design-boa .boa-action:focus-visible:not(:disabled){transform:none}
+/* The icon cell stays in its original position; only its icon moves. */
+body.design-boa .boa-action:is(:hover,:focus-visible) .cta-arrow{transform:none}
+body.design-boa.motion-paused .boa-action:is(:hover,:focus-visible):not(:disabled){transform:none}
+@media(prefers-reduced-motion:reduce){body.design-boa .boa-action:is(:hover,:focus-visible):not(:disabled){transform:none}}

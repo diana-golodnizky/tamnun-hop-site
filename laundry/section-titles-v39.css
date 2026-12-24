@@ -1,0 +1,2 @@
+/* One responsive size for the ten main section headings. */
+body.design-boa :is(#match-title,#why-title,#about-title,#gallery-title,#reviews-title,#faq-title,#who-title,#partners-title,#more-title,#contact-title){font-size:clamp(36px,4vw,64px)}

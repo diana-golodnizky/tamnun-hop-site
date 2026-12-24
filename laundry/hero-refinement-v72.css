@@ -1,0 +1,12 @@
+/* Consistent grouping between headline, description, offer and model link. */
+@media(min-width:901px){
+ body.design-boa .hero-copy{top:-27px}
+ body.design-boa .hero-copy .hero-sub{margin-top:20px}
+ body.design-boa .hero-copy .hero-offer{margin-top:14px}
+ body.design-boa .hero-copy .hero-model-link{margin-top:10px}
+}
+@media(max-width:900px){
+ body.design-boa .hero-copy .hero-sub{margin-top:18px}
+ body.design-boa .hero-copy .hero-offer{margin-top:16px}
+ body.design-boa .hero-copy .hero-model-link{margin-top:12px}
+}

@@ -1,0 +1,53 @@
+body.design-boa { --ui-radius:8px; --frame-radius:var(--ui-radius); }
+
+/* One radius for visible frames and controls; full-bleed section edges stay square. */
+body.design-boa :is(.btn,.extra-order,.hero-motion,.icon-button,.field-gallery-controls button,.sticky-contact,.sticky-contact>a,.sticky-contact>a>span,.social-icons>a,.mobile-social>a,.dialog-close,.hero-enquiry,.hero-offer,.company-panel,.reason,.full,.footer-follow,.customer-review,.customer-review-image,.extra-product,.model-media,.model-video,.video-poster,.field-gallery-viewport,.field-photo,.faq-item,.model-question,.media-dialog,.policy-dialog,.toast,.cta-arrow,.model-question-arrow,.model-number,.field-photo-number,.field-photo-zoom,.review-zoom,.model-play,.play,.order-phone,.extra-image>span,input:not([type=checkbox]),select,textarea) { border-radius:var(--ui-radius)!important; }
+
+/* Shared primary action measurements, retaining the orange header action. */
+body.design-boa :is(.btn,.extra-order) {
+  display:inline-flex; align-items:center!important; justify-content:space-between!important;
+  height:52px!important; min-height:52px!important;
+  padding:5px 18px 5px 6px!important; gap:16px!important;
+  font-size:16px!important; font-weight:700!important; line-height:1.25!important;
+  background:#2ab3df; border:1px solid #2ab3df; color:#192832; box-shadow:none!important;
+}
+body.design-boa :is(.btn,.extra-order):is(:hover,:focus-visible) { background:#159fc7; border-color:#159fc7; transform:none!important; scale:1!important; }
+body.design-boa :is(.btn,.extra-order) .cta-arrow { display:grid; place-items:center; width:36px!important; height:36px!important; flex:0 0 36px!important; padding:8px!important; background:#ffffff32; }
+body.design-boa :is(.btn,.extra-order) .cta-arrow .icon { width:20px; height:20px; }
+body.design-boa .header .btn { height:46px!important; min-height:46px!important; font-size:15px!important; padding:5px 14px 5px 5px!important; background:#f79212; border-color:#f79212; }
+body.design-boa .header .btn:is(:hover,:focus-visible) { background:#ec8509; border-color:#ec8509; }
+body.design-boa .header .btn .cta-arrow { width:32px!important; height:32px!important; flex-basis:32px!important; padding:6px!important; }
+body.design-boa .hero-enquiry .hero-submit { border-radius:var(--ui-radius)!important; font-size:15px!important; gap:12px!important; }
+body.design-boa .hero-enquiry .hero-field input { height:52px!important; min-height:52px!important; }
+body.design-boa :is(.btn,.extra-order,.icon-button,.field-gallery-controls button,.dialog-close,.hero-motion):focus-visible { outline:2px solid #1185ab; outline-offset:3px; }
+
+body.design-boa #gallery .field-photo { flex-basis:calc((100% - 60px)/4); }
+body.design-boa #models .section-top { gap:4px; }
+body.design-boa #models .model-intro { margin-top:0; }
+
+/* Same pale panel, cyan edge and strong numerals as the Hero offer. */
+body.design-boa #contact .order-phone {
+  display:inline-flex; align-items:center; justify-content:flex-start;
+  width:max-content; max-width:100%; gap:16px; margin-top:24px;
+  padding:16px 22px; background:#ffffffed;
+  border:1px solid #c5dce5; border-inline-start:4px solid #2ab3df;
+  box-shadow:0 8px 24px #192b3508;
+  font-size:clamp(32px,2.8vw,44px); font-weight:800; line-height:1.1; letter-spacing:-.02em;
+  color:#192832!important; text-decoration:none;
+  transition:background-color 180ms ease,border-color 180ms ease;
+}
+body.design-boa #contact .order-phone>.icon { width:32px; height:32px; flex:0 0 32px; color:#1399c1; }
+body.design-boa #contact .order-phone:is(:hover,:focus-visible) { background:#fff; border-color:#30b4e8; }
+body.design-boa #contact .order-phone:focus-visible { outline:2px solid #83d8f1; outline-offset:4px; }
+@media(max-width:900px) { body.design-boa #gallery .field-photo { flex-basis:calc((100% - 20px)/2); } }
+@media(max-width:650px) {
+  body.design-boa #gallery .field-photo { flex-basis:87%; }
+  body.design-boa :is(.btn,.extra-order) { height:48px!important; min-height:48px!important; padding:5px 12px 5px 5px!important; gap:10px!important; font-size:15px!important; line-height:1.25!important; }
+  body.design-boa :is(.btn,.extra-order) .cta-arrow { width:32px!important; height:32px!important; flex-basis:32px!important; padding:6px!important; }
+  body.design-boa .header .btn { height:44px!important; min-height:44px!important; }
+  body.design-boa .hero-enquiry .hero-field input { height:48px!important; min-height:48px!important; }
+  body.design-boa #contact .order-phone { padding:14px 16px; gap:12px; font-size:clamp(26px,7.4vw,32px); }
+  body.design-boa #contact .order-phone>.icon { width:26px; height:26px; flex-basis:26px; }
+}
+@media(prefers-reduced-motion:reduce) { body.design-boa #contact .order-phone { transition:none; } }
+body.design-boa.motion-paused #contact .order-phone { transition:none; }

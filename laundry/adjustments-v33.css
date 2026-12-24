@@ -1,0 +1,30 @@
+/* Wider contact fields, smaller submit; existing copy and Hero dimensions retained. */
+body.design-boa .hero-lead-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 188px}
+body.design-boa .hero-enquiry .hero-lead-form button.hero-submit{font-size:15px;line-height:1.4;gap:8px;padding:6px 10px 6px 6px}
+body.design-boa .hero-submit-label{min-width:0;flex:1;white-space:normal;line-height:1.35;text-align:center}
+body.design-boa .hero-submit .cta-arrow{width:32px;height:40px;flex-basis:32px}
+body.design-boa .hero-submit .cta-arrow>.icon{width:19px;height:19px}
+/* The offer reads as a deliberate price panel, using the existing brand palette. */
+body.design-boa .hero-offer{display:flex;align-items:center;justify-content:flex-start;width:max-content;max-width:100%;gap:26px;margin-top:22px;margin-inline:0;padding:12px 20px;background:#ffffffc7;border:1px solid #c5dce5;border-inline-start:4px solid #2ab3df;border-radius:8px;box-shadow:0 8px 24px #192b3508}
+body.design-boa .hero-offer>span{font-size:19px;font-weight:650;line-height:1.45;color:#284553}
+body.design-boa .hero-offer .hero-price{display:inline-flex;align-items:baseline;gap:5px;margin:0;padding:0;font-size:54px;line-height:1;font-weight:800;letter-spacing:-.04em;color:#192b35}
+body.design-boa .hero-offer .hero-price small{font-size:25px;line-height:1;color:#1399c1;font-weight:600}
+/* Restore the V30 benefits composition shown in the user's screenshot. */
+body.design-boa #why .comfort-inner>.section-top{margin-bottom:48px}
+body.design-boa #why .comfort-benefits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto auto;gap:28px 27px;align-items:stretch}
+body.design-boa #why .reason-1{grid-column:1;grid-row:1}
+body.design-boa #why .reason-2{grid-column:1;grid-row:2}
+body.design-boa #why .reason-3{grid-column:3;grid-row:1}
+body.design-boa #why .reason-4{grid-column:3;grid-row:2}
+body.design-boa #why .comfort-benefits .product-motion{grid-column:2;grid-row:1/3;align-self:center;width:100%;min-width:0;margin:0;background:none;border:0;box-shadow:none;overflow:visible}
+body.design-boa #why #laundry-scene{width:100%;height:420px;background:transparent;overflow:visible}
+body.design-boa #why .comfort-benefits .reason{padding:24px;border:1px solid #2ab3df26;border-radius:8px;background:#ffffff0d;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:none;text-align:right}
+body.design-boa #why .reason-number{display:block;color:#5dcee9;font-size:16px;font-weight:500;line-height:1.4;padding-bottom:20px;margin:0 0 20px;border:0;border-bottom:1px solid #2ab3df26;text-align:right}
+body.design-boa #why .comfort-benefits h3{font-size:clamp(21px,1.8vw,29px);line-height:1.3;color:#fff;font-weight:700;text-align:right;margin:0 0 14px}
+body.design-boa #why .comfort-benefits p{font-size:16px;line-height:1.85;font-weight:400;color:#d2dfe5;text-align:right;margin:0}
+body.design-boa #why .benefits-order{margin-top:0;justify-self:center}
+@media(min-width:901px){body.design-boa #why{background:radial-gradient(ellipse at 12% 20%,#125875 0%,transparent 54%),radial-gradient(ellipse at 94% 88%,#194759 0%,transparent 48%),linear-gradient(125deg,#10222c,#142a36 65%,#10222c)}body.design-boa #why .comfort-inner{padding-bottom:42px}}
+@media(min-width:901px) and (max-width:1100px){body.design-boa .hero-lead-form{grid-template-columns:1fr 1fr 160px}body.design-boa .hero-enquiry .hero-lead-form button.hero-submit{font-size:15px}body.design-boa #why .comfort-benefits{gap:20px 16px}body.design-boa #why .comfort-benefits .reason{padding:18px}body.design-boa #why .comfort-benefits h3{font-size:21px}body.design-boa #why .comfort-benefits p{font-size:15px}body.design-boa #why #laundry-scene{height:370px}}
+@media(max-width:900px){body.design-boa .hero-lead-form{grid-template-columns:1fr 1fr 176px}body.design-boa #why .comfort-benefits{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;gap:20px}body.design-boa #why .comfort-benefits .product-motion{grid-column:1/-1;grid-row:1;max-width:600px;margin:auto}body.design-boa #why .reason-1{grid-column:1;grid-row:2}body.design-boa #why .reason-2{grid-column:1;grid-row:3}body.design-boa #why .reason-3{grid-column:2;grid-row:2}body.design-boa #why .reason-4{grid-column:2;grid-row:3}body.design-boa #why #laundry-scene{height:340px}body.design-boa #why .comfort-benefits .reason{padding:22px}body.design-boa #why .benefits-order{margin-top:26px}body.design-boa #why .comfort-inner>.section-top{margin-bottom:25px}}
+@media(max-width:650px){body.design-boa .hero-lead-form{grid-template-columns:repeat(2,minmax(0,1fr))}body.design-boa .hero-enquiry .hero-lead-form button.hero-submit{width:78%;justify-self:center;font-size:15px}body.design-boa .hero-offer{gap:18px;margin-top:18px;padding:12px 14px}body.design-boa .hero-offer>span{font-size:16px}body.design-boa .hero-offer .hero-price{font-size:43px}body.design-boa .hero-offer .hero-price small{font-size:22px}body.design-boa #why .comfort-benefits{gap:16px 12px}body.design-boa #why .comfort-benefits .reason{padding:18px 14px}body.design-boa #why .reason-number{font-size:15px;padding-bottom:14px;margin-bottom:16px}body.design-boa #why .comfort-benefits h3{font-size:21px}body.design-boa #why .comfort-benefits p{font-size:15px;line-height:1.8}body.design-boa #why #laundry-scene{height:280px}}
+@media(max-width:380px){body.design-boa #why .comfort-benefits{grid-template-columns:1fr}body.design-boa #why .comfort-benefits .reason{grid-column:1;grid-row:auto}body.design-boa #why .comfort-benefits .product-motion{grid-column:1;grid-row:1}}

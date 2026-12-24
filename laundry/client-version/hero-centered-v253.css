@@ -1,0 +1,95 @@
+/* Original light hero styling, with centered content in place of the film. */
+body.design-boa .hero.hero-centered-v253 {
+  display: block;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  margin-bottom: var(--hero-form-half);
+  background: #eff7fc;
+}
+body.design-boa .hero.hero-centered-v253::before,
+body.design-boa .hero.hero-centered-v253::after { display: none; }
+body.design-boa .hero.hero-centered-v253 .hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  pointer-events: none;
+  background: linear-gradient(100deg, #e4e9ec 0%, #e8eef2 37%, #edf4f8 67%, #f2f8fb 100%);
+}
+body.design-boa .hero.hero-centered-v253 .hero-photo-inner {
+  position: relative;
+  display: block;
+  width: min(1120px, calc(100% - 48px));
+  height: auto;
+  min-height: 0;
+  padding: 76px 0 calc(72px + var(--hero-form-half));
+  margin-inline: auto;
+}
+body.design-boa .hero.hero-centered-v253 .hero-copy {
+  display: block;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+body.design-boa main .hero.hero-centered-v253 .hero-copy #hero-title {
+  max-width: 1080px;
+  font-size: clamp(54px, 5.5vw, 80px);
+  line-height: 1.12;
+  margin-inline: auto;
+  text-align: center;
+}
+body.design-boa .hero.hero-centered-v253 .hero-copy .hero-sub {
+  width: auto;
+  max-width: 740px;
+  margin: 22px auto 0;
+  text-align: center;
+}
+body.design-boa .hero.hero-centered-v253 .hero-copy .hero-actions {
+  margin: 24px auto 0;
+  justify-items: center;
+}
+body.design-boa .hero.hero-centered-v253 .hero-copy .hero-actions > .hero-model-link {
+  justify-self: center;
+  justify-content: center;
+  text-align: center;
+}
+body.design-boa .hero.hero-centered-v253 .hero-copy .hero-model-link:focus-visible {
+  outline: 2px solid #238eb7;
+  outline-offset: 6px;
+}
+/* Keep the cyan cue readable on the light canvas, including hover/focus. */
+body.design-boa .hero.hero-centered-v253 .hero-copy .hero-model-link,
+body.design-boa .hero.hero-centered-v253 .hero-copy .hero-model-link *,
+body.design-boa .hero.hero-centered-v253 .hero-copy .hero-model-link:is(:hover,:focus-visible),
+body.design-boa .hero.hero-centered-v253 .hero-copy .hero-model-link:is(:hover,:focus-visible) * {
+  color: #137d99 !important;
+}
+@media (max-width: 900px) {
+  body.design-boa main .hero.hero-centered-v253 .hero-copy #hero-title {
+    font-size: clamp(44px, 6.6vw, 60px);
+  }
+  body.design-boa .hero.hero-centered-v253 .hero-photo-inner {
+    padding-top: 64px;
+    padding-bottom: calc(64px + var(--hero-form-half));
+  }
+  body.design-boa .hero.hero-centered-v253 .hero-drafting { top: auto; bottom: 0; transform: none; }
+}
+@media (max-width: 600px) {
+  body.design-boa main .hero.hero-centered-v253 .hero-copy #hero-title {
+    font-size: clamp(34px, 10vw, 44px);
+    line-height: 1.16;
+  }
+  body.design-boa .hero.hero-centered-v253 .hero-photo-inner {
+    width: calc(100% - 40px);
+    padding-top: 48px;
+    padding-bottom: calc(48px + var(--hero-form-half));
+  }
+  body.design-boa .hero.hero-centered-v253 .hero-copy .hero-sub { margin-top: 20px; }
+}

@@ -1,0 +1,67 @@
+/* Independent client revision. Shared original-page resources stay unchanged. */
+body.design-boa .hero-media{inset:0;height:100%;background:#eaf4fc}
+body.design-boa .hero-media>img,body.design-boa .hero-media>video{inset:0;width:100%;height:100%;min-height:100%;object-fit:cover;object-position:center;mask-image:none;-webkit-mask-image:none;content:normal}
+body.design-boa .hero-copy .hero-sub{max-width:450px;line-height:1.65}
+body.design-boa #models .model-media-column{grid-area:media;min-width:0;direction:rtl}
+body.design-boa #models .model-intro{width:max-content;max-width:none!important;white-space:nowrap;margin-inline:auto}
+body.design-boa #models .model-intro-compact{display:none}
+body.design-boa #models .model-description{padding:0;margin:0 0 20px;text-align:right}
+body.design-boa #models .model-description h4{margin:0 0 10px;font-size:19px;line-height:1.45;color:#192832;font-weight:650}
+body.design-boa #models .model-description p{margin:0;color:#536d7d;font-size:17px;line-height:1.65;font-weight:400;text-wrap:pretty}
+body.design-boa #models .model-description p+p{margin-top:8px}
+body.design-boa #models .model-description strong{font-size:inherit;font-weight:650;color:#294655}
+body.design-boa #models .model-description bdi{white-space:nowrap}
+body.design-boa #models .model-angle-list{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin-top:5px;font-size:17px;line-height:1.6;font-weight:650;color:#294655}
+body.design-boa #models .model-angle-list>span{color:#9aadb9;font-weight:400}
+body.design-boa #catalog{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.design-boa .fixed-kit{max-width:900px;margin:20px auto 0;padding:18px 20px;border:1px solid #d6e4ec;border-radius:8px;background:linear-gradient(110deg,#f4f8fb,#edf6fb);text-align:right}
+body.design-boa .fixed-kit-heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+body.design-boa .fixed-kit h3{margin:0;font-size:20px;line-height:1.4;color:#192832}
+body.design-boa .fixed-kit-heading p{margin:0;font-size:16px;line-height:1.5;color:#536d7d}
+body.design-boa .fixed-kit-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:14px 0;padding:0;gap:0}
+body.design-boa .fixed-kit-items li{display:flex;flex-direction:column;gap:3px;padding:0 16px;border-inline-end:1px solid #ccdce6;min-width:0}
+body.design-boa .fixed-kit-items li:first-child{padding-inline-start:0}
+body.design-boa .fixed-kit-items li:last-child{border:0;padding-inline-end:0}
+body.design-boa .fixed-kit-items strong{font-size:20px;line-height:1.4;font-weight:700;color:#192832}
+body.design-boa .fixed-kit-items span{font-size:16px;line-height:1.5;color:#536d7d}
+body.design-boa .fixed-kit-notes{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:4px;border-top:1px solid #d6e4ec;padding-top:10px;color:#536d7d;font-size:15px;line-height:1.6}
+body.design-boa #gallery .section-top{flex-direction:column}
+body.design-boa .gallery-description{max-width:720px;margin:12px auto 0;font-size:17px;line-height:1.7;text-align:center;color:#d6e5ed}
+@media(min-width:1101px){body.design-boa .hero-photo{min-height:520px}}
+@media(max-width:900px){
+ body.design-boa .hero-photo{padding-top:calc(clamp(240px,70vw,330px) + 12px)}
+ body.design-boa .hero-media>img,body.design-boa .hero-media>video{height:100%;min-height:100%;object-position:top center}
+ body.design-boa #catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body.design-boa #catalog{grid-template-columns:minmax(0,1fr)}
+ body.design-boa #models .model-intro{font-size:15px!important}
+ body.design-boa #models .model-intro-full{display:none}
+ body.design-boa #models .model-intro-compact{display:inline}
+ body.design-boa .fixed-kit{padding:16px}
+ body.design-boa .fixed-kit-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:14px 0}
+ body.design-boa .fixed-kit-items li{padding:0;border:0}
+ body.design-boa .fixed-kit-items li:nth-child(odd){border-inline-end:1px solid #ccdce6;padding-inline-end:12px}
+ body.design-boa .fixed-kit-items strong{font-size:20px}
+ body.design-boa #models .model-description p,body.design-boa .fixed-kit p,body.design-boa .gallery-description{font-size:16px}
+}
+
+/* Main headings share the introduction section typography. */
+body.design-boa main .hero-copy #hero-title,
+body.design-boa main :is(
+  #match-title, #gallery-title, #reviews-title, #why-title, #about-title,
+  #faq-title, #partners-title, #more-title, #contact-title
+) {
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+/* More breathing room above and below every content section. */
+body.design-boa { --chapter-space: clamp(90px, 7.03125vw, 135px); }
+@media (max-width: 900px) {
+  body.design-boa { --chapter-space: 90px; }
+}
+@media (max-width: 650px) {
+  body.design-boa { --chapter-space: 68px; }
+}

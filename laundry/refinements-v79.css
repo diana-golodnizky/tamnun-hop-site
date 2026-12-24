@@ -1,0 +1,6 @@
+/* Requested local corrections; section structure stays intact. */
+body.design-boa #partners-title{border-bottom:0!important}
+body.design-boa #contact-title{width:max-content!important;max-width:100%;justify-self:start}
+body.design-boa #contact .order-phone{font-size:28px}
+body.design-boa #laundry-scene .scene-poster{opacity:.83!important}
+@media(max-width:650px){body.design-boa #contact .order-phone{font-size:26px}}

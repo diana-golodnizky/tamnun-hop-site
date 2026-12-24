@@ -1,0 +1,14 @@
+/* More vertical room for the about CTA, keeping its existing width and motion. */
+body.design-boa #why .benefits-order{
+  height:64px!important;
+  min-height:64px!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+body.design-boa #why .benefits-order:hover{
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+body.design-boa #why .benefits-order:hover:not(:focus-visible){
+  outline:none!important;
+}

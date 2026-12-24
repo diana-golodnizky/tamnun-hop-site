@@ -1,0 +1,56 @@
+/* Match the approved centered section subtitles on the light surface. */
+body.design-boa #partners #partners-title { margin-bottom: 4px; padding-bottom: 0; }
+body.design-boa #partners .partners-subtitle {
+  max-width: 900px;
+  margin: 0 auto 28px;
+  padding-inline: var(--content-inset);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (max-width: 650px) {
+  body.design-boa #partners .partners-subtitle { font-size: 16px; }
+}
+
+body.design-boa #models .model-title {
+  color: #1399c1;
+}
+
+body.design-boa #partners .partners-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 24px);
+  margin: 0 auto 4px;
+  padding-inline: var(--content-inset);
+}
+
+body.design-boa #partners .partners-heading #partners-title {
+  width: auto;
+  margin: 0;
+  padding-inline: 0;
+}
+
+body.design-boa #partners .partners-heading-logo {
+  width: clamp(70px, 9vw, 120px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+body.design-boa #contact .order-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+body.design-boa #contact .order-contact-links .order-phone {
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  body.design-boa #partners .partners-heading-logo { align-self: flex-end; }
+}

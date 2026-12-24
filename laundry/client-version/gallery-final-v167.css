@@ -1,0 +1,41 @@
+/* Use the client's supplied square photographs directly, without added backgrounds. */
+body.design-boa #gallery .field-photo { aspect-ratio: 1; flex-basis: calc((100% - 40px) / 3); }
+body.design-boa #gallery .field-photo img { object-fit: contain; object-position: center; }
+body.design-boa #gallery .field-gallery-controls { display: none; }
+
+@media (max-width: 767px) {
+  body.design-boa #gallery .media-gallery-heading { display: grid; gap: 16px; justify-items: center; }
+  body.design-boa #gallery .field-gallery-controls {
+    display: flex;
+    position: static;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px auto 0;
+  }
+  body.design-boa #gallery .field-gallery-controls button {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+  /* Keep a 44px touch target around each small circle. */
+  body.design-boa #gallery .field-gallery-controls button::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+  }
+  body.design-boa #gallery .field-gallery-controls .icon { width: 16px; height: 16px; }
+  body.design-boa #gallery .field-gallery-track { gap: 12px; }
+  body.design-boa #gallery .field-photo { flex-basis: calc(100% - clamp(54px, 16%, 88px)); }
+  body.design-boa #gallery .field-gallery-viewport.is-carousel {
+    overflow: clip;
+    scroll-snap-type: none;
+    touch-action: pan-y pinch-zoom;
+  }
+  /* The strip at the left edge should show just the next photograph. */
+  #gallery .field-photo[inert] :is(.field-photo-number, .rack-motion, .field-photo-zoom) {
+    opacity: 0;
+  }
+  #gallery .field-gallery-track { cursor: pointer; }
+  #gallery .field-photo:not(.show-motion) + .rack-toggle { display: none; }
+}

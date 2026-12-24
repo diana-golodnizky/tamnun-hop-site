@@ -1,0 +1,1 @@
+(() => { const hero = document.querySelector('#hero-video')?.closest('.hero'); if (!hero) return; hero.classList.remove('is-video-dark'); hero.style.setProperty('--hero-video-surface', '#f1f7fb'); })();

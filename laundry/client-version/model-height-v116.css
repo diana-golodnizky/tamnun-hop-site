@@ -1,0 +1,7 @@
+/* Match each desktop video frame to its own model's final question. */
+@media(min-width:901px){
+ body.design-boa #models .model-story{align-items:stretch}
+ body.design-boa #models .model-media-column{display:flex;align-self:stretch}
+ body.design-boa #models .model-media{width:100%;flex:1;aspect-ratio:auto;min-height:320px}
+ body.design-boa #models .model-video>img{object-fit:cover;background:#edf3f6}
+}

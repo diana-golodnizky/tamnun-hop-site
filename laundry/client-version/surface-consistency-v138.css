@@ -1,0 +1,8 @@
+/* Match the existing closed model questions across light-section content frames. */
+body.design-boa{--light-frame-bg:#f4f7f9;--light-frame-rule:#19283233}
+body.design-boa :is(#models .model-media,#about .company-panel,#about .video-poster,#reviews .customer-review){
+ background:var(--light-frame-bg);border:0;border-bottom:1px solid var(--light-frame-rule);border-radius:8px!important;box-shadow:none;
+}
+body.design-boa #reviews .customer-review-image{background:transparent;border:0;box-shadow:none}
+
+body.design-boa #partners .partner-box{background:transparent;border:0;box-shadow:none}

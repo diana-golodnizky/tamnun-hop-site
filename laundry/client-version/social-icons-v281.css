@@ -1,0 +1,26 @@
+/* Corporate social marks. Keep the colours on the SVG, independent of link text. */
+body.design-boa a.social-action { --mark-size: 24px; }
+body.design-boa :is(.social-icons,.mobile-social) a.social-action { --mark-size: 23px; }
+body.design-boa .footer-contact a.social-action { --mark-size: 17px; }
+body.design-boa .header .social-icons { gap: 4px; }
+body.design-boa .header .social-icons a.social-action { width: 26px; height: 36px; }
+body.design-boa a.social-action .boa-icon-window {
+  width: var(--mark-size); height: var(--mark-size); vertical-align: middle; line-height: 1;
+}
+body.design-boa a.social-action .boa-icon-window > svg.brand-social-icon {
+  width: var(--mark-size) !important; height: var(--mark-size) !important;
+  fill: currentColor !important; stroke: none !important; stroke-width: 0;
+  transition: opacity .6s var(--boa-ease), transform .6s var(--boa-ease);
+}
+body.design-boa .social-action .brand-social-icon:has(use[href="#i-facebook"]) { color: #0866ff !important; }
+body.design-boa .social-action .brand-social-icon:has(use[href="#i-instagram"]) { color: #d62976 !important; }
+body.design-boa .social-action .brand-social-icon:has(use[href="#i-wa"]) { color: #25d366 !important; }
+body.design-boa .footer-follow .social-labels a.social-action .boa-icon-window {
+  box-sizing: content-box; padding: 6px; background: white; border-radius: 8px;
+}
+body.design-boa a.social-action:focus-visible { outline: 2px solid #ff9c36; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  body.design-boa a.social-action .boa-icon-window > svg.brand-social-icon { transition: none; }
+  body.design-boa a.social-action .boa-icon-window > svg.brand-social-icon:not(.boa-icon-copy) { transform: none !important; opacity: 1 !important; }
+  body.design-boa a.social-action .boa-icon-copy { display: none; }
+}

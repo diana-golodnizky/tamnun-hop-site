@@ -1,0 +1,13 @@
+/* Use the existing catalog header divider, with tone-specific contrast. */
+body.design-boa .tone-light{--section-rule:#d7e4eb}
+body.design-boa .tone-dark{--section-rule:#ffffff29}
+body.design-boa :is(#match-title,#why-title,#gallery-title,#reviews-title,#faq-title,#partners-title,#more-title)::after{content:none!important;display:none!important}
+body.design-boa :is(#models,#why,#reviews,#faq,#more-models) .section-top{border-bottom:1px solid var(--section-rule);padding-bottom:24px;margin-bottom:28px}
+body.design-boa :is(#gallery-title,#partners-title){border-bottom:1px solid var(--section-rule);padding-bottom:24px;margin-bottom:28px}
+body.design-boa #gallery-title{width:100%;margin-inline:0}
+body.design-boa #partners-title{width:calc(100% - 2*var(--content-inset));margin-inline:auto;padding-inline:0}
+body.design-boa :is(#about-title,#contact-title){border-bottom:1px solid var(--section-rule);padding-bottom:24px;margin-bottom:24px}
+body.design-boa #more-models .extra-image .extra-tags{left:12px;top:auto;bottom:30px;right:auto}
+/* The new transparent blueprint asset occupies the established product slot. */
+body.design-boa #laundry-scene .scene-poster{display:block!important;opacity:1!important;visibility:visible!important;object-fit:contain;width:100%;height:100%;transform:none!important;filter:none}
+@media(max-width:650px){body.design-boa #more-models .extra-image .extra-tags{left:9px;top:auto;bottom:22px;right:auto}}

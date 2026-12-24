@@ -1,0 +1,58 @@
+/* Approved alternating product stories. All rules stay inside #models. */
+body.design-boa #models .section-top { margin-bottom:32px; }
+body.design-boa #models .model-intro { margin:14px 0 0; color:#536d7d; font-size:17px; line-height:1.6; text-align:center; }
+body.design-boa #models .model-story { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); grid-template-areas:"media copy"; direction:ltr; align-items:start; gap:clamp(24px,2vw,40px); padding:0 0 32px; scroll-margin-top:110px; }
+body.design-boa #models .model-story+.model-story { grid-template-columns:minmax(0,2fr) minmax(0,3fr); grid-template-areas:"copy media"; border-top:1px solid #d3e0e7; padding-top:32px; padding-bottom:0; }
+body.design-boa #models .model-media { grid-area:media; position:relative; min-width:0; aspect-ratio:1.95; border-radius:8px; overflow:hidden; background:#edf3f6; direction:rtl; }
+body.design-boa #models .model-video { position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; margin:0; border:0; border-radius:8px; background:none; cursor:pointer; color:#159ec5; }
+body.design-boa #models .model-video>img { display:block; width:100%; height:100%; object-fit:cover; }
+body.design-boa #models .model-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:#fff; border:1px solid #dbe8ef; box-shadow:0 3px 14px #1928320d; }
+body.design-boa #models .model-play .icon { width:28px; height:28px; }
+body.design-boa #models .model-number { position:absolute; top:16px; right:16px; display:grid; place-items:center; width:54px; height:46px; border-radius:6px; color:#fff; background:#192832a6; backdrop-filter:blur(5px); font-size:18px; direction:ltr; pointer-events:none; }
+body.design-boa #models .model-order { position:absolute; left:18px; bottom:18px; z-index:1; min-width:0; min-height:52px; width:228px; max-width:calc(100% - 36px); margin:0; font-size:16px; direction:rtl; }
+body.design-boa #models .model-copy { grid-area:copy; min-width:0; direction:rtl; text-align:right; }
+body.design-boa #models .model-title { margin:0; color:#192832; font-size:clamp(30px,2.5vw,40px); font-weight:800; line-height:1.15; letter-spacing:-.025em; text-align:right; }
+body.design-boa #models .model-kind { margin:6px 0 0; color:#536d7d; font-size:18px; line-height:1.4; }
+body.design-boa #models .model-prices { display:flex; align-items:baseline; justify-content:flex-start; gap:12px; direction:rtl; margin:12px 0 14px; white-space:nowrap; }
+body.design-boa #models .model-current-price { display:inline-flex; align-items:baseline; gap:5px; direction:rtl; color:#192832; font-size:clamp(34px,2.7vw,44px); font-weight:800; line-height:1; letter-spacing:-.025em; }
+body.design-boa #models .model-current-price small { font-size:.6em; font-weight:650; }
+body.design-boa #models .model-old-price { color:#536d7d; font-size:22px; line-height:1.3; text-decoration-thickness:1px; font-weight:400; }
+body.design-boa #models .model-accordion { display:grid; gap:4px; }
+body.design-boa #models .model-question { margin:0; padding:0; border:0; border-bottom:1px solid #19283233; border-radius:4px; background:#f4f7f9; color:#192832; }
+body.design-boa #models .model-question>summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:50px; padding:10px 16px; list-style:none; cursor:pointer; border:0; border-radius:inherit; text-align:right; font-size:clamp(18px,1.3vw,20px); font-weight:700; line-height:1.4; }
+body.design-boa #models .model-question>summary::-webkit-details-marker { display:none; }
+body.design-boa #models .model-question>summary::marker { content:""; }
+body.design-boa #models .model-question-arrow { display:grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border-radius:4px; }
+body.design-boa #models .model-question-arrow .icon { width:20px; height:20px; transition:transform 180ms ease; }
+body.design-boa #models .model-question[open] { background:linear-gradient(110deg,#192832,#254454); border-color:transparent; border-radius:8px; color:#fff; }
+body.design-boa #models .model-question[open]>summary { color:#fff; min-height:40px; padding-bottom:2px; }
+body.design-boa #models .model-question[open] .model-question-arrow { background:#2ab3df18; color:#2ab3df; }
+body.design-boa #models .model-question[open] .model-question-arrow .icon { transform:rotate(180deg); }
+body.design-boa #models .model-answer { padding:0 16px 12px; color:#dde8ee; font-size:17px; font-weight:400; line-height:1.6; }
+body.design-boa #models .model-question:not([open])>.model-answer { display:none; }
+body.design-boa #models .model-answer .measure { display:block; font-size:inherit; }
+body.design-boa #models :is(.model-question>summary,.model-video,.model-order):focus-visible { outline:2px solid #159ec5; outline-offset:-3px; }
+@media(max-width:900px) {
+  body.design-boa #models .model-story,body.design-boa #models .model-story+.model-story { grid-template-columns:minmax(0,1fr); grid-template-areas:"media" "copy"; gap:24px; }
+  body.design-boa #models .model-story { padding-bottom:36px; }
+  body.design-boa #models .model-story+.model-story { padding-top:36px; }
+  body.design-boa #models .model-title { font-size:36px; }
+  body.design-boa #models .model-question>summary { font-size:20px; }
+}
+@media(max-width:600px) {
+  body.design-boa #models .model-intro { font-size:15px; }
+  body.design-boa #models .model-media { aspect-ratio:16/9; }
+  body.design-boa #models .model-title { font-size:32px; }
+  body.design-boa #models .model-kind { font-size:17px; }
+  body.design-boa #models .model-current-price { font-size:36px; }
+  body.design-boa #models .model-old-price { font-size:20px; }
+  body.design-boa #models .model-order { left:12px; bottom:12px; min-height:44px; width:190px; max-width:calc(100% - 24px); font-size:15px; }
+  body.design-boa #models .model-order .cta-arrow { width:30px; height:30px; flex-basis:30px; padding:6px; }
+  body.design-boa #models .model-play { width:48px; height:48px; }
+  body.design-boa #models .model-play .icon { width:23px; height:23px; }
+  body.design-boa #models .model-number { width:44px; height:36px; font-size:15px; top:12px; right:12px; }
+  body.design-boa #models .model-question>summary { min-height:54px; font-size:18px; gap:10px; padding:12px; }
+  body.design-boa #models .model-answer { padding:0 12px 14px; font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) { body.design-boa #models .model-question-arrow .icon { transition:none; } }
+body.design-boa.motion-paused #models .model-question-arrow .icon { transition:none; }

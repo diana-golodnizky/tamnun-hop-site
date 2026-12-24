@@ -1,0 +1,37 @@
+/* Client revision: quiet engineering, direct copy and one compact kit summary. */
+body.design-boa .hero-copy .hero-sub{max-width:450px;font-size:18px;line-height:1.65}
+body.design-boa .hero-copy .hero-sub>span{display:block;white-space:nowrap}
+body.design-boa #models .model-media-column>.model-description{padding:18px 4px 0;margin:0;text-align:right}
+body.design-boa #models .model-media-column>.model-description h4{font-size:21px;line-height:1.4;font-weight:700;margin:0 0 8px}
+body.design-boa #models .model-media-column>.model-description p{font-size:17px;line-height:1.75;font-weight:400}
+body.design-boa #why .benefits-order{width:420px;min-width:360px;max-width:100%}
+body.design-boa .fixed-kit.kit-v113{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;max-width:none;width:100%;padding:22px 26px;background:linear-gradient(112deg,#fff 20%,#f1f8fc);border-color:#cbdde8;box-shadow:0 4px 16px #19283205}
+body.design-boa .kit-v113 .kit-header h3{font-size:21px;line-height:1.4;margin:0;font-weight:700}
+body.design-boa .kit-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}
+body.design-boa .kit-list li{display:flex;align-items:flex-start;gap:9px;min-width:0;padding-inline:20px;border-inline-end:1px solid #d9e6ed;font-size:17px;line-height:1.5;color:#294655}
+body.design-boa .kit-list li:first-child{padding-inline-start:0}
+body.design-boa .kit-list li:last-child{padding-inline-end:0;border-inline-end:0}
+body.design-boa .kit-list strong{font-size:inherit;font-weight:700;color:#192832}
+body.design-boa .kit-list .icon{width:18px;height:18px;flex:0 0 18px;color:#30a8d7;margin-top:3px}
+body.design-boa .kit-notes{grid-column:1/-1;border-top:1px solid #d9e6ed;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:#536d7d;font-size:15px;line-height:1.5}
+body.design-boa .kit-notes>span{display:inline-flex;align-items:center;gap:7px}
+body.design-boa .kit-notes .icon{width:17px;height:17px;flex:0 0 17px;color:#678b9f}
+@media(max-width:900px){
+ body.design-boa .hero-copy .hero-sub{font-size:16px}
+ body.design-boa .fixed-kit.kit-v113{gap:16px;padding:20px}
+ body.design-boa .kit-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+ body.design-boa .kit-list li{padding:0;border:0}
+}
+@media(max-width:600px){
+ body.design-boa .hero-copy #hero-title{font-size:clamp(30px,8.4vw,40px);line-height:1.12}
+ body.design-boa #models .model-media-column>.model-description{padding-top:16px}
+ body.design-boa #models .model-media-column>.model-description h4{font-size:19px}
+ body.design-boa #models .model-media-column>.model-description p{font-size:16px}
+ body.design-boa #why .benefits-order{width:100%;min-width:0;max-width:420px}
+ body.design-boa .fixed-kit.kit-v113{padding:18px 16px;gap:14px}
+ body.design-boa .kit-v113 .kit-header h3{font-size:20px}
+ body.design-boa .kit-list{grid-template-columns:minmax(0,1fr);gap:9px}
+ body.design-boa .kit-list li{font-size:16px}
+ body.design-boa .kit-notes{padding-top:10px;gap:7px;font-size:15px}
+}
+@media(max-width:360px){body.design-boa .hero-copy .hero-sub{font-size:15px}}

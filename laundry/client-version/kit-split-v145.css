@@ -1,0 +1,24 @@
+/* Kit contents on the right, weather resistance and delivery on the left. */
+body.design-boa .fixed-kit.kit-v131{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 28px;align-items:stretch;padding:24px}
+body.design-boa .kit-v131 .kit-preview-heading{grid-column:1/-1;margin:0}
+body.design-boa .kit-v131 .kit-visual-list{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+body.design-boa .kit-v131 .kit-visual-list li{gap:10px;min-height:64px;padding:14px 12px;justify-content:flex-start;background:#f4f7f9;border:0;border-bottom:1px solid #19283226;border-radius:8px}
+body.design-boa .kit-v131 .kit-visual-list li>div{display:block;white-space:nowrap;min-width:0}
+body.design-boa .kit-v131 .kit-visual-list strong::after{content:' '}
+body.design-boa .kit-v131 :is(.kit-visual-list strong,.kit-visual-list span,.kit-assurance strong,.kit-assurance span){font-size:16px;line-height:1.5;font-weight:400;color:#192832}
+body.design-boa .kit-v131 .kit-item-icon{width:28px;height:28px;flex:0 0 28px;color:#30b4e8}
+body.design-boa .kit-v131 .kit-assurances{grid-column:2;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0 24px 0 0;border:0;border-inline-start:1px solid #d9e6ed}
+body.design-boa .kit-v131 .kit-assurance{justify-content:flex-start;align-items:center;gap:12px;padding:0;border:0}
+body.design-boa .kit-v131 .kit-assurance+.kit-assurance{border:0;padding:0}
+body.design-boa .kit-v131 .kit-assurance>div{display:block}
+body.design-boa .kit-v131 .kit-assurance strong::after{content:' '}
+@media(max-width:1100px){
+ body.design-boa .fixed-kit.kit-v131{grid-template-columns:1fr}
+ body.design-boa .kit-v131 .kit-assurances{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;padding:16px 0 0;border:0;border-top:1px solid #d9e6ed}
+}
+@media(max-width:650px){
+ body.design-boa .fixed-kit.kit-v131{padding:20px 16px;gap:18px}
+ body.design-boa .kit-v131 .kit-visual-list{grid-template-columns:1fr;gap:10px}
+ body.design-boa .kit-v131 .kit-visual-list li{flex-direction:row;text-align:right;min-height:54px;padding:12px;gap:10px}
+ body.design-boa .kit-v131 .kit-assurances{grid-template-columns:1fr;gap:14px}
+}

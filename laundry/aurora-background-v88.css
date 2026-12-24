@@ -1,0 +1,29 @@
+/* AuroraBackground: original layered diagonal light fields in the site palette. */
+body.design-boa .aurora-mount{background:#192832}
+body.design-boa .aurora-mount::after{display:none;content:none}
+body.design-boa .aurora-background{position:absolute;inset:0;background:#192832;isolation:isolate;pointer-events:none}
+body.design-boa .aurora-clip{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+body.design-boa .aurora-field{
+  --dark-gradient:repeating-linear-gradient(100deg,#192832 0%,#192832 7%,transparent 10%,transparent 12%,#192832 16%);
+  --aurora:repeating-linear-gradient(100deg,#192832 0%,#192832 8%,#30b4e8 13%,#192832 17%,#f79212 22%,#192832 26%,#192832 30%);
+  position:absolute;inset:-12px;pointer-events:none;
+  background-image:var(--dark-gradient),var(--aurora);
+  background-size:300% 200%,200% 200%;
+  background-position:50% 50%,50% 50%;
+  filter:blur(10px);opacity:.42;
+}
+body.design-boa .aurora-field::after{
+  content:'';position:absolute;inset:0;
+  background-image:var(--dark-gradient),var(--aurora);
+  background-size:200% 200%,100% 200%;
+  background-position:50% 50%,50% 50%;
+  mix-blend-mode:difference;
+  animation:brand-aurora 60s linear infinite;
+  animation-delay:var(--aurora-delay,0s);
+  animation-play-state:paused;
+}
+body.design-boa .aurora-radial{mask-image:radial-gradient(ellipse at 100% 0%,black 10%,transparent 80%)}
+body.design-boa .aurora-background[data-aurora-motion='running'] .aurora-field::after{animation-play-state:running}
+body.design-boa .hero-enquiry .aurora-field{opacity:.32}
+@keyframes brand-aurora{from{background-position:50% 50%,50% 50%}to{background-position:350% 50%,350% 50%}}
+@media(prefers-reduced-motion:reduce){body.design-boa .aurora-field::after{animation:none!important}}

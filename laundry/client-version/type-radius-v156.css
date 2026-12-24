@@ -1,0 +1,17 @@
+/* Shared running-copy colors follow the surface rather than individual sections. */
+body.design-boa{--copy-on-light:#192832;--copy-on-dark:#DDE8EE;--copy-color:var(--copy-on-light)}
+body.design-boa :is(.tone-light,.footer-editorial){--copy-color:var(--copy-on-light)}
+body.design-boa :is(.tone-dark,.hero-enquiry,.footer-follow,.model-question[open]){--copy-color:var(--copy-on-dark)}
+body.design-boa #faq .faq-item:is(:hover,:focus-within){--copy-color:var(--copy-on-light)}
+body.design-boa :is(main,.footer-editorial) :is(p,.model-answer,.order-path li,.consent,.kit-assurance,.kit-visual-list li,.footer-hours dt,.footer-hours dd){color:var(--copy-color)!important}
+body.design-boa :is(main,.footer-editorial) :is(p,.model-answer,.order-path li,.consent) :is(span,strong,b,bdi){color:inherit!important}
+body.design-boa #more-models .fixed-kit :is(.kit-visual-list,.kit-assurances) :is(div,strong,span){color:var(--copy-color)!important}
+
+/* Smaller enquiry label, with the existing single-line layout retained. */
+body.design-boa .hero .hero-enquiry :is(button.hero-submit,.hero-submit-label){font-size:15px!important}
+
+/* Softer nested arrow cells without changing any button dimensions. */
+body.design-boa :is(.btn,.extra-order) .cta-arrow{border-radius:6px!important}
+
+/* Product labels keep a subtly squared corner. */
+body.design-boa #more-models .extra-image .extra-tags>span{border-radius:4px!important}

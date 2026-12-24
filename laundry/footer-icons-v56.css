@@ -1,0 +1,16 @@
+body.design-boa .footer.footer-editorial .footer-hours-group {
+  display:grid;
+  grid-template-columns:17px minmax(0,1fr);
+  align-items:start;
+  gap:8px;
+  margin-top:12px;
+}
+body.design-boa .footer.footer-editorial .footer-hours-group>.icon { margin-top:3px; }
+body.design-boa .footer.footer-editorial .footer-hours-group .footer-hours { margin:0; }
+@media(max-width:360px) {
+  body.design-boa .footer.footer-editorial .footer-hours-group { grid-template-columns:14px minmax(0,1fr); gap:5px; }
+  body.design-boa .footer.footer-editorial .footer-hours-group>.icon { width:14px; height:14px; }
+  body.design-boa .footer.footer-editorial .footer-hours-group .footer-hours { font-size:15px; }
+  body.design-boa .footer.footer-editorial .footer-hours>div { grid-template-columns:28px max-content; gap:2px; }
+  body.design-boa .footer.footer-editorial .footer-hours :is(dt,dd) { white-space:nowrap; }
+}

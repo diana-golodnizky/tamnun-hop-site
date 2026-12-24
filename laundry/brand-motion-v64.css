@@ -1,0 +1,24 @@
+/* Supplied blueprint film; existing Hero geometry and live copy are retained. */
+body.design-boa .hero-photo { --hero-ink:#192832; background:#edf3f6; }
+body.design-boa .hero-media { background:transparent; }
+body.design-boa .hero-media>img,body.design-boa .hero-media>video { width:100%; object-fit:cover; object-position:left center; }
+/* The original pale copy-side wash stays stable for legible copy at every frame. */
+body.design-boa .hero-photo:before { opacity:1; }
+body.design-boa .hero-copy :is(h1,h1 span,.hero-sub,.hero-model-link,.hero-model-link>span) { color:var(--hero-ink); }
+body.design-boa .hero-copy .hero-model-link>.icon { color:var(--hero-ink); }
+/* Opaque, warm disclosure hover with the same interaction surface as models. */
+body.design-boa #faq .faq-item:is(:hover,:focus-within) { background:linear-gradient(110deg,#fff 22%,#fff8ef 72%,#ffedda); border-color:#f7921266; color:#192832; }
+body.design-boa #faq .faq-item:is(:hover,:focus-within)>summary,
+body.design-boa #faq .faq-item:is(:hover,:focus-within)>summary h3,
+body.design-boa #faq .faq-item:is(:hover,:focus-within) .faq-answer p { color:#192832; }
+body.design-boa #faq .faq-item:is(:hover,:focus-within) .faq-answer a { color:#087d9f; }
+body.design-boa #faq .faq-item:is(:hover,:focus-within) .faq-toggle { color:#b75c00; background:#ffe4c4; }
+/* Slightly shorter media, one shared pale cyan background across all four cards. */
+body.design-boa #more-models .extra-image { aspect-ratio:1.35; }
+body.design-boa #more-models .extra-image img.product-photo { inset:0; width:100%; height:100%; object-fit:contain; object-position:center; transform:none; }
+body.design-boa #more-models .extra-image:hover img.product-photo { transform:none; }
+@media(max-width:900px) {
+ body.design-boa .hero-media:after { background:linear-gradient(0deg,#edf3f6,transparent 65%); }
+ body.design-boa .hero-photo:before { background:linear-gradient(0deg,#edf3f6 0%,#edf3f6 47%,#edf3f600 76%); }
+}
+@media(max-width:650px) { body.design-boa #more-models .extra-image { aspect-ratio:1.24; } }

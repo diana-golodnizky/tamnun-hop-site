@@ -1,0 +1,21 @@
+/* A restrained Hero link hover: fixed label, fixed radius, no button enlargement. */
+body.design-boa .hero-copy .hero-model-link::after {
+ content:"";position:absolute;right:0;left:0;bottom:1px;height:2px;
+ background:#F79212;transform:scaleX(0);transform-origin:right;
+ transition:transform 220ms ease;pointer-events:none;
+}
+body.design-boa .hero-copy .hero-model-link:is(:hover,:focus-visible)::after { transform:scaleX(1); }
+body.design-boa .hero-copy .hero-model-link>.icon { transition:translate 220ms ease,color 220ms ease; }
+body.design-boa .hero-copy .hero-model-link:is(:hover,:focus-visible)>.icon { translate:-4px 0;color:#1399c1; }
+body.design-boa .hero-photo.is-video-dark .hero-copy .hero-model-link:is(:hover,:focus-visible)>.icon { color:#7edcff; }
+body.design-boa .hero-copy .hero-model-link:focus-visible { outline:1px solid #30B4E8;outline-offset:5px; }
+@media(min-width:901px) {
+ /* Keep the link fully above the existing overlapping enquiry form. */
+ body.design-boa .hero-copy { top:-20px; }
+ body.design-boa .hero-copy .hero-offer { margin-top:10px;padding-block:8px; }
+ body.design-boa .hero-copy .hero-model-link { margin-top:4px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ body.design-boa .hero-copy .hero-model-link::after,
+ body.design-boa .hero-copy .hero-model-link>.icon { transition:none; }
+}

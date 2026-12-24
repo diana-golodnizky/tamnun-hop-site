@@ -1,0 +1,8 @@
+@media(min-width:901px){
+ /* Equal top/bottom padding and no offset center the copy on the movie. */
+ body.design-boa .hero-photo-inner{padding-block:0}
+ body.design-boa .hero-copy{top:0;bottom:auto}
+ /* A slight8px overlap keeps the form beneath all movie callouts. */
+ body.design-boa .hero-enquiry{top:calc(100% - 8px);bottom:auto;translate:none}
+ body.design-boa .hero-photo{margin-bottom:112px}
+}

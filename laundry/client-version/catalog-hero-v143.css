@@ -1,0 +1,4 @@
+/* Retain the new hero copy formatting independently of the restored catalog. */
+body.design-boa .hero-copy #hero-title{text-wrap:balance;line-height:1.16}
+body.design-boa .hero-copy .hero-sub{white-space:normal;text-wrap:pretty;line-height:1.65}
+@media(min-width:901px){body.design-boa .hero-copy #hero-title{font-size:clamp(36px,3.35vw,54px)}}

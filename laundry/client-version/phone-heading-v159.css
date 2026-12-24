@@ -1,0 +1,14 @@
+/* Restore the form heading's alignment before the latest centering change. */
+body.design-boa #contact #order-form-title{text-align:right}
+
+/* The header phone uses the same quiet cyan color hover as header social links. */
+body.design-boa .header .nav-phone{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  text-decoration:none;transition:color .2s ease;
+}
+body.design-boa .header .nav-phone:is(:hover,:focus-visible),
+body.design-boa .header .nav-phone:is(:hover,:focus-visible) :is(bdi,.icon){
+  color:#30B4E8!important;background:transparent!important;box-shadow:none!important;
+  text-decoration:none;
+}
+@media(prefers-reduced-motion:reduce){body.design-boa .header .nav-phone{transition:none}}

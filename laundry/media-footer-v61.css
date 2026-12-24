@@ -1,0 +1,47 @@
+/* Compact phone highlight within the existing contact layout. */
+body.design-boa #contact .order-phone {
+  gap:9px; padding:9px 12px; margin-top:24px;
+  font-size:24px; line-height:1.15;
+  border-inline-start-width:3px; box-shadow:0 4px 14px #192b3508;
+}
+body.design-boa #contact .order-phone>.icon { width:22px; height:22px; flex-basis:22px; }
+
+/* Whole product silhouettes, centered on the established pale-blue canvas. */
+body.design-boa #more-models .extra-image {
+  position:relative; overflow:hidden; padding:0;
+  background:radial-gradient(ellipse at 50% 38%,#fff 0%,#f1f7fa 62%,#e7f0f5 100%);
+}
+body.design-boa #more-models .extra-image img { object-fit:cover; object-position:50% 50%; mix-blend-mode:normal; }
+body.design-boa #more-models .extra-image img.product-cutout {
+  position:absolute; inset:0 auto 0 -19.3%; width:145%; max-width:none; height:100%;
+  object-fit:contain; object-position:center;
+}
+body.design-boa #more-models .extra-product:nth-child(2) .product-cutout { left:-27.2%; }
+body.design-boa #more-models .extra-product:nth-child(3) .product-cutout { left:-15.1%; }
+body.design-boa #more-models .extra-image img.product-photo { object-fit:cover; object-position:center; }
+body.design-boa #more-models .extra-image>span {
+  right:12px; bottom:12px; padding:4px 8px; z-index:2;
+  background:#fffffff0; color:#192832; border:1px solid #19283214;
+}
+
+body.design-boa .footer.footer-editorial .footer-follow h2 { font-size:22px; line-height:1.35; margin-bottom:12px; }
+body.design-boa .footer.footer-editorial .footer-hours-group { gap:7px; }
+body.design-boa .footer.footer-editorial .footer-hours { gap:0; font-size:15px; line-height:1.6; }
+body.design-boa .footer.footer-editorial .footer-hours>div {
+  display:flex; align-items:baseline; justify-content:flex-start; gap:7px;
+  padding:4px 0; border-bottom:1px solid #19283212;
+}
+body.design-boa .footer.footer-editorial .footer-hours>div:last-child { border-bottom:0; }
+body.design-boa .footer.footer-editorial .footer-hours dt { flex:0 0 37px; white-space:nowrap; font-weight:600; color:#192832; }
+body.design-boa .footer.footer-editorial .footer-hours dd { flex:0 0 auto; white-space:nowrap; }
+body.design-boa .footer.footer-editorial .footer-hours dd bdi { font-variant-numeric:tabular-nums; }
+@media(max-width:650px) {
+  body.design-boa #more-models .extra-image { height:auto; aspect-ratio:1.1; }
+  body.design-boa #contact .order-phone { font-size:22px; padding:8px 11px; gap:8px; }
+  body.design-boa #contact .order-phone>.icon { width:20px; height:20px; flex-basis:20px; }
+  body.design-boa .footer.footer-editorial .footer-hours-group { grid-template-columns:14px minmax(0,1fr); gap:5px; }
+  body.design-boa .footer.footer-editorial .footer-hours-group>.icon { width:14px; height:14px; }
+  body.design-boa .footer.footer-editorial .footer-hours-group .footer-hours { font-size:15px; }
+  body.design-boa .footer.footer-editorial .footer-hours>div { gap:5px; }
+  body.design-boa .footer.footer-editorial .footer-hours dt { flex-basis:31px; }
+}

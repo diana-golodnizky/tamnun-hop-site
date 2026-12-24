@@ -1,0 +1,235 @@
+/* The video sources end at the original moving image. */
+body.design-boa .hero-media {
+  --hero-film-width: 63%;
+  --hero-card-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201120%20586%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22horizontal%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22660%22%20y1%3D%220%22%20x2%3D%22792%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22vertical%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%22350%22%20x2%3D%220%22%20y2%3D%22449%22%3E%3Cstop%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%22verticalFade%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221120%22%20height%3D%22586%22%3E%3Crect%20width%3D%221120%22%20height%3D%22586%22%20fill%3D%22url(%23vertical)%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Crect%20width%3D%221120%22%20height%3D%22586%22%20fill%3D%22url(%23horizontal)%22%20mask%3D%22url(%23verticalFade)%22%2F%3E%3C%2Fsvg%3E");
+  inset: 0;
+  height: 100%;
+  container-type: size;
+  background: linear-gradient(110deg, #e8f3fa 0%, #eff7fc 56%, #f4f9fc 100%);
+}
+
+body.design-boa .hero-media > :is(img, video) {
+  inset: 0 auto 0 0;
+  width: min(var(--hero-film-width), 191cqh);
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 43% center;
+  /* Fade out the original card with a continuous blend, without a static cutout. */
+  mask-image: linear-gradient(to right, #000 76%, transparent), var(--hero-card-mask);
+  mask-size: 100% 100%, cover;
+  mask-position: 0 0, 43% center;
+  mask-repeat: no-repeat;
+  mask-composite: subtract;
+}
+
+@media (900px < width <= 1100px) {
+  body.design-boa .hero-photo {
+    height: clamp(454px, 49vw, 540px);
+    min-height: 454px;
+  }
+
+  body.design-boa .hero-media {
+    --hero-film-width: 66%;
+  }
+
+  body.design-boa .hero-media > :is(img, video) {
+    object-position: 39% center;
+    mask-image: linear-gradient(to right, #000 71%, transparent 97%), var(--hero-card-mask);
+    mask-position: 0 0, 39% center;
+  }
+}
+
+@media (max-width: 900px) {
+  body.design-boa .hero-media {
+    --hero-card-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20606%20356%22%3E%3Crect%20x%3D%22442%22%20y%3D%22266%22%20width%3D%22155%22%20height%3D%2281%22%20rx%3D%224%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E");
+  }
+
+  body.design-boa .hero-photo {
+    padding-top: 0;
+    background: #eff7fc;
+  }
+
+  body.design-boa .hero-photo .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 606 / 356;
+    container-type: normal;
+  }
+
+  body.design-boa .hero-media > :is(img, video) {
+    width: 100%;
+    object-position: center;
+    mask-image: none;
+    mask-composite: add;
+  }
+
+  body.design-boa .hero-photo .hero-photo-inner {
+    padding-top: 12px;
+  }
+
+  body.design-boa .hero-media > .hero-drafting {
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+}
+
+/* Use the full moving frame above the copy on portrait tablets and phones. */
+@media (600px < width <= 900px) {
+  body.design-boa .hero-photo .hero-photo-inner {
+    padding-top: clamp(16px, 2.4vw, 24px);
+  }
+
+  body.design-boa .hero-photo .hero-copy {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    gap: 12px 20px;
+    text-align: center;
+  }
+
+  body.design-boa .hero-copy :is(#hero-title, .hero-sub) {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+  }
+
+  body.design-boa .hero-copy #hero-title {
+    max-width: 24ch;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.14;
+  }
+
+  body.design-boa .hero-copy .hero-sub {
+    max-width: min(530px, 80vw);
+  }
+
+  body.design-boa .hero-copy :is(.hero-offer, .hero-model-link) {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  body.design-boa .hero-photo .hero-photo-inner {
+    width: calc(100% - clamp(32px, 10vw, 48px));
+    padding-top: 10px;
+  }
+
+  body.design-boa .hero-copy #hero-title {
+    font-size: clamp(27px, 7.7vw, 36px);
+    line-height: 1.15;
+  }
+
+  body.design-boa .hero-copy .hero-sub {
+    margin-top: 12px;
+    line-height: 1.55;
+  }
+
+  body.design-boa .hero-copy .hero-offer {
+    margin-top: 12px;
+  }
+
+  body.design-boa .hero-copy .hero-model-link {
+    margin-top: 6px;
+  }
+}
+
+/* A short landscape screen keeps the moving image beside the message. */
+@media (700px <= width <= 900px) and (orientation: landscape) {
+  body.design-boa .hero-photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "scene" "enquiry";
+    height: auto;
+    min-height: 0;
+    padding-bottom: 16px;
+    margin-bottom: 0;
+  }
+
+  body.design-boa .hero-photo .hero-media {
+    grid-area: scene;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  body.design-boa .hero-media > :is(img, video) {
+    width: 60%;
+    object-position: 58% center;
+    mask-image: linear-gradient(to right, #000 79%, transparent 99%), var(--hero-card-mask);
+    mask-position: 0 0, 58% center;
+  }
+
+  body.design-boa .hero-photo .hero-photo-inner {
+    grid-area: scene;
+    display: flex;
+    align-items: center;
+    width: calc(100% - 44px);
+    max-width: none;
+    min-height: 290px;
+    padding: 14px 0;
+  }
+
+  body.design-boa .hero-photo .hero-copy {
+    display: block;
+    width: 46%;
+    margin: 0;
+    text-align: start;
+  }
+
+  body.design-boa .hero-copy #hero-title {
+    font-size: clamp(25px, 3.45vw, 31px);
+    text-align: start;
+  }
+
+  body.design-boa .hero-copy .hero-sub {
+    margin-top: 9px;
+    font-size: 15px;
+    line-height: 1.48;
+    text-align: start;
+  }
+
+  body.design-boa .hero-copy .hero-offer {
+    margin-top: 10px;
+  }
+
+  body.design-boa .hero-copy .hero-model-link {
+    min-height: 34px;
+    margin-top: 4px;
+  }
+
+  body.design-boa .hero-photo .hero-enquiry {
+    grid-area: enquiry;
+    position: relative;
+    inset: auto;
+    width: calc(100% - 44px);
+    margin: 0 auto;
+    translate: none;
+  }
+}
+
+body.design-boa .hero-card-foreground {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  body.design-boa .hero-photo > .hero-card-foreground.is-ready {
+    --hero-card-width: clamp(180px, 16.2vw, 250px);
+    display: block;
+    position: absolute;
+    z-index: 4;
+    left: calc(52% - var(--hero-card-width) + clamp(24px, 3.3vw, 56px));
+    bottom: calc(var(--hero-form-half) + 24px);
+    width: var(--hero-card-width);
+    height: auto;
+    aspect-ratio: 260 / 134;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 6px 22px #19283224;
+    pointer-events: none;
+  }
+}

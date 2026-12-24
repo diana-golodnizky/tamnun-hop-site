@@ -1,0 +1,15 @@
+/* Show more of the film at its natural ratio while preserving the Hero itself. */
+body.design-boa .hero-media { background:var(--hero-video-surface,#edf3f6); }
+@media(min-width:901px) {
+ body.design-boa .hero-media>img,
+ body.design-boa .hero-media>video {
+  width:auto;max-width:100%;height:100%;
+  object-fit:contain;object-position:left center;
+  mask-image:linear-gradient(to right,#000 0%,#000 92%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 92%,transparent 100%);
+ }
+}
+@media(max-width:900px) {
+ body.design-boa .hero-media>img,
+ body.design-boa .hero-media>video { height:90%;object-position:20% center; }
+}
