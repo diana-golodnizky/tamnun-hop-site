@@ -404,14 +404,12 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
 .pg-clients .pg-hero-photo>div{position:absolute;z-index:1;right:64px;bottom:176px;color:#fff}
 .pg-clients .pg-hero-photo h2{font-size:clamp(32px,3.0556vw,58px);line-height:1.15;letter-spacing:-.04em}
 .pg-clients .pg-hero-photo p{margin-top:8px;font-size:18px;line-height:1.55;letter-spacing:-.01em}
-/* Two rows of logos moving in opposite directions, like the reviews below them. One round of six
-   is never narrower than the box, so a row does not show the same logo twice side by side. */
-.pg-logos{position:relative;z-index:2;margin:-140px 64px 0;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 16px 40px #080f171f;overflow:hidden}
-.pg-logos .pg-belt{container-type:inline-size;margin:0;--fade:90px;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--fade) calc(100% - var(--fade)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--fade) calc(100% - var(--fade)),transparent)}
-.pg-logos .pg-belt+.pg-belt{border-top:1px solid var(--line)}
-.pg-logos ul{gap:0;padding:0}
-.pg-logos li{display:grid;place-items:center;flex:none;width:max(200px,16.6667cqw);height:149px}
-.pg-logos img{object-fit:contain;transition:scale .6s var(--ease)}
+/* A still grid of eight: every few seconds one logo fades into one of the other four (pages.js) */
+.pg-logos{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:-140px 64px 0;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 16px 40px #080f171f;overflow:hidden}
+.pg-logos li{display:grid;place-items:center;height:149px;padding-inline:14px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 -1px -1px}
+.pg-logos li>*{grid-area:1/1}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){.pg-logos li:nth-child(n+9){display:none}}
+.pg-logos img{max-width:100%;object-fit:contain;transition:scale .6s var(--ease)}
 @media(hover:hover){.pg-logos li:hover img{scale:1.065}}
 .pg-reviews{padding-top:96px;padding-bottom:96px;overflow:hidden}
 .pg-reviews-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:56px}
@@ -540,8 +538,7 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
  .pg-belt{-webkit-mask:none;mask:none}
  .pg-review{height:150px;padding:20px}.pg-review img{height:108px}
  .pg-logos{margin:-60px 12px 0}
- .pg-logos .pg-belt{--fade:32px}
- .pg-logos li{width:165px;height:112px}
+ .pg-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-logos li{height:112px}
  .pg-clients .pg-hero-photo{display:block}
  .pg-clients .pg-hero-photo>div{right:20px;left:20px;bottom:90px}
  .pg-lightbox{padding:64px 14px 24px}

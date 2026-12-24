@@ -7,13 +7,15 @@ const narrow=()=>innerWidth<=760||innerWidth/innerHeight<=1;
 const secs=$$('main>section'), nav=$$('#chapters a'), steps=$$('.steps li'), shades=$$('#shade i');
 const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind')}));
 
+// Clip J joins F to G: the opening profiles of F with the hall of G behind them, so the hall only ever moves forward.
+// F is used up to where J starts and G from where J ends ("cut" in film.json: pictures left out at the start of a clip).
 // [chapter, place in chapter 0-1, clip, second in clip]. Two stops on the same second hold the picture while people read.
 const STOPS=[
  [0,0,'A',0],[0,.14,'A',.35],[0,.52,'A',5],[0,.82,'A',5],
  [1,.0,'B',1.6],[1,.46,'B',5.6],[1,.8,'B',7],
  [2,0,'C',1.7],[2,.46,'C',6.6],[2,.82,'C',7],
  [3,0,'D',2.6],[3,.32,'D',6],[3,.44,'E',.7],[3,.8,'E',4.9],[3,.9,'E',5],
- [4,0,'F',2.8],[4,.22,'F',5],[4,.46,'G',.2],[4,.86,'G',4.3],
+ [4,0,'F',2.8],[4,.22,'J',1.08],[4,.46,'G',1.6],[4,.86,'G',4.3],
  [5,0,'G',6],[5,.3,'G',8.7],[5,.84,'G',9],
  [6,0,'H',2],[6,.44,'H',5],[6,.86,'H',6],
  [7,0,'I',.8],[7,.55,'I',5],[7,1,'I',5]];
@@ -126,7 +128,7 @@ const SW=720,SH=850,QUAD={E:[[1140,212],[1800,155],[1800,1000],[1140,890]],H:[[1
 const TRACK=[[99,0.875,118.2394,100.8765],[104,0.8956,99.1042,84.5907],[109,0.916,79.1936,69.6347],[114,0.9343,61.851,54.8798],[119,0.9518,46.2234,39.1582],[124,0.9677,31.1174,26.0605],[129,0.9718,27.3052,22.9814],[134,0.9886,11.1751,9.0226],[139,1.0,0.0,-0.0],[144,1.0118,-11.7388,-9.3743],[149,1.0347,-33.8429,-17.7566],[154,1.0565,-52.3484,-26.8247],[159,1.0902,-85.4215,-34.8449],[164,1.1195,-115.0177,-36.2685],[169,1.1599,-153.2511,-43.4002],[174,1.1984,-192.2104,-45.8234]];
 function moved(f){let i=0;while(i<TRACK.length-2&&f>TRACK[i+1][0])i++;const a=TRACK[i],b=TRACK[i+1],k=(f-a[0])/(b[0]-a[0]);return[1,2,3].map(j=>mix(a[j],b[j],k))}
 function lay(b,f){const flat=!rect;b.e.classList.toggle('flat',flat);if(flat){b.e.style.transform='';return}
-  const t=b.wall==='H'?moved(f-1087):[1,0,0],k=rect.w/1920/D,[p0,p1,p2,p3]=QUAD[b.wall].map(([x,y])=>[(x*t[0]+t[1])*k+rect.x/D,(y*t[0]+t[2])*k+rect.y/D]);
+  const t=b.wall==='H'?moved(f-clips.find(c=>c.name==='H').from):[1,0,0],k=rect.w/1920/D,[p0,p1,p2,p3]=QUAD[b.wall].map(([x,y])=>[(x*t[0]+t[1])*k+rect.x/D,(y*t[0]+t[2])*k+rect.y/D]);
   // unit square -> quad
   const dx1=p1[0]-p2[0],dx2=p3[0]-p2[0],dx3=p0[0]-p1[0]+p2[0]-p3[0],dy1=p1[1]-p2[1],dy2=p3[1]-p2[1],dy3=p0[1]-p1[1]+p2[1]-p3[1],q=dx1*dy2-dx2*dy1,G=(dx3*dy2-dx2*dy3)/q,Hh=(dx1*dy3-dx3*dy1)/q;
   const m=[p1[0]-p0[0]+G*p1[0],p1[1]-p0[1]+G*p1[1],0,G,p3[0]-p0[0]+Hh*p3[0],p3[1]-p0[1]+Hh*p3[1],0,Hh,0,0,1,0,p0[0],p0[1],0,1];
@@ -138,7 +140,7 @@ let tops=[],hs=[];
 function measure(){tops=secs.map(s=>s.offsetTop);hs=secs.map(s=>s.offsetHeight)}measure();addEventListener('resize',measure);addEventListener('load',measure);
 function chapter(){const y=scrollY;let i=secs.length-1;while(i&&y<tops[i])i--;const room=i===secs.length-1?Math.max(1,hs[i]-innerHeight):hs[i];return i+clamp((y-tops[i])/room,0,i===7?1:.9999)}
 let table=[];
-function build(){const by=Object.fromEntries(clips.map(c=>[c.name,c]));table=STOPS.map(([i,p,n,t])=>[i+p,by[n].from+Math.min(by[n].n-1,t*24)]);
+function build(){const by=Object.fromEntries(clips.map(c=>[c.name,c]));table=STOPS.map(([i,p,n,t])=>[i+p,by[n].from+Math.min(by[n].n-1,t*24-(by[n].cut||0))]);
   const m=table.map(()=>0),d=table.map((a,i)=>i<table.length-1?(table[i+1][1]-a[1])/(table[i+1][0]-a[0]):0); // smooth curve through the stops
   for(let i=1;i<table.length-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);m[0]=d[0];table.m=m}
 function frameAt(ch){let i=0;while(i<table.length-2&&ch>=table[i+1][0])i++;const[a,b]=[table[i],table[i+1]],h=b[0]-a[0],t=clamp((ch-a[0])/h),t2=t*t,t3=t2*t;
@@ -177,13 +179,13 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(f!==want){dir=f>want?1:-1;want=f}
   if(hasDecoder)pump();
   let pic=pics.get(f),clip=clipAt(f),seen=f;
-  if(!pic&&clip.video){const v=clip.video,t=(f-clip.from+.5)/24;if(!v.seeking&&Math.abs(v.currentTime-t)>.02)v.currentTime=t;if(v.readyState>=2)pic=v}
+  if(!pic&&clip.video){const v=clip.video,t=(f-clip.from+(clip.cut||0)+.5)/24;if(!v.seeking&&Math.abs(v.currentTime-t)>.02)v.currentTime=t;if(v.readyState>=2)pic=v}
   if(!pic&&clip.data){let best=99;for(const[k,p]of pics)if(Math.abs(k-f)<best&&clipAt(k)===clip){best=Math.abs(k-f);pic=p;seen=k}}
   if(!pic&&!clip.data&&!clip.video&&clip.img?.complete&&clip.img.naturalWidth){const n=clips[clips.indexOf(clip)+1];pic=(f-clip.from)/clip.n>.6&&n?.img.complete&&n.img.naturalWidth?n.img:clip.img}
   if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);front(pic,seen);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
 (async()=>{
-  const all=await(await fetch('film.json')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
+  const all=await(await fetch('film.json?v=2')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
   clips=list.map(c=>{const o={...c,name:c.file[2],n:c.at.length,from,desc:Uint8Array.from(atob(c.head),x=>x.charCodeAt(0)),img:new Image()};from+=o.n;return o});
   build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster;total=from;
   first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster});
