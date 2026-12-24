@@ -6,12 +6,12 @@ export const rioMotion={
  fade:{opacity:0,duration:1.66,ease:'power1.out'},
 };
 export const rioTextSelectors={
- words:'main h2,#engineering .commitment-card h3,#contact .contact-form-panel h3,#needs summary h3,.project-topic-toggle>span:last-child,#solutions-accordion>.solution .solution-caption h3,[data-rio-text="words"],.copied-footer-scope .footer h2',
+ words:'main h2:not([data-live]),#engineering .commitment-card h3,#contact .contact-form-panel h3,#needs summary h3,.project-topic-toggle>span:last-child,#solutions-accordion>.solution .solution-caption h3,[data-rio-text="words"],.copied-footer-scope .footer h2',
  // Copyright must remain visible even when the page ends before a reveal trigger.
  lines:'#solutions .section-lead,#projects .section-lead,#projects .project-topic-panel p,#company .company-story>p,.company-facts dd,#engineering .commitment-card li>span,#needs .section-lead,#needs .need-answer p,#contact .contact-intro,#partners .partners-subtitle,#reviews .section-lead,#solutions-accordion>.solution .solution-caption p,[data-rio-text="lines"],.copied-footer-scope .footer p:not(.footer-address > p):not(.footer-bottom p)',
 };
-const fadeSelector='#company .company-story>.button,#contact .contact-direct-links a,.hero-consent,#hero-lead-form,.copied-footer-scope .footer-brand img,.copied-footer-scope .footer-address>p,.copied-footer-scope .footer-hours-group,.copied-footer-scope .footer-policy>a,.copied-footer-scope .footer-policy>button,.copied-footer-scope .footer-contact>a,.copied-footer-scope .social-labels>a,.copied-footer-scope .footer-nav>a,#partners .partner-box img,.solution-column-number,.project-topic-number,.solution-page-link,.testimonials-marquee-controls';
-const riseSelector='#contact .form-row,#contact .contact-message-field,#contact .consent,#contact .button.submit,.project-topic-panel .button,.company-facts dt,.commitment-number';
+const fadeSelector='#company .company-story>.button,#contact .contact-direct-links a,.hero-consent,#hero-lead-form,.copied-footer-scope .footer-brand img,.copied-footer-scope .footer-address>p,.copied-footer-scope .footer-hours-group,.copied-footer-scope .footer-policy>a,.copied-footer-scope .footer-policy>button,.copied-footer-scope .footer-contact>a,.copied-footer-scope .social-labels>a,.copied-footer-scope .footer-nav>a,#partners .partner-box img,.solution-column-number,.project-topic-number,.solution-page-link,.testimonials-marquee-controls,[data-rio="fade"]';
+const riseSelector='#contact .form-row,#contact .contact-message-field,#contact .consent,#contact .button.submit,.project-topic-panel .button,.company-facts dt,.commitment-number,[data-rio="rise"]';
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const entries=new Map();let context,gsap,ScrollTrigger,SplitText,refreshFrame=0;
