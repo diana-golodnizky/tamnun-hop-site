@@ -1,0 +1,25 @@
+/* Hero copy in the About page's type: one regular weight, close-set, and letters that take the light of the film behind them.
+   hero-light.js samples the film and updates --hero-light; without it the warm default below stays. */
+@property --hero-light{syntax:'<color>';inherits:true;initial-value:#ffd9b2}
+html{--hero-light:#ffd9b2;transition:--hero-light 1.4s linear}
+#hero-title,.site-intro-hero-title{--hero-fill:linear-gradient(180deg,#fffdfa 30%,var(--hero-light) 86%,color-mix(in srgb,var(--hero-light) 84%,transparent))}
+body #main .hero-architectural #hero-title{text-shadow:none}
+body #main .hero-title-lead,body #main .hero-title-feature,body #main .hero-title-signature{font-weight:400;letter-spacing:-.045em}
+body #main .hero-title-lead{letter-spacing:-.03em}
+/* The intro splits every word into letters that slide on their own, so the light sits on the letter there and on the word otherwise. */
+body #main .hero-architectural #hero-title .hero-word:not(:has(.hero-intro-glyph)),
+#hero-title .hero-intro-glyph,.site-intro-hero-title .hero-intro-glyph{
+ color:transparent;background:var(--hero-fill);-webkit-background-clip:text;background-clip:text;
+ padding:.1em .06em;margin:-.1em -.06em;
+}
+body #main .hero-statement{font-weight:300;letter-spacing:-.01em;color:color-mix(in srgb,#fffdfa 62%,var(--hero-light))}
+body #main .hero-statement a{font-weight:400;letter-spacing:-.04em}
+body #main .hero-disciplines{font-weight:300;color:color-mix(in srgb,#fffdfa 74%,var(--hero-light))}
+/* The scene dims softly around the words instead of a shadow on the letters. */
+body #main .hero-architectural .hero-scene:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 46% 44% at 78% 46%,rgba(7,14,19,.42) 10%,transparent);
+}
+@media(max-width:700px){body #main .hero-architectural .hero-scene:before{background:radial-gradient(ellipse 90% 34% at 62% 32%,rgba(7,14,19,.34) 10%,transparent)}}
+@media(prefers-reduced-motion:reduce){html{transition:none}}
+@media(forced-colors:active){#hero-title .hero-word,#hero-title .hero-intro-glyph{color:CanvasText!important;background:none!important}}
