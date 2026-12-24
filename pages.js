@@ -220,24 +220,34 @@ if(body){
  links.forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();glide(blocks[index])}));
 }
 
-/* ---- Client logos: a still grid where every other logo, in a zigzag across the rows, fades into one waiting ---- */
+/* ---- Client logos: a still grid where every other logo, in a zigzag across the rows, fades into one waiting.
+   By itself every few seconds, or with the arrows, which also lead back the way it came ---- */
 const logos=$('.pg-logos');
 if(logos){
- const images=$$('img',logos),cells=$$('li',logos).slice(0,8),zigzag={4:[[0,5,2,7],[4,1,6,3]],2:[[0,3,4,7],[1,2,5,6]]},waiting=reduce.matches?[]:images.slice(8);
- let turn=0,held=false,timer;
+ const images=$$('img',logos),cells=$$('li',logos).slice(0,8),zigzag={4:[[0,5,2,7],[4,1,6,3]],2:[[0,3,4,7],[1,2,5,6]]},arrows=$('.pg-clients .pg-hero-photo>.pg-nav');
+ const shown=images.slice(0,8);let waiting=images.slice(8),turn=0,held=false,seen=false,timer,running=[];
  logos.setAttribute('aria-label',`לקוחות: ${images.map(image=>image.alt).join(', ')}`);
- const swap=()=>{
-  if(held||document.hidden||reduce.matches||!waiting.length)return;
+ const settle=()=>{running.splice(0).forEach(animation=>animation.cancel());cells.forEach((cell,place)=>{if(cell.children.length>1)cell.replaceChildren(shown[place])})};
+ const step=(way,time)=>{
+  settle();
   const columns=getComputedStyle(logos).gridTemplateColumns.split(' ').length;
-  zigzag[columns][turn++%2].map(place=>cells[place]).forEach(cell=>{
-   const old=$('img',cell),next=waiting.shift(),ease={duration:1200,easing:'cubic-bezier(.215,.61,.355,1)',fill:'both'};
-   cell.append(next);waiting.push(old);
-   const enter=next.animate([{opacity:0},{opacity:1}],{...ease,delay:400});enter.finished.then(()=>enter.cancel());
-   const leave=old.animate([{opacity:getComputedStyle(old).opacity},{opacity:0}],ease);leave.finished.then(()=>{if(old.parentNode===cell)old.remove();leave.cancel()});
+  if(way<0)turn--;
+  const group=zigzag[columns][Math.abs(turn%2)],next=waiting;if(way>0)turn++;
+  waiting=group.map((place,index)=>{
+   const old=shown[place],image=next[index],ease={duration:time,easing:'cubic-bezier(.215,.61,.355,1)',fill:'both'};
+   const from=getComputedStyle(old).opacity;cells[place].append(image);shown[place]=image;
+   running.push(image.animate([{opacity:0},{opacity:1}],{...ease,delay:time/3}),old.animate([{opacity:from},{opacity:0}],ease));
+   return old;
   });
+  Promise.all(running.map(animation=>animation.finished)).then(settle,()=>{});
  };
- logos.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')held=true});logos.addEventListener('pointerleave',()=>{held=false});
- new IntersectionObserver(([entry])=>{clearInterval(timer);if(entry.isIntersecting)timer=setInterval(swap,3500)},{threshold:.3}).observe(logos);
+ const plan=()=>{clearInterval(timer);if(seen)timer=setInterval(()=>{if(!held&&!document.hidden&&!reduce.matches)step(1,1200)},3500)};
+ // with motion turned off all twelve are in view, so there is nothing to page through
+ const still=()=>{settle();arrows.hidden=reduce.matches;if(reduce.matches)[...shown,...waiting].forEach((image,place)=>$$('li',logos)[place].replaceChildren(image))};
+ still();reduce.addEventListener('change',still);
+ $$('button',arrows).forEach(button=>button.addEventListener('click',()=>{step(button.hasAttribute('data-next')?1:-1,700);plan()}));
+ [logos,arrows].forEach(area=>{area.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')held=true});area.addEventListener('pointerleave',()=>{held=false})});
+ new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;plan()},{threshold:.3}).observe(logos);
 }
 
 /* ---- Reviews: pairs of opposite belts that pause, and a zoom window ---- */
