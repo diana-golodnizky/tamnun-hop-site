@@ -25,10 +25,10 @@ function returnToHero(event){
  addEventListener('wheel',stop,{passive:true});addEventListener('touchstart',stop,{passive:true});addEventListener('keydown',onKey);
  frame=requestAnimationFrame(step);
 }
-backTop.addEventListener('click',returnToHero);
+backTop?.addEventListener('click',returnToHero);
 document.querySelector('[data-home-link]')?.addEventListener('click',returnToHero);
 let scrollFrame=false;
-function updateScroll(){if(scrollFrame)return;scrollFrame=true;requestAnimationFrame(()=>{const y=scrollY,showBackTop=y>650;header.classList.toggle('scrolled',y>12);backTop.classList.toggle('visible',showBackTop);backTop.setAttribute('aria-hidden',String(!showBackTop));backTop.tabIndex=showBackTop?0:-1;scrollFrame=false})}
+function updateScroll(){if(scrollFrame)return;scrollFrame=true;requestAnimationFrame(()=>{const y=scrollY,showBackTop=y>650;header.classList.toggle('scrolled',y>12);if(backTop){backTop.classList.toggle('visible',showBackTop);backTop.setAttribute('aria-hidden',String(!showBackTop));backTop.tabIndex=showBackTop?0:-1}scrollFrame=false})}
 addEventListener('scroll',updateScroll,{passive:true});updateScroll();
 const triggers=[...document.querySelectorAll('.nav-trigger')],panels=[...document.querySelectorAll('.mega-panel')],mobile=matchMedia('(max-width: 1100px)');
 document.querySelector('[data-open-products]')?.addEventListener('click',()=>{
@@ -57,5 +57,5 @@ needs.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)needs.forEa
 const policyDialog=$('#footer-policy-dialog');
 const footerPolicies={shipping:{title:'משלוחים',text:'אפשרות למשלוח עד הבית לכל חלקי הארץ. המתקנים מסופקים כערכות להרכבה עצמית.',extra:'עלות המשלוח, אזורי השירות, זמני האספקה ואפשרות איסוף עצמי יאושרו מול החברה בעת ההזמנה.'},warranty:{title:'אחריות',text:'האחריות בדגמי אדיר ויסמין היא על המנגנון בלבד.',extra:'משך האחריות, התנאים, החריגים והוראות השימוש יימסרו על ידי החברה. מומלץ לקבל את תנאי האחריות המלאים לפני הרכישה.'}};
 document.querySelectorAll('[data-policy]').forEach(button=>button.addEventListener('click',()=>{const policy=footerPolicies[button.dataset.policy];$('#footer-policy-title').textContent=policy.title;$('#footer-policy-content').replaceChildren(...[policy.text,policy.extra].map(text=>{const p=document.createElement('p');p.textContent=text;return p}));policyDialog.showModal()}));
-$('.dialog-close',policyDialog).addEventListener('click',()=>policyDialog.close());
-policyDialog.addEventListener('click',e=>{if(e.target!==policyDialog)return;const rect=policyDialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)policyDialog.close()});
+if(policyDialog)$('.dialog-close',policyDialog).addEventListener('click',()=>policyDialog.close());
+policyDialog?.addEventListener('click',e=>{if(e.target!==policyDialog)return;const rect=policyDialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)policyDialog.close()});

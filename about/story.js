@@ -5,9 +5,7 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t, span
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow=()=>innerWidth<=760||innerWidth/innerHeight<=1;
 const secs=$$('main section'), nav=$$('#chapters a'), steps=$$('.steps li'), shades=$$('#shade i');
-const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind'),words:e.querySelector('.words')}));
-// paragraphs light up word by word with the scroll
-for(const p of $$('.words')){const w=p.textContent.split(' ');p.style.setProperty('--n',w.length);p.innerHTML=w.map((t,i)=>`<i style="--i:${i}">${t}</i>`).join(' ')}
+const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind')}));
 
 // [chapter, place in chapter 0-1, clip, second in clip]. Two stops on the same second hold the picture while people read.
 const STOPS=[
@@ -127,24 +125,24 @@ function build(){const by=Object.fromEntries(clips.map(c=>[c.name,c]));table=STO
 function frameAt(ch){let i=0;while(i<table.length-2&&ch>=table[i+1][0])i++;const[a,b]=[table[i],table[i+1]],h=b[0]-a[0],t=clamp((ch-a[0])/h),t2=t*t,t3=t2*t;
   return (2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*h*table.m[i]+(-2*t3+3*t2)*b[1]+(t3-t2)*h*table.m[i+1]}
 let cur=chapter(),last=0,on=-1,ready=false,frame=.016;
-Promise.race([matReady,new Promise(r=>setTimeout(r,3000))]).then(()=>setTimeout(()=>ready=true,150));
+const wordsReady=new Promise(r=>addEventListener('words-ready',r,{once:true}));
+Promise.race([Promise.all([matReady,wordsReady]),new Promise(r=>setTimeout(r,3000))]).then(()=>setTimeout(()=>ready=true,150));
 function words(ch){
   const i=Math.min(7,Math.floor(ch)),p=ch-i;
   const push=still||narrow()?1:1+.03*(ch%1),px=narrow()?0:-sx*1.2,py=narrow()?0:-sy*1.2;
-  for(const b of beats){const q=ch-b.i,[a,z]=b.r,on=a<0?ready&&q<z+.06&&q<1:q>=a&&q<z+.06&&q<=1,past=q>=z+.06,o=z>1?0:span(q,z,z+.07);
-    if(on!==b.on){b.e.classList.toggle('on',on);b.on=on;b.t=performance.now()}if(past!==b.past){b.e.classList.toggle('past',past);b.past=past}
+  for(const b of beats){const q=ch-b.i,[a,z]=b.r,on=a<0?ready&&q<z+.06&&q<1:q>=a&&q<z+.06&&q<=1,o=z>1?0:span(q,z,z+.07);
+    if(on!==b.on){b.on=on;b.e.classList.toggle('on',on);b.e.dispatchEvent(new CustomEvent('beat',{detail:on}))}
     // the scrim and the cut-outs follow the words in and out
     b.k=still?+on:clamp((b.k||0)+(on?1:-1)*frame/.6);b.v=b.k*(1-o);
     const seen=b.v>.004;if(seen!==b.seen){b.e.style.visibility=seen?'visible':'hidden';b.seen=seen}if(!seen)continue;
-    b.e.style.opacity=1-o;
-    if(b.words){const w=still?1:span(q,a+.045,a+.045+Math.min(.2,(z-a)*.5));if(w!==b.w){b.words.style.setProperty('--w',w);b.w=w}}
+    b.e.style.opacity=b.on?1-o:Math.min(1-o,b.k);
     // the words are held by the same camera as the picture
     if(!b.wall||narrow())b.e.style.transform=`translate(${px.toFixed(3)}vw,${py.toFixed(3)}vh) scale(${(push*(1-o*.1)).toFixed(4)})`}
   $('.hint').style.opacity=$('#about').style.opacity=1-span(ch,.01,.07);
   shades.forEach((s,k)=>{let v=0;for(const b of beats)v=Math.max(v,b.v*SHADE[b.i][k]*(b.r[0]<0&&k===0?0:1));s.style.opacity=v});
   const e=span(p,.44,.8);if(i===3)$('#deg').textContent=Math.round(Math.max(0,Math.min(150,DEG(frameAt(ch)))))+'°';
   if(i===4){const m=clamp(Math.floor(span(p,.52,.85)*5),0,4);steps.forEach((l,k)=>l.classList.toggle('on',k===m))}
-  const c=Math.min(i,6);document.body.classList.toggle('light',!narrow()&&(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
+  const c=Math.min(i,6);document.body.classList.toggle('hero-on-stage',narrow()||!(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
   if(c!==on){on=c;nav.forEach((a,k)=>a.classList.toggle('on',k===c));const n=$('#chapters'),a=nav[c];n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
 }
 // angle of the rack in the film, read off the clip: second in clip E -> degrees
