@@ -8,3 +8,6 @@ body .copied-footer-scope .footer-follow .social-action .boa-icon-window{box-siz
  body .boa-action:is(.social-action,.contact-action):is(:hover,:focus-visible,:active) .boa-icon-window>svg:not(.boa-icon-copy){transform:none!important;opacity:1}
  body .boa-action:is(.social-action,.contact-action) .boa-icon-window>svg.boa-icon-copy{display:none!important}
 }
+/* The footer's WhatsApp contact line: the icon stays still, like the other lines beside it. */
+body .copied-footer-scope .footer .footer-contact .boa-action.social-action .boa-icon-window>svg:not(.boa-icon-copy){transform:none!important;opacity:1!important;transition:none!important}
+body .copied-footer-scope .footer .footer-contact .boa-action.social-action .boa-icon-window>svg.boa-icon-copy{display:none!important}
