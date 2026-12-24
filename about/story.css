@@ -91,9 +91,14 @@ dt{font:300 25px/1.35 var(--show);letter-spacing:-.01em;margin-top:10px;max-widt
 .go{display:flex;align-items:center;gap:14px;height:47px;padding:5px 16px 5px 5px;border:0;border-radius:10px;background:#fffffff0;box-shadow:0 8px 30px #080f1626;color:var(--ink);font:500 15px/1 var(--mono);cursor:pointer}
 .go:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .go>span{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:7px;background:var(--cyan);overflow:hidden;transition:background-color .45s var(--ease)}
-/* the arrow of the site's other buttons, turned down */
-.go svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:down 2s cubic-bezier(.215,.61,.355,1) infinite}
-@keyframes down{0%{transform:translateY(-32px)}35%,65%{transform:none}100%{transform:translateY(32px)}}
+/* the arrow of the site's other buttons, turned down. The drawing itself never moves: the site's button script reads its
+   place at load and would freeze it wherever a running animation had it. Only the window around it nods. */
+.go svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* the site's rules are layered here, so theirs win: the hover slide is set to no distance instead */
+.go .boa-icon-window{--roll-x:0%;--roll-y:0%}
+.go .boa-icon-window>svg{opacity:1}.go .boa-icon-window>.boa-icon-copy.boa-icon-copy{opacity:0}
+.go .boa-icon-window{animation:nod 2s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 @media(hover:hover){.go:hover>span{background:#68cbef}}
 body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
 /* the opening: the film waits behind a dark, soft veil until the first scroll */
@@ -134,4 +139,4 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .end.beat{padding-bottom:88px}.end h2{margin-bottom:22px}.end h2.big{font-size:12vw}
  #chapters{bottom:14px;left:12px;transform:none;right:12px;max-width:none}
 }
-@media(prefers-reduced-motion:reduce){.go svg{animation:none}.beat *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.go .boa-icon-window{animation:none}.beat *{transition:none!important}}
