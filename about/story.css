@@ -50,7 +50,7 @@ h2 .l+.l{margin-top:-.43em}
 .year{--light:linear-gradient(90deg,#f1c7a0,#f4f2ef 42%,#c9e2ec)}.mid{--light:linear-gradient(180deg,#fffdfd 40%,#cfd9de)}.top{--light:linear-gradient(180deg,#fffdfd 30%,#ffe3c6 92%)}.end{--light:linear-gradient(100deg,#e9eef2,#fffdfd 45%,#fff0dc)}
 .hero h1{font-size:calc(8.1*var(--u));white-space:nowrap}
 .hero .l{overflow:visible}
-.corner{position:fixed;z-index:3;right:var(--gx);bottom:32px;margin:0;color:var(--paper);font:400 14px/1 var(--mono);letter-spacing:0;transition:opacity .4s}
+.corner{position:fixed;z-index:4;right:var(--gx);bottom:32px;margin:0;color:var(--paper);font:400 14px/1 var(--mono);letter-spacing:0;transition:opacity .4s}
 .side{align-items:flex-start;justify-content:center;text-align:right;padding:0 calc(50vw - 45.5*var(--u)) 6vh}
 .side h2{font-size:calc(8*var(--u))}.side p{width:calc(26*var(--u));margin-top:calc(2.2*var(--u))}
 .high{justify-content:flex-start;padding-inline:max(36px,2.7vw);padding-top:calc(50vh - 18*var(--u))}.high h2{font-size:calc(6.1*var(--u))}.high p{width:calc(18.6*var(--u));margin-top:calc(2.4*var(--u))}
@@ -85,21 +85,24 @@ dd{margin:0;font:400 116px/1.1 var(--show);letter-spacing:-.045em;white-space:no
 dt{font:300 25px/1.35 var(--show);letter-spacing:-.01em;margin-top:10px;max-width:11.5em}
 .plaster h2{font-size:156px;line-height:1.02}.plaster p{font-size:34px;line-height:1.5;margin-top:44px;width:640px}
 
-/* stays in every scene for as long as there is more to scroll; the note explains the page at its opening */
+/* stays in every scene for as long as there is more to scroll; at the opening the message in the middle says it instead */
 .hint{position:fixed;z-index:5;bottom:22px;left:max(24px,2.7vw);display:flex;align-items:center;gap:16px;transition:opacity .4s,visibility .4s,bottom .4s var(--ease)}
-.hint p{margin:0;color:var(--paper);font:300 14px/1.5 var(--mono);white-space:nowrap;text-shadow:0 1px 14px #080f1699;transition:opacity .4s;pointer-events:none}
-.hint b{font-weight:500}.hint em{font-style:normal}
-.hint button{display:flex;align-items:center;gap:14px;height:47px;padding:5px 16px 5px 5px;border:0;border-radius:10px;background:#fffffff0;box-shadow:0 8px 30px #080f1626;color:var(--ink);font:500 15px/1 var(--mono);cursor:pointer}
-.hint button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.hint button span{display:grid;place-items:center;width:37px;height:37px;border-radius:7px;background:var(--cyan);overflow:hidden;transition:background-color .45s var(--ease)}
-.hint svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:down 2s cubic-bezier(.215,.61,.355,1) infinite}
+.hint em{font-style:normal}
+.go{display:flex;align-items:center;gap:14px;height:47px;padding:5px 16px 5px 5px;border:0;border-radius:10px;background:#fffffff0;box-shadow:0 8px 30px #080f1626;color:var(--ink);font:500 15px/1 var(--mono);cursor:pointer}
+.go:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.go>span{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:7px;background:var(--cyan);overflow:hidden;transition:background-color .45s var(--ease)}
+.go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:down 2s cubic-bezier(.215,.61,.355,1) infinite}
 @keyframes down{0%{transform:translateY(-32px)}35%,65%{transform:none}100%{transform:translateY(32px)}}
-@media(hover:hover){.hint button:hover span{background:#68cbef}}
-body.moved .hint p{opacity:0}
-body.ended .hint{opacity:0;visibility:hidden}
-/* no room for the note beside the button: it goes above it, and the opening title makes way */
-@media(max-width:1379px){.hint{flex-direction:column;align-items:flex-end;gap:10px}.hint p{font-size:15px}.hero{padding-bottom:calc(146px + .4*var(--u))}}
-@media(max-width:879px) and (min-aspect-ratio:1/1){.hint em{display:none}.hint button{padding:5px}}
+@media(hover:hover){.go:hover>span{background:#68cbef}}
+body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
+/* the opening: the film waits behind a dark, soft veil until the first scroll */
+#veil{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:#080f16a8}
+.intro p{font-size:max(20px,1.9*var(--u));margin-top:calc(1.6*var(--u))}
+.intro .acts{margin-top:calc(2.8*var(--u))}
+.intro.on .acts{pointer-events:auto}
+.intro .go{height:64px;padding:7px 26px 7px 7px;gap:20px;font-size:19px;background:#fff}
+.intro .go>span{width:50px;height:50px}.intro .go svg{width:28px;height:28px}
+@media(max-width:879px) and (min-aspect-ratio:1/1){.hint em{display:none}.hint .go{padding:5px}}
 
 .end{justify-content:flex-end;padding-bottom:calc(5.5*var(--u))}.end h2{margin-bottom:calc(2.6*var(--u))}
 .end .acts{pointer-events:none}.end.on .acts{pointer-events:auto}
@@ -118,8 +121,9 @@ body.ended .hint{opacity:0;visibility:hidden}
  .beat.beat,.wall.beat.flat{justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 132px;color:var(--paper)}
  .beat h1,.beat h2.big{font-size:min(16.4vw,9vh)}.beat h2{font-size:min(14.4vw,8vh);line-height:.88;margin:0}
  .beat.beat p{position:static;width:auto;max-width:34em;font-size:max(17px,2.6vw);margin-top:14px}
- .hero.beat{padding-bottom:212px}.hero h1{white-space:normal}.hero.beat h1{font-size:min(16.4vw,9vh)}.corner{bottom:188px;right:0;left:0;text-align:center}
- .hint{bottom:72px;left:0;right:0;align-items:center;gap:10px;pointer-events:none}.hint p{font-size:15px;line-height:1.4;text-align:center}.hint button{height:44px;pointer-events:auto}.hint button span{width:34px;height:34px}
+ .hero h1{white-space:normal}.hero.beat h1{font-size:min(16.4vw,9vh)}.corner{bottom:82px;right:0;left:0;text-align:center}
+ .hint{bottom:72px;left:0;right:0;justify-content:center;pointer-events:none}.hint .go{height:44px;pointer-events:auto}.hint .go>span{width:34px;height:34px}
+ .intro.beat{justify-content:center;padding:70px 20px 80px}.intro.beat h2{font-size:min(13vw,8vh);line-height:1}.intro.beat p{font-size:20px;margin-top:18px}.intro.beat .acts{margin-top:30px}
  .beat.year h2{font-size:8.3vw;white-space:nowrap}
  .steps.beat p{margin:0 0 10px}.steps ol{font-size:min(11vw,4.8vh);padding:0 0 6px}
  .top h2.big{font-size:12.6vw}.logo-strip{position:static;width:100vw;margin-top:10px}.logo-strip:before{display:none}
@@ -128,4 +132,4 @@ body.ended .hint{opacity:0;visibility:hidden}
  .end.beat{padding-bottom:88px}.end h2{margin-bottom:22px}.end h2.big{font-size:12vw}
  #chapters{bottom:14px;left:12px;transform:none;right:12px;max-width:none}
 }
-@media(prefers-reduced-motion:reduce){.hint svg{animation:none}.beat *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.go svg{animation:none}.beat *{transition:none!important}}
