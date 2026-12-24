@@ -1,5 +1,5 @@
 :root{color-scheme:light;--ink:#192832;--cyan:#30b4e8;--night:#080f16;--gx:clamp(20px,5.4vw,96px);--u:min(1vw,1.78vh);--show:"Noto Sans Hebrew","Noto Sans",sans-serif;--mono:"Noto Sans Hebrew","Noto Sans",sans-serif;--ease:cubic-bezier(.23,1,.32,1);--paper:#fffdfd}
-main,main *,#chapters,#chapters *{min-width:0;text-wrap-style:auto}
+.beat,.beat *,#chapters,#chapters *{min-width:0;text-wrap-style:auto}
 *{box-sizing:border-box}
 html{scroll-behavior:auto;background:var(--night)}
 body{margin:0;color:#f7fbff;font:400 18px/1.6 "Noto Sans Hebrew","Noto Sans",Arial,sans-serif;overflow-x:clip}
@@ -19,7 +19,7 @@ body.hero-on-stage:before{opacity:1}
 #chapters a.on{background:var(--cyan)}
 body.over #chapters{opacity:0;pointer-events:none}
 main a:focus-visible,#chapters a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-:where(main) section{position:relative;height:calc(var(--h)*1vh)}
+:where(main)>section{position:relative;height:calc(var(--h)*1vh)}
 
 /* ---------- type ----------
    The site's own typeface, one light weight, large and close-set. Its motion is the home page's (words.js).
@@ -27,8 +27,8 @@ main a:focus-visible,#chapters a:focus-visible{outline:3px solid var(--cyan);out
 .beat{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--paper);pointer-events:none;will-change:transform,opacity}
 .beat.behind{z-index:1}
 #front{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-:where(main) h1,:where(main) h2{margin:0;font:400 calc(6.6*var(--u))/.98 var(--show);letter-spacing:-.045em}
-:where(main) h1,:where(main) h2.big{font-size:calc(8.5*var(--u));line-height:.96}
+:where(.beat) h1,:where(.beat) h2{margin:0;font:400 calc(6.6*var(--u))/.98 var(--show);letter-spacing:-.045em}
+:where(.beat) h1,:where(.beat) h2.big{font-size:calc(8.5*var(--u));line-height:.96}
 .l{display:block;overflow:clip;margin-block:-.2em;padding:.2em .06em}
 .l>span{display:block}
 /* Words, lines and letters rise as on the home page: words.js splits them. */
@@ -105,3 +105,10 @@ dd small{font-size:44px;letter-spacing:0}
  #chapters{bottom:14px;left:12px;transform:none;right:12px;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){.hint span{animation:none}.beat *{transition:none!important}}
+/* The home page's logos come up over the city, rest at the foot of the window under the headline, then scroll on. */
+#clients{display:flow-root}
+.logos{position:sticky;z-index:4;top:0;height:100lvh;margin-top:222vh;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;font:300 17px/1.75 "Noto Sans Hebrew",Arial,sans-serif;color:#192832}
+.logos>*{pointer-events:auto}
+/* what the logos have covered does not show again underneath them */
+body.logos-passed .top ul{visibility:hidden}
+@media(max-width:760px),(max-aspect-ratio:1/1){body.logos-passed .beat.top{visibility:hidden!important}}

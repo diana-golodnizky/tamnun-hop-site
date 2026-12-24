@@ -4,7 +4,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t, span=(x,a,b)=>clamp((x-a)/(b-a)), out=t=>1-Math.pow(1-t,3);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow=()=>innerWidth<=760||innerWidth/innerHeight<=1;
-const secs=$$('main section'), nav=$$('#chapters a'), steps=$$('.steps li'), shades=$$('#shade i');
+const secs=$$('main>section'), nav=$$('#chapters a'), steps=$$('.steps li'), shades=$$('#shade i');
+const logos=$('.logos>section');
 const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind')}));
 
 // [chapter, place in chapter 0-1, clip, second in clip]. Two stops on the same second hold the picture while people read.
@@ -76,7 +77,7 @@ const FOCUS=[.42,.5,.4,.38,.5,.42,.36,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
 // wide screens: [chapter, zoom, move right, move down] makes room for the words
 const CAM=[[0,1.13,0,-.06],[.14,1.13,0,-.06],[.4,1.025,0,0],[2.2,1.025,0,0],[2.46,1.13,-.06,0],[2.84,1.13,-.06,0],[3.1,1.025,0,0],[8,1.025,0,0]];
 // 1987: while its words are on screen the camera stands back, so the whole number fits between them in any window
-const BACKUP={from:1.2,full:1.46,hold:1.87,to:2,zoom:.97,down:.012};
+const BACKUP={from:1.2,full:1.46,hold:1.87,to:2.05,zoom:1,down:.014};
 function stepBack(ch){const t=ch<BACKUP.hold?span(ch,BACKUP.from,BACKUP.full):1-span(ch,BACKUP.hold,BACKUP.to);return t*t*(3-2*t)}
 // where the picture ends before the window does, the dark hall goes on: its outermost pixels, drawn out and dimmed
 function beyond(p,w,h,cw,chh){
@@ -85,6 +86,8 @@ function beyond(p,w,h,cw,chh){
   X.forEach(([a,aw,dx,dw],i)=>Y.forEach(([c,ch,dy,dh],j)=>{if((i!==1||j!==1)&&dw>1&&dh>1)g.drawImage(p,a,c,aw,ch,dx,dy,dw,dh)}));
   const dim=(gap,x0,y0,x1,y1)=>{if(gap<=0)return;const a=g.createLinearGradient(x0,y0,x1,y1);a.addColorStop(0,'#080f16');a.addColorStop(1,'#080f1600');g.fillStyle=a;g.fillRect(0,0,cw,chh)};
   dim(l,0,0,l*1.35,0);dim(r,cw,0,cw-r*1.35,0);dim(t,0,0,0,t*1.35);dim(b,0,chh,0,chh-b*1.35)}
+// a slow move in through every chapter, taken back before the next one starts so that the picture never jumps
+function creep(p){const t=span(p,.8,1);return .03*p*(1-t*t*(3-2*t))}
 function paint(p,ch,push){
   const w=p.width||p.videoWidth||p.naturalWidth,h=p.height||p.videoHeight||p.naturalHeight,cw=cv.width,chh=cv.height;
   if(narrow()){const box=chh*.64,i=Math.floor(ch),k=clamp((ch-i-.75)/.25),z=mix(ZOOM[i],ZOOM[Math.min(7,i+1)],k),fx=mix(FOCUS[i],FOCUS[Math.min(7,i+1)],k);
@@ -92,10 +95,11 @@ function paint(p,ch,push){
     rect=null;g.fillStyle='#080f16';g.fillRect(0,0,cw,chh);const x=clamp(cw/2-w*s*fx,cw-w*s,0);g.save();g.beginPath();g.rect(0,0,cw,box);g.clip();g.drawImage(p,x,y,w*s,h*s);g.restore();
     const top=Math.max(0,y),bot=Math.min(box,y+h*s),f=(bot-top)*.3,a=g.createLinearGradient(0,bot-f,0,bot+1);a.addColorStop(0,'#080f1600');a.addColorStop(1,'#080f16');g.fillStyle=a;g.fillRect(0,bot-f,cw,f+2);
     if(top>0){const t=g.createLinearGradient(0,top-1,0,top+f*.6);t.addColorStop(0,'#080f16');t.addColorStop(1,'#080f1600');g.fillStyle=t;g.fillRect(0,top-1,cw,f*.6+2)}
-  }else{let i=0;while(i<CAM.length-2&&ch>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=span(ch,a[0],b[0]),e=k*k*(3-2*k),z=mix(a[1],b[1],e)+push,back=stepBack(ch),s=mix(Math.max(cw/w,chh/h)*z,Math.min(cw/w,chh/h)*(BACKUP.zoom+push*.5),back),mxs=(cw-w*s)/2,mys=(chh-h*s)/2;
-    // the picture always covers the window, except where the camera stands back
-    const at=(m,v)=>m<0?clamp(m+v,2*m,0):m+v*back;
-    rect={x:at(mxs,mix(a[2],b[2],e)*cw-sx*cw*.012),y:at(mys,mix(a[3],b[3],e)*chh-sy*chh*.012+BACKUP.down*back*w*s),w:w*s,h:h*s};g.drawImage(p,rect.x,rect.y,rect.w,rect.h);if(back)beyond(p,w,h,cw,chh)}}
+  }else{let i=0;while(i<CAM.length-2&&ch>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=span(ch,a[0],b[0]),e=k*k*(3-2*k),back=stepBack(ch),right=mix(a[2],b[2],e)*cw-sx*cw*.012,down=mix(a[3],b[3],e)*chh-sy*chh*.012;
+    // normally the picture covers the window; standing back it fits inside. Between the two it moves in one straight glide
+    const over=Math.max(cw/w,chh/h)*(mix(a[1],b[1],e)+push),fit=Math.min(cw/w,chh/h)*(BACKUP.zoom+push*.5);
+    const at=(size,full,shift,more)=>{const m=(size-full*over)/2;return mix(clamp(m+shift,2*m,0),(size-full*fit)/2+shift+more,back)},s=mix(over,fit,back);
+    rect={x:at(cw,w,right,0),y:at(chh,h,down,BACKUP.down*w*fit),w:w*s,h:h*s};g.drawImage(p,rect.x,rect.y,rect.w,rect.h);if(back)beyond(p,w,h,cw,chh)}}
 let rect=null;
 
 // ---------- words inside the picture ----------
@@ -141,7 +145,7 @@ const wordsReady=new Promise(r=>addEventListener('words-ready',r,{once:true}));
 Promise.race([Promise.all([matReady,wordsReady]),new Promise(r=>setTimeout(r,3000))]).then(()=>setTimeout(()=>ready=true,150));
 function words(ch){
   const i=Math.min(7,Math.floor(ch)),p=ch-i;
-  const push=still||narrow()?1:1+.03*(ch%1),px=narrow()?0:-sx*1.2,py=narrow()?0:-sy*1.2;
+  const push=still||narrow()?1:1+creep(ch%1),px=narrow()?0:-sx*1.2,py=narrow()?0:-sy*1.2;
   for(const b of beats){const q=ch-b.i,[a,z]=b.r,on=a<0?ready&&q<z+.06&&q<1:q>=a&&q<z+.06&&q<=1,o=z>1?0:span(q,z,z+.07);
     if(on!==b.on){b.on=on;b.e.classList.toggle('on',on);b.e.dispatchEvent(new CustomEvent('beat',{detail:on}))}
     // the scrim and the cut-outs follow the words in and out
@@ -154,7 +158,9 @@ function words(ch){
   shades.forEach((s,k)=>{let v=0;for(const b of beats)v=Math.max(v,b.v*SHADE[b.i][k]*(b.r[0]<0&&k===0?0:1));s.style.opacity=v});
   const e=span(p,.44,.8);if(i===3)$('#deg').textContent=Math.round(Math.max(0,Math.min(150,DEG(frameAt(ch)))))+'°';
   if(i===4){const m=clamp(Math.floor(span(p,.52,.85)*5),0,4);steps.forEach((l,k)=>l.classList.toggle('on',k===m))}
-  const c=Math.min(i,6);document.body.classList.toggle('hero-on-stage',narrow()||!(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
+  const c=Math.min(i,6);const l=i===5||i===6?logos.getBoundingClientRect():null,white=l&&l.top<40&&l.bottom>40;
+  document.body.classList.toggle('logos-passed',!!l&&l.bottom<=innerHeight+1);
+  document.body.classList.toggle('hero-on-stage',!white&&(narrow()||!(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1)));document.body.classList.toggle('over',i===7&&p>.35);
   if(c!==on){on=c;nav.forEach((a,k)=>a.classList.toggle('on',k===c));const n=$('#chapters'),a=nav[c];n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
 }
 // angle of the rack in the film, read off the clip: second in clip E -> degrees
@@ -172,7 +178,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(!pic&&clip.video){const v=clip.video,t=(f-clip.from+.5)/24;if(!v.seeking&&Math.abs(v.currentTime-t)>.02)v.currentTime=t;if(v.readyState>=2)pic=v}
   if(!pic&&clip.data){let best=99;for(const[k,p]of pics)if(Math.abs(k-f)<best&&clipAt(k)===clip){best=Math.abs(k-f);pic=p;seen=k}}
   if(!pic&&!clip.data&&!clip.video&&clip.img?.complete&&clip.img.naturalWidth){const n=clips[clips.indexOf(clip)+1];pic=(f-clip.from)/clip.n>.6&&n?.img.complete&&n.img.naturalWidth?n.img:clip.img}
-  if(pic){const push=still?0:.03*(cur%1);paint(pic,c,push);front(pic,seen);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size}}
+  if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);front(pic,seen);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
 (async()=>{
   const all=await(await fetch('film.json')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
