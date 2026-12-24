@@ -1,14 +1,14 @@
 /* One hover for every text link on the site, the same as the breadcrumbs: brand colour on a soft
    blue ground, no underline, no layout shift. Buttons, icons and photo cards keep their own.
    --lh-y / --lh-x: how far the ground reaches past the link. Loaded last on every page. */
-body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a){--lh-y:-4px;--lh-x:-8px;--lh-color:#087d9f;--lh-ground:#30b4e821;position:relative;isolation:isolate;transition:color .45s cubic-bezier(.215,.61,.355,1)!important}
-body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a)::after{content:"";position:absolute;z-index:-1;inset:var(--lh-y) var(--lh-x);width:auto;height:auto;border:0;border-radius:6px;background:var(--lh-ground);opacity:0;transform:none;pointer-events:none;transition:opacity .45s cubic-bezier(.215,.61,.355,1)}
+body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a){--lh-y:-4px;--lh-x:-8px;--lh-color:#087d9f;--lh-ground:#30b4e821;position:relative;isolation:isolate;transition:color .45s cubic-bezier(.215,.61,.355,1)!important}
+body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a)::after{content:"";position:absolute;z-index:-1;inset:var(--lh-y) var(--lh-x);width:auto;height:auto;border:0;border-radius:6px;background:var(--lh-ground);opacity:0;transform:none;pointer-events:none;transition:opacity .45s cubic-bezier(.215,.61,.355,1)}
 /* on dark grounds */
 body :is(#x,.restored-product-copy a,.social-labels a,.hero-statement a,.consent:not(.pg-consent) a,.pg-contact-card a),
 body.hero-on-stage:not(.navigation-open) :is(#x,.nav-primary>a,.nav-split>a){--lh-color:#9de6ff;--lh-ground:#30b4e838}
 /* tall click areas: the ground hugs the words */
 body :is(#x,.nav-primary>a,.nav-split>a){--lh-y:calc(50% - 16px)}
-body :is(#x,.footer-policy a,.footer-contact a,.footer-nav a){--lh-y:calc(50% - 15px)}
+body :is(#x,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a){--lh-y:calc(50% - 15px)}
 body :is(#x,.restored-product-copy li a){--lh-y:0px}
 body :is(#x,.consent a,.pg-consent a){--lh-x:-4px}
 body :is(#x,.footer-contact .footer-email){--lh-y:0px}
@@ -18,12 +18,12 @@ body :is(#x,.pg-contact-card a){--lh-y:9px;--lh-x:-10px}
 body :is(#x,.restored-product-copy a,.pg-models a):is(:hover,:focus-visible){text-decoration:none}
 
 @media(hover:hover){
- body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a):hover{color:var(--lh-color)!important;background-color:transparent!important;text-decoration:none!important}
- body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a):hover::after{opacity:1}
+ body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a):hover{color:var(--lh-color)!important;background-color:transparent!important;text-decoration:none!important}
+ body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a):hover::after{opacity:1}
  body :is(#x,.pg-models a):hover{color:#9de6ff;background:#30b4e838;border-color:#30b4e8cc}
  body :is(#x,#chapters a:not(.on)):hover{color:#087d9f;background:#30b4e821}
 }
-body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a):focus-visible{color:var(--lh-color)!important;background-color:transparent!important;text-decoration:none!important}
-body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a):focus-visible::after{opacity:1}
+body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a):focus-visible{color:var(--lh-color)!important;background-color:transparent!important;text-decoration:none!important}
+body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a):focus-visible::after{opacity:1}
 body :is(#x,.pg-models a,#chapters a){transition:color .45s cubic-bezier(.215,.61,.355,1),background-color .45s cubic-bezier(.215,.61,.355,1),border-color .45s cubic-bezier(.215,.61,.355,1)}
-@media(prefers-reduced-motion:reduce){body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a,.pg-models a,#chapters a),body :is(#x,a)::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){body :is(#x,.nav-primary>a,.nav-split>a,.restored-product-copy a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a,.pg-models a,#chapters a),body :is(#x,a)::after{transition:none!important}}
