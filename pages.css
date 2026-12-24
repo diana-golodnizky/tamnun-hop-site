@@ -63,6 +63,13 @@ body .pg .pg-tile .pg-cell.arrow-cell{background:transparent!important}
 .pg-nav button[data-prev] .boa-icon-window{--roll-x:100%}
 .pg-nav button:disabled{cursor:default}
 @media(hover:hover){.pg-nav button[data-next]:not(:disabled):hover{background:#68cbef;border-color:#68cbef}.pg-nav button[data-prev]:not(:disabled):hover{border-color:#30b4e8cc}}
+/* Pergola models: the arrow stays in place and only leans 3px the way it points */
+.pg-page-pergola-balcony .pg-nav button{--lean:-3px}
+.pg-page-pergola-balcony .pg-nav button[data-prev]{--lean:3px}
+body .pg-page-pergola-balcony .pg-nav button .boa-icon-window>svg.boa-icon-copy{display:none!important}
+body .pg-page-pergola-balcony .pg-nav button[type] .boa-icon-window>svg:not(.boa-icon-copy){opacity:1;transform:none!important}
+body .pg-page-pergola-balcony .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:not(.boa-icon-copy){transform:translateX(var(--lean))!important}
+@media(hover:hover){body .pg-page-pergola-balcony .pg-nav button[type]:not(:disabled):hover .boa-icon-window>svg:not(.boa-icon-copy){transform:translateX(var(--lean))!important}}
 .pg-chips{display:flex;flex-wrap:wrap;gap:10px}
 .pg-chip{margin:0;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:16px!important;font-weight:500;letter-spacing:0!important;line-height:22px;white-space:nowrap}
 .pg-chip small{font-size:14px;font-weight:400;color:var(--copy)}
