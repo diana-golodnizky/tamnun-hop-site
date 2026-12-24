@@ -220,9 +220,10 @@ if(body){
  links.forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();glide(blocks[index])}));
 }
 
-/* ---- Reviews: two opposite belts that pause, and a zoom window ---- */
+/* ---- Client logos and reviews: pairs of opposite belts that pause, and a zoom window ---- */
 const lightbox=$('.pg-lightbox');
-$$('.pg-belt').forEach((belt,index)=>{
+$$('.pg-belt').forEach((belt,place)=>{
+ const index=place%2,logos=!!belt.closest('.pg-logos');
  const strip=$('div',belt),row=$('ul',strip),copy=row.cloneNode(true);
  copy.setAttribute('aria-hidden','true');$$('button',copy).forEach(button=>{button.tabIndex=-1});$$('img',copy).forEach(image=>{image.alt=''});strip.append(copy);
  let animation,seen=false,held=false;
@@ -230,10 +231,11 @@ $$('.pg-belt').forEach((belt,index)=>{
  const build=()=>{
   animation?.cancel();animation=null;belt.style.overflowX=reduce.matches?'auto':'';copy.hidden=reduce.matches;
   if(reduce.matches)return;
+  const time=logos?44000:64000;
   const frames=[{transform:'translateX(0)'},{transform:'translateX(-50%)'}];
-  animation=strip.animate(index?frames.reverse():frames,{duration:64000,iterations:Infinity,easing:'linear'});
+  animation=strip.animate(index?frames.reverse():frames,{duration:time,iterations:Infinity,easing:'linear'});
   const start=(index?340:200)/row.offsetWidth;
-  animation.currentTime=64000*(index?1-start:start);sync();
+  animation.currentTime=time*(index?1-start:start);sync();
  };
  belt.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){held=true;sync()}});belt.addEventListener('pointerleave',()=>{held=false;sync()});
  belt.addEventListener('focusin',()=>{held=true;sync()});belt.addEventListener('focusout',event=>{held=belt.contains(event.relatedTarget);sync()});
