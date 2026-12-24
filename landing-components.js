@@ -1,5 +1,5 @@
 // RIO's scroll-responsive client strip, using Tamnun's authentic six marks.
-const grid=document.querySelector('#partners .partner-grid');
+const grid=document.querySelector('#partners .partner-grid,.logo-strip .partner-grid');
 if(grid){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const marquee=document.createElement('div');marquee.className='partner-marquee';marquee.setAttribute('role','region');marquee.setAttribute('aria-label','החברות שבחרו בתמנון הופ');marquee.tabIndex=0;
