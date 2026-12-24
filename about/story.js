@@ -1,0 +1,175 @@
+{
+// The page is one film. Scroll position picks the frame; the words sit on top at fixed moments.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t, span=(x,a,b)=>clamp((x-a)/(b-a)), out=t=>1-Math.pow(1-t,3);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const narrow=()=>innerWidth<=760||innerWidth/innerHeight<=1;
+const secs=$$('main section'), nav=$$('#chapters a'), steps=$$('.steps li'), shades=$$('#shade i');
+const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind'),words:e.querySelector('.words')}));
+// paragraphs light up word by word with the scroll
+for(const p of $$('.words')){const w=p.textContent.split(' ');p.style.setProperty('--n',w.length);p.innerHTML=w.map((t,i)=>`<i style="--i:${i}">${t}</i>`).join(' ')}
+
+// [chapter, place in chapter 0-1, clip, second in clip]. Two stops on the same second hold the picture while people read.
+const STOPS=[
+ [0,0,'A',0],[0,.14,'A',.35],[0,.52,'A',5],[0,.82,'A',5],
+ [1,.0,'B',1.6],[1,.46,'B',5.6],[1,.8,'B',7],
+ [2,0,'C',1.7],[2,.46,'C',6.6],[2,.82,'C',7],
+ [3,0,'D',2.6],[3,.32,'D',6],[3,.44,'E',.7],[3,.8,'E',4.9],[3,.9,'E',5],
+ [4,0,'F',2.8],[4,.22,'F',5],[4,.46,'G',.2],[4,.86,'G',4.3],
+ [5,0,'G',6],[5,.3,'G',8.7],[5,.84,'G',9],
+ [6,0,'H',2],[6,.44,'H',5],[6,.86,'H',6],
+ [7,0,'I',.8],[7,.55,'I',5],[7,1,'I',5]];
+// how dark the scrim behind the words is, per chapter: right, bottom, top, centre
+const SHADE=[[.6,.25,0,0],[0,.6,0,0],[.6,0,0,0],[0,0,0,0],[0,0,0,1],[0,.95,.55,0],[0,0,0,0],[0,.9,0,.45]];
+const LIGHT=[0,0,0,1,0,0,1,0];
+
+// ---------- decoder: turns frame numbers into pictures ----------
+const cv=$('#film'), g=cv.getContext('2d',{alpha:false});
+let clips=[], total=0, dec=null, busy=0, want=0, dir=1, shown=-1;
+const pics=new Map(), queued=new Set(), AHEAD=20, BACK=8;
+const clipAt=f=>clips.find(c=>f<c.from+c.n)||clips[clips.length-1];
+function keep(f){return dir>0?f>=want-BACK-12&&f<=want+AHEAD+12:f<=want+BACK+12&&f>=want-AHEAD-12}
+function tidy(){for(const[f,p]of pics)if(!keep(f)){p.close();pics.delete(f)}}
+function start(){
+  dec=new VideoDecoder({error(e){console.warn(e.message);dec=null;busy=0;queued.clear()},
+    async output(v){const f=Math.round(v.timestamp/1000);if(!keep(f)||pics.has(f)){v.close();return}
+      try{const b=await createImageBitmap(v);if(pics.has(f)||!keep(f))b.close();else pics.set(f,b)}catch(e){}v.close()}});
+  dec.clip=null}
+async function group(c,k){ // decode one group of 12 pictures, starting at its key picture
+  const id=c.from+c.keys[k];if(queued.has(id))return;queued.add(id);busy++;
+  try{if(!dec||dec.state==='closed')start();
+    if(dec.clip!==c){if(dec.clip)await dec.flush();dec.configure({codec:c.codec,description:c.desc,optimizeForLatency:true});dec.clip=c}
+    const end=c.keys[k+1]??c.n;
+    for(let i=c.keys[k];i<end;i++)dec.decode(new EncodedVideoChunk({type:i===c.keys[k]?'key':'delta',timestamp:(c.from+i)*1000,data:c.data.subarray(c.at[i],c.at[i]+c.size[i])}));
+    await dec.flush();
+  }catch(e){dec=null}
+  queued.delete(id);busy--}
+let running=false;
+async function pump(){ // nearest missing pictures first, then ahead in the direction of the scroll
+  if(running)return;running=true;
+  for(;;){let next=null;
+    for(let d=0;d<=AHEAD&&!next;d++)for(const f of d&&d<=BACK?[want+d*dir,want-d*dir]:[want+d*dir]){
+      if(f<0||f>=total||pics.has(f))continue;const c=clipAt(f);if(!c.data)continue;
+      let k=0;while(k<c.keys.length-1&&c.keys[k+1]<=f-c.from)k++;const id=c.from+c.keys[k];if(tried.get(id)>2)continue;next=[c,k,id];break}
+    if(!next)break;tried.set(next[2],(tried.get(next[2])||0)+1);await group(next[0],next[1]);await 0;tidy();
+    for(const[id]of tried)if(id!==next[2])tried.delete(id)}
+  running=false}
+const tried=new Map();
+
+// ---------- loading: the chapter on screen first, then the rest in order ----------
+const hasDecoder='VideoDecoder' in self&&'createImageBitmap' in self;
+async function load(c){c.loading=true;
+  const r=await fetch('./'+c.file);if(!r.ok)throw Error(c.file);
+  if(hasDecoder)c.data=new Uint8Array(await r.arrayBuffer());
+  else{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(await r.blob());await new Promise(d=>{v.onloadeddata=d;v.onerror=d;v.load()});c.video=v}}
+async function loadAll(){let left=clips.slice();
+  const lane=async()=>{while(left.length){const here=clips.indexOf(clipAt(want));left.sort((a,b)=>rank(a,here)-rank(b,here));const c=left.shift();
+    for(let i=0;i<3;i++)try{await load(c);break}catch(e){await new Promise(r=>setTimeout(r,800*(i+1)))}}};
+  const rank=(c,h)=>{const d=clips.indexOf(c)-h;return d>=0?d:20-d};
+  await Promise.all([lane(),lane()])}
+
+// ---------- drawing ----------
+let W=0,H=0,D=1;
+function size(){D=Math.min(devicePixelRatio||1,narrow()?2:1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);shown=-1}
+addEventListener('resize',size);size();
+let mx=0,my=0,sx=0,sy=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}},{passive:true});
+// on phones the picture fills the top 64%; this says which part of the wide frame to centre there, per chapter
+const FOCUS=[.42,.5,.4,.38,.5,.42,.36,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
+// wide screens: [chapter, zoom, move right, move down] makes room for the words
+const CAM=[[0,1.13,0,-.06],[.14,1.13,0,-.06],[.4,1.025,0,0],[2.2,1.025,0,0],[2.46,1.13,-.06,0],[2.84,1.13,-.06,0],[3.1,1.025,0,0],[8,1.025,0,0]];
+function paint(p,ch,push){
+  const w=p.width||p.videoWidth||p.naturalWidth,h=p.height||p.videoHeight||p.naturalHeight,cw=cv.width,chh=cv.height;
+  if(narrow()){const box=chh*.64,i=Math.floor(ch),k=clamp((ch-i-.75)/.25),z=mix(ZOOM[i],ZOOM[Math.min(7,i+1)],k),fx=mix(FOCUS[i],FOCUS[Math.min(7,i+1)],k);
+    let s=Math.max(box/h*z,cw/w);const hh=Math.min(h*s,box*1.1),y=(box-h*s)/2;
+    rect=null;g.fillStyle='#080f16';g.fillRect(0,0,cw,chh);const x=clamp(cw/2-w*s*fx,cw-w*s,0);g.save();g.beginPath();g.rect(0,0,cw,box);g.clip();g.drawImage(p,x,y,w*s,h*s);g.restore();
+    const top=Math.max(0,y),bot=Math.min(box,y+h*s),f=(bot-top)*.3,a=g.createLinearGradient(0,bot-f,0,bot+1);a.addColorStop(0,'#080f1600');a.addColorStop(1,'#080f16');g.fillStyle=a;g.fillRect(0,bot-f,cw,f+2);
+    if(top>0){const t=g.createLinearGradient(0,top-1,0,top+f*.6);t.addColorStop(0,'#080f16');t.addColorStop(1,'#080f1600');g.fillStyle=t;g.fillRect(0,top-1,cw,f*.6+2)}
+  }else{let i=0;while(i<CAM.length-2&&ch>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=span(ch,a[0],b[0]),e=k*k*(3-2*k),z=mix(a[1],b[1],e)+push,s=Math.max(cw/w,chh/h)*z,mxs=(cw-w*s)/2,mys=(chh-h*s)/2;
+    rect={x:clamp(mxs+mix(a[2],b[2],e)*cw-sx*cw*.012,2*mxs,0),y:clamp(mys+mix(a[3],b[3],e)*chh-sy*chh*.012,2*mys,0),w:w*s,h:h*s};g.drawImage(p,rect.x,rect.y,rect.w,rect.h)}}
+let rect=null;
+
+// ---------- words inside the picture ----------
+// 1. cut-outs: the helicopter, the tower and the skyline are drawn again in front of the words that stand behind them
+const fv=$('#front'),fg=fv.getContext('2d'),mats=new Map(),cuts=new Map();let matData=null,frontOn=false,frontKey='',slow=.016,moving=false;
+const matReady=(async()=>{if(narrow())return;for(const[f,d]of Object.entries(await(await fetch('matte.json')).json()))mats.set(+f,d);matData=true})().catch(()=>{});
+function cut(f){for(const[k,b]of cuts)if(Math.abs(k-f)>26){b?.close?.();cuts.delete(k)}
+  for(let d=0;d<14;d++)for(const k of d?[f+d*dir,f-d*dir]:[f])if(mats.has(k)&&!cuts.has(k)&&cuts.size<60){cuts.set(k,null);createImageBitmap(new Blob([Uint8Array.from(atob(mats.get(k)),x=>x.charCodeAt(0))],{type:'image/webp'})).then(b=>cuts.has(k)?cuts.set(k,b):b.close())}
+  for(let d=0;d<4;d++)for(const k of[f-d,f+d]){const b=cuts.get(k);if(b)return b}return null}
+function front(p,f){const need=rect&&matData&&beats.some(b=>b.behind&&b.v>.01),m=need&&mats.has(f)?cut(f):null;
+  if(!m){if(frontOn){fg.setTransform(1,0,0,1,0,0);fg.clearRect(0,0,fv.width,fv.height);frontOn=false}return}
+  const q=slow>.021&&moving?.6:1,tw=Math.round(cv.width*q),th=Math.round(cv.height*q);if(fv.width!==tw||fv.height!==th){fv.width=tw;fv.height=th;frontKey=''}
+  const key=[f,!!cuts.get(f),rect.x,rect.y,rect.w,shades.map(s=>s.style.opacity)].join();if(frontOn&&key===frontKey)return;frontKey=key;
+  const w=cv.width,h=cv.height;frontOn=true;fg.setTransform(tw/w,0,0,th/h,0,0);fg.globalCompositeOperation='copy';fg.drawImage(m,rect.x,rect.y,rect.w,rect.h);
+  fg.globalCompositeOperation='source-in';fg.drawImage(p,rect.x,rect.y,rect.w,rect.h);fg.globalCompositeOperation='source-atop';
+  // the same scrims as on the film itself
+  const sh=(o,c,x0,y0,x1,y1)=>{if(o<.01)return;const a=fg.createLinearGradient(x0,y0,x1,y1);a.addColorStop(0,c+Math.round(o*255*(c==='#0a2536'?.8:c0)).toString(16).padStart(2,'0'));a.addColorStop(1,c+'00');fg.fillStyle=a;fg.fillRect(0,0,w,h)};
+  let c0=.702;sh(+shades[0].style.opacity,'#080f16',w,0,w*.48,0);c0=.878;sh(+shades[1].style.opacity,'#080f16',0,h,0,h*.42);sh(+shades[2].style.opacity,'#0a2536',0,0,0,h*.62)}
+// 2. walls: a flat sheet of type is laid on the stone and on the plaster, and moves with them. Corners in film pixels (1920 x 1080).
+const SW=720,SH=850,QUAD={E:[[1140,212],[1800,155],[1800,1000],[1140,890]],H:[[1262,300],[1812,196],[1812,960],[1262,834]]};
+const TRACK=[[99,0.875,118.2394,100.8765],[104,0.8956,99.1042,84.5907],[109,0.916,79.1936,69.6347],[114,0.9343,61.851,54.8798],[119,0.9518,46.2234,39.1582],[124,0.9677,31.1174,26.0605],[129,0.9718,27.3052,22.9814],[134,0.9886,11.1751,9.0226],[139,1.0,0.0,-0.0],[144,1.0118,-11.7388,-9.3743],[149,1.0347,-33.8429,-17.7566],[154,1.0565,-52.3484,-26.8247],[159,1.0902,-85.4215,-34.8449],[164,1.1195,-115.0177,-36.2685],[169,1.1599,-153.2511,-43.4002],[174,1.1984,-192.2104,-45.8234]];
+function moved(f){let i=0;while(i<TRACK.length-2&&f>TRACK[i+1][0])i++;const a=TRACK[i],b=TRACK[i+1],k=(f-a[0])/(b[0]-a[0]);return[1,2,3].map(j=>mix(a[j],b[j],k))}
+function lay(b,f){const flat=!rect;b.e.classList.toggle('flat',flat);if(flat){b.e.style.transform='';return}
+  const t=b.wall==='H'?moved(f-1087):[1,0,0],k=rect.w/1920/D,[p0,p1,p2,p3]=QUAD[b.wall].map(([x,y])=>[(x*t[0]+t[1])*k+rect.x/D,(y*t[0]+t[2])*k+rect.y/D]);
+  // unit square -> quad
+  const dx1=p1[0]-p2[0],dx2=p3[0]-p2[0],dx3=p0[0]-p1[0]+p2[0]-p3[0],dy1=p1[1]-p2[1],dy2=p3[1]-p2[1],dy3=p0[1]-p1[1]+p2[1]-p3[1],q=dx1*dy2-dx2*dy1,G=(dx3*dy2-dx2*dy3)/q,Hh=(dx1*dy3-dx3*dy1)/q;
+  const m=[p1[0]-p0[0]+G*p1[0],p1[1]-p0[1]+G*p1[1],0,G,p3[0]-p0[0]+Hh*p3[0],p3[1]-p0[1]+Hh*p3[1],0,Hh,0,0,1,0,p0[0],p0[1],0,1];
+  for(const i of[0,1,3])m[i]/=SW;for(const i of[4,5,7])m[i]/=SH;b.e.style.transform=`matrix3d(${m.map(v=>+v.toFixed(8)).join()})`}
+
+
+// ---------- scroll ----------
+let tops=[],hs=[];
+function measure(){tops=secs.map(s=>s.offsetTop);hs=secs.map(s=>s.offsetHeight)}measure();addEventListener('resize',measure);addEventListener('load',measure);
+function chapter(){const y=scrollY;let i=secs.length-1;while(i&&y<tops[i])i--;const room=i===secs.length-1?Math.max(1,hs[i]-innerHeight):hs[i];return i+clamp((y-tops[i])/room,0,i===7?1:.9999)}
+let table=[];
+function build(){const by=Object.fromEntries(clips.map(c=>[c.name,c]));table=STOPS.map(([i,p,n,t])=>[i+p,by[n].from+Math.min(by[n].n-1,t*24)]);
+  const m=table.map(()=>0),d=table.map((a,i)=>i<table.length-1?(table[i+1][1]-a[1])/(table[i+1][0]-a[0]):0); // smooth curve through the stops
+  for(let i=1;i<table.length-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);m[0]=d[0];table.m=m}
+function frameAt(ch){let i=0;while(i<table.length-2&&ch>=table[i+1][0])i++;const[a,b]=[table[i],table[i+1]],h=b[0]-a[0],t=clamp((ch-a[0])/h),t2=t*t,t3=t2*t;
+  return (2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*h*table.m[i]+(-2*t3+3*t2)*b[1]+(t3-t2)*h*table.m[i+1]}
+let cur=chapter(),last=0,on=-1,ready=false,frame=.016;
+Promise.race([matReady,new Promise(r=>setTimeout(r,3000))]).then(()=>setTimeout(()=>ready=true,150));
+function words(ch){
+  const i=Math.min(7,Math.floor(ch)),p=ch-i;
+  const push=still||narrow()?1:1+.03*(ch%1),px=narrow()?0:-sx*1.2,py=narrow()?0:-sy*1.2;
+  for(const b of beats){const q=ch-b.i,[a,z]=b.r,on=a<0?ready&&q<z+.06&&q<1:q>=a&&q<z+.06&&q<=1,past=q>=z+.06,o=z>1?0:span(q,z,z+.07);
+    if(on!==b.on){b.e.classList.toggle('on',on);b.on=on;b.t=performance.now()}if(past!==b.past){b.e.classList.toggle('past',past);b.past=past}
+    // the scrim and the cut-outs follow the words in and out
+    b.k=still?+on:clamp((b.k||0)+(on?1:-1)*frame/.6);b.v=b.k*(1-o);
+    const seen=b.v>.004;if(seen!==b.seen){b.e.style.visibility=seen?'visible':'hidden';b.seen=seen}if(!seen)continue;
+    b.e.style.opacity=1-o;
+    if(b.words){const w=still?1:span(q,a+.045,a+.045+Math.min(.2,(z-a)*.5));if(w!==b.w){b.words.style.setProperty('--w',w);b.w=w}}
+    // the words are held by the same camera as the picture
+    if(!b.wall||narrow())b.e.style.transform=`translate(${px.toFixed(3)}vw,${py.toFixed(3)}vh) scale(${(push*(1-o*.1)).toFixed(4)})`}
+  $('.hint').style.opacity=$('#about').style.opacity=1-span(ch,.01,.07);
+  shades.forEach((s,k)=>{let v=0;for(const b of beats)v=Math.max(v,b.v*SHADE[b.i][k]*(b.r[0]<0&&k===0?0:1));s.style.opacity=v});
+  const e=span(p,.44,.8);if(i===3)$('#deg').textContent=Math.round(Math.max(0,Math.min(150,DEG(frameAt(ch)))))+'°';
+  if(i===4){const m=clamp(Math.floor(span(p,.52,.85)*5),0,4);steps.forEach((l,k)=>l.classList.toggle('on',k===m))}
+  const c=Math.min(i,6);document.body.classList.toggle('light',!narrow()&&(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
+  if(c!==on){on=c;nav.forEach((a,k)=>a.classList.toggle('on',k===c));const n=$('#chapters'),a=nav[c];n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
+}
+// angle of the rack in the film, read off the clip: second in clip E -> degrees
+const ANG=[[0,0],[.7,0],[1.3,18],[1.7,35],[2,55],[2.35,85],[2.7,105],[3,120],[3.35,130],[3.7,138],[4.2,146],[4.8,150],[9,150]];
+function DEG(f){const c=clips.find(c=>c.name==='E');if(!c)return 0;const t=(f-c.from)/24;if(t<=0)return 0;let i=0;while(i<ANG.length-2&&t>ANG[i+1][0])i++;return mix(ANG[i][1],ANG[i+1][1],span(t,ANG[i][0],ANG[i+1][0]))}
+function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1000||.016);last=now;if(total)slow=Math.max(mix(slow,dt,.03),slow>.021?.0211:0);
+  const goal=chapter(),was=cur;cur=still?goal:Math.abs(goal-cur)>1.2?goal:mix(cur,goal,1-Math.exp(-dt*9));if(Math.abs(goal-cur)<.00005)cur=goal;moving=cur!==was;
+  sx=mix(sx,mx,1-Math.exp(-dt*4));sy=mix(sy,my,1-Math.exp(-dt*4));
+  frame=dt;
+  words(cur);if(!total)return;
+  const c=Math.min(7.9999,cur),f=clamp(Math.round(frameAt(cur)),0,total-1);
+  if(f!==want){dir=f>want?1:-1;want=f}
+  if(hasDecoder)pump();
+  let pic=pics.get(f),clip=clipAt(f),seen=f;
+  if(!pic&&clip.video){const v=clip.video,t=(f-clip.from+.5)/24;if(!v.seeking&&Math.abs(v.currentTime-t)>.02)v.currentTime=t;if(v.readyState>=2)pic=v}
+  if(!pic&&clip.data){let best=99;for(const[k,p]of pics)if(Math.abs(k-f)<best&&clipAt(k)===clip){best=Math.abs(k-f);pic=p;seen=k}}
+  if(!pic&&!clip.data&&!clip.video&&clip.img?.complete&&clip.img.naturalWidth){const n=clips[clips.indexOf(clip)+1];pic=(f-clip.from)/clip.n>.6&&n?.img.complete&&n.img.naturalWidth?n.img:clip.img}
+  if(pic){const push=still?0:.03*(cur%1);paint(pic,c,push);front(pic,seen);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size}}
+}
+(async()=>{
+  const all=await(await fetch('film.json')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
+  clips=list.map(c=>{const o={...c,name:c.file[2],n:c.at.length,from,desc:Uint8Array.from(atob(c.head),x=>x.charCodeAt(0)),img:new Image()};from+=o.n;return o});
+  build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster;total=from;
+  first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster});
+  loadAll();
+})().catch(e=>console.error('film',e.message));
+requestAnimationFrame(tick);
+}
