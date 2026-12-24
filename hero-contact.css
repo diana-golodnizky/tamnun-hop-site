@@ -1,0 +1,25 @@
+/* The landing page's compact enquiry component, within the corporate site's grid. */
+body #main #quick-contact{position:relative;display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,2.1fr);align-items:center;gap:20px;margin-block:24px 0;padding:24px 30px;border:1px solid #72b9ff26;border-radius:8px;background:#192832;color:#f4f7f9}
+body #main #quick-contact h2{margin:0;color:#fff;font-size:22px;font-weight:600;line-height:1.35;letter-spacing:0;text-align:right}
+body #main #quick-contact .hero-lead-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 284px;gap:10px;align-items:center;margin:0;min-width:0}
+body #main #quick-contact .hero-field{display:block;min-width:0;margin:0}
+body #main #quick-contact .hero-field input{display:block;width:100%;height:52px;min-height:52px;margin:0;padding:12px 14px;border:1px solid var(--contact-field-border);border-radius:8px;background:var(--contact-field-background);color:#f4f7f9;font:400 16px/1.5 "Noto Sans Hebrew",sans-serif;box-shadow:none;text-align:right;transition:border-color .2s,background-color .2s}
+body #main #quick-contact .hero-field input::placeholder{color:var(--contact-field-placeholder);opacity:1;text-align:right}
+body #main #quick-contact .hero-field input:hover{border-color:#83cce8}
+body #main #quick-contact .hero-field input:is(:focus,:focus-visible){outline:1px solid #2ab3df;outline-offset:1px;border-color:var(--blue);box-shadow:none}
+body #main #quick-contact .hero-consent{display:flex;align-items:flex-start;gap:10px;margin:8px 0 0;color:#f4f7f9;font-size:15px;font-weight:300;line-height:1.65}
+body #main #quick-contact .hero-consent input{appearance:auto;flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:3px 0 0;padding:0;accent-color:var(--blue)}
+body #main #quick-contact .hero-consent a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+body #main #quick-contact .hero-submit{grid-column:3;grid-row:1;width:100%;min-height:52px;margin:0;padding:6px 18px 6px 6px;gap:20px;background:var(--blue);color:var(--ink);font-size:var(--landing-text-action);font-weight:700;line-height:1.25}
+body #main #quick-contact .hero-submit:is(:hover,:focus-visible){background:#68cbef}
+body #main #quick-contact .hero-submit-label{white-space:nowrap;line-height:1.25}
+body #main #quick-contact .hero-submit .arrow-cell{width:40px;height:40px;flex-basis:40px}
+body #main #quick-contact .hero-submit svg{fill:currentColor;stroke:none;width:24px;height:24px}
+body #main #hero-form-status{grid-column:1/-1;margin:4px 0 0;color:var(--dark-copy);font-size:14px;line-height:1.6}
+body #main #hero-form-status:empty{display:none}
+body #main #hero-form-status a{color:#91ddf7;text-decoration:underline}
+body #main input[type=tel]{direction:ltr;text-align:right}
+body #main input[type=tel]::placeholder{direction:rtl;text-align:right}
+@media(min-width:1025px) and (max-width:1250px){body #main #quick-contact{grid-template-columns:minmax(230px,.85fr) minmax(0,2.15fr);padding:24px}body #main #quick-contact .hero-lead-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 230px}}
+@media(max-width:1024px){body #main #quick-contact{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px}body #main #quick-contact .hero-lead-form{grid-template-columns:repeat(2,minmax(0,1fr))}body #main #quick-contact .hero-submit{grid-column:1/-1;grid-row:2;justify-self:stretch}}
+@media(max-width:600px){body #main #quick-contact{margin-top:20px;padding:20px}body #main #quick-contact h2{font-size:20px}}

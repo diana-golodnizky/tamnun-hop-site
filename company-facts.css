@@ -1,0 +1,16 @@
+/* Large cyan figures and fine individual rules, adapted to the existing dark section. */
+body #main #company .company-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;margin-top:64px;padding:0;border:0}
+body #main #company .company-facts>div{position:relative;min-width:0;padding:26px 0 0;grid-column:auto;border:0;border-top:1px solid #ffffff40}
+body #main #company .company-facts>div:before{content:'';position:absolute;top:-1px;right:0;width:64px;height:1px;background:var(--blue)}
+body #main #company .company-facts dt{margin:0;padding:0;color:var(--blue);font-size:clamp(58px,6.5vw,100px);font-weight:300;line-height:1.12;letter-spacing:-.06em;font-variant-numeric:slashed-zero tabular-nums;direction:ltr;text-align:right;white-space:nowrap}
+body #main #company .company-facts dt.company-fact-service{direction:rtl}
+body #main #company .company-facts dd{max-width:340px;margin:22px 0 0;color:var(--dark-copy);font-size:18px;line-height:1.75;font-weight:300}
+@media(max-width:1000px){body #main #company .company-facts{gap:26px}body #main #company .company-facts dd{font-size:16px}}
+@media(max-width:700px){body #main #company .company-facts{grid-template-columns:1fr;gap:32px;margin-top:44px}body #main #company .company-facts>div{grid-column:auto;padding-top:22px}body #main #company .company-facts dt{font-size:clamp(64px,20vw,88px)}body #main #company .company-facts dd{margin-top:14px;max-width:none;font-size:16px}}
+
+/* Give the existing architecture photo a full, longer column beside the story. */
+body #main #company .company-top{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,5vw,80px);align-items:center}
+body #main #company .company-context{min-width:0}
+body #main #company .company-portrait{display:block;width:100%;max-width:none}
+body #main #company .company-portrait img{width:100%;height:clamp(440px,40vw,600px);border-radius:8px;object-fit:cover;object-position:57% center}
+@media(max-width:800px){body #main #company .company-top{grid-template-columns:1fr;gap:30px}body #main #company .company-portrait img{height:clamp(300px,65vw,440px)}}

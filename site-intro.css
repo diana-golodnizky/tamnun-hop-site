@@ -1,0 +1,27 @@
+/* RIO's logo/line loading sequence, mirrored in RTL on Tamnun's navy. */
+html.intro-pending{scrollbar-gutter:auto}
+html.intro-pending,html.intro-pending body{overflow:hidden}
+html.intro-pending body{width:var(--intro-page-width,100%);margin-left:0;margin-right:auto}
+.site-intro{display:none}
+html.intro-pending .site-intro{display:grid;position:fixed;inset:0;right:auto;width:100vw;z-index:1000;isolation:isolate;place-items:center;overflow:hidden;color:#fff;direction:rtl}
+.site-intro[hidden]{display:none!important}
+.site-intro-curtain{position:absolute;inset:0;z-index:-1;background:#192832}
+.site-intro-mid{--intro-track-width:clamp(132px,12vw,220px);--intro-track-gap:clamp(24px,3.33vw,48px);--intro-logo-scale:1.45;display:flex;align-items:center;justify-content:center;gap:var(--intro-track-gap);width:max-content;max-width:90vw}
+.site-intro-brand{width:clamp(300px,30vw,480px);flex-shrink:0;opacity:0;scale:var(--intro-logo-scale);transform-origin:center}
+.site-intro-logo-mask{overflow:clip}
+.site-intro-brand img{display:block;width:100%;height:auto;filter:none}
+.site-intro-loading-track{position:relative;flex:0 0 var(--intro-track-width);width:var(--intro-track-width);height:1px;overflow:hidden;background:#ffffff30;scale:0 1;transform-origin:center}
+.site-intro-loading-fill{position:absolute;inset:0;display:block;background:#f79212;scale:0 1;transform-origin:right center}
+.site-intro-skip{position:absolute;bottom:28px;left:var(--site-gutter,24px);display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 0;border:0;background:transparent;color:#dde8ee;font:inherit;font-size:13px;cursor:pointer}
+.site-intro-skip svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.3}
+.site-intro-skip:focus-visible{outline:2px solid #30b4e8;outline-offset:6px;border-radius:4px}
+html.intro-pending #hero-title{visibility:hidden}
+.site-intro-hero-title{position:absolute;inset:0;z-index:1;pointer-events:none;color:white;direction:rtl;visibility:hidden}
+.site-intro-hero-word{position:absolute;display:block;margin:0;padding:0;border:0;color:white;white-space:nowrap}
+.hero-intro-char-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .04em;margin:-.08em -.04em;line-height:inherit}
+.hero-intro-glyph{display:block;line-height:inherit}
+.hero-architectural[data-intro-text="complete"] .hero-intro-char-mask{overflow:visible}
+@media(max-width:700px){.site-intro-mid{--intro-track-width:clamp(72px,22vw,132px);--intro-track-gap:16px;--intro-logo-scale:1.18}.site-intro-brand{width:min(55vw,240px)}.site-intro-skip{bottom:28px}}
+@media(prefers-reduced-motion:reduce){html.intro-pending .site-intro{display:none}html.intro-pending,html.intro-pending body{overflow:visible}}
+
+.site-intro-hero-title[hidden]{display:none!important}

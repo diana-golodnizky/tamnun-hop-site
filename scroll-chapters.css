@@ -1,0 +1,62 @@
+/* Full-photo category cards, stacked with the process section's spacing and depth. */
+body #main #solutions.solutions-carousel-section{display:block;padding:var(--space) var(--rio-grid-inset,4.2vw) 64px;overflow:visible}
+.solutions-sticky{display:grid;grid-template-columns:minmax(0,33fr) minmax(0,62fr);gap:clamp(32px,5vw,90px);align-items:start}
+body #main #solutions .solutions-sticky>.section-heading{position:sticky;top:var(--stack-top,112px);height:var(--stack-height,560px);display:flex;flex-direction:column;align-items:stretch;gap:28px;margin:0;padding:0;text-align:right}
+body #main #solutions .solutions-carousel-track{display:block;position:relative;padding:0 0 25vh;overflow:visible;border-radius:8px;isolation:isolate}
+body #main #solutions .solution-slide{--card-depth:0;position:sticky;top:calc(var(--stack-top,112px) + var(--card-index)*8px);height:clamp(470px,39vw,620px);padding:clamp(24px,2.6vw,40px);margin:0 0 55vh;border:1px solid #d8e2e8;border-radius:8px;background:#192832;overflow:hidden;gap:20px;isolation:isolate;transform:scale(calc(1 - var(--card-depth)*.035));transform-origin:center top;opacity:calc(1 - var(--card-depth)*.22);filter:blur(calc(var(--card-depth)*3px));will-change:transform,filter}
+body #main #solutions .solution-slide:last-child{margin-bottom:0}
+body #main #solutions .solution-slide-media{position:absolute;inset:0;margin:0;aspect-ratio:auto;border-radius:inherit;z-index:-2}
+body #main #solutions .solution-slide-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c1b2599 0%,#0c1b2540 26%,#0c1b2566 44%,#0c1b25ed 72%,#0c1b25fa 100%)}
+body #main #solutions .solution-slide h3{position:relative;flex:1;min-width:0;margin:0;padding:0;color:#fff;background:transparent;font-size:clamp(26px,2.25vw,36px);line-height:1.2;font-weight:400}
+body #main #solutions .solution-slide p{color:#fff;font-weight:300;font-size:18px;line-height:1.65;max-width:35em;margin-top:auto}
+body #main #solutions .solution-slide-number{display:block;flex:0 0 auto;align-self:auto;padding:0;color:#fff;background:transparent;box-shadow:none;font-size:28px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums;border-radius:0}
+/* Open editorial heading: white text over the photograph, with a cyan rule accent. */
+body #main #solutions .solution-slide-heading{position:relative;display:flex;align-items:baseline;justify-content:space-between;align-self:stretch;width:100%;min-width:0;max-width:100%;min-height:0;margin:0;padding:0 0 20px;gap:24px;background:transparent;color:#fff;border:0;border-bottom:1px solid #ffffff59;border-radius:0;box-shadow:none}
+body #main #solutions .solution-slide-heading::after{content:"";position:absolute;inset-inline-start:0;bottom:-2px;width:36px;height:4px;background:var(--blue,#30b4e8);pointer-events:none}
+body #main #solutions .solution-slide-body{display:contents}
+body #main #solutions .solution-slide-link.button{margin-top:0;flex-shrink:0}
+body #main #solutions .solution-slide::after{display:none}
+.solutions-scroll-status{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:12px;color:var(--text-secondary);font-size:14px}
+.solutions-scroll-status .solutions-deck-progress{margin:0;margin-inline-start:auto}
+.solutions-scroll-line{height:2px;flex-basis:100%;background:#d8e2e8;overflow:hidden}
+.solutions-scroll-line>span{display:block;height:100%;background:var(--blue);transform:scaleX(.166667);transform-origin:right}
+@media(max-width:768px){
+ body #main #solutions.solutions-carousel-section{padding-block:var(--space) 40px}
+ .solutions-sticky{display:block}
+ body #main #solutions .solutions-sticky>.section-heading{position:relative;top:auto;height:auto;gap:18px;margin-bottom:28px;padding:0}
+ body #main #solutions .solution-slide{height:490px;min-height:490px;padding:24px 20px;margin-bottom:35vh}
+ body #main #solutions .solution-slide:last-child{margin-bottom:0}
+ body #main #solutions .solution-slide p{font-size:17px;line-height:1.6}
+ body #main #solutions .solution-slide h3{font-size:26px}
+ body #main #solutions .solution-slide-heading{max-width:100%;min-height:0;margin:0;padding:0 0 18px;gap:16px}
+ body #main #solutions .solution-slide h3{padding:0}
+ body #main #solutions .solution-slide-number{flex-basis:auto;font-size:23px}
+ body #main #solutions .solution-slide-heading::after{width:30px;height:3px;bottom:-2px}
+ body #main #solutions .solution-slide-media::after{background:linear-gradient(180deg,#0c1b2599,#0c1b2540 24%,#0c1b25cf 48%,#0c1b25fa 100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ body #main #solutions .solutions-sticky>.section-heading{position:relative;top:auto;height:auto}
+ body #main #solutions .solutions-carousel-track{padding:0}
+ body #main #solutions .solution-slide{position:relative;top:auto;transform:none;filter:none;opacity:1;will-change:auto;margin-bottom:24px}
+ .solutions-carousel-nav{display:none}
+}
+/* Keep the sidebar's progress baseline level with the current photograph. */
+body #main #solutions .solutions-projects-link{align-self:flex-start;flex-shrink:0}
+body #main #solutions .solutions-carousel-nav{margin-top:auto;padding-top:24px}
+body #main #solutions .solutions-scroll-status{margin-top:0}
+.solutions-mobile-progress{display:none}
+/* Pin the original project accordion without changing any of its dimensions. */
+body #main #projects{overflow:visible}
+.project-scroll-stage{position:relative;display:flow-root}
+.project-scroll-stage.scroll-sequence::after{content:"";display:block;height:var(--sequence-travel)}
+body #main #projects .project-scroll-stage.scroll-sequence>.project-accordion{position:sticky;top:var(--sequence-top)}
+@media(max-width:768px){
+ body #main #solutions .solutions-carousel-nav{display:none}
+ .solutions-mobile-progress{display:block;position:sticky;bottom:96px;z-index:10;margin-top:28px;padding-block:12px;background:#fff}
+ body #main #solutions .solutions-carousel-track{padding-bottom:20svh}
+}
+@media(prefers-reduced-motion:reduce){
+ body #main #solutions .solutions-sticky>.section-heading{height:auto}
+ body #main #solutions .solutions-carousel-track{padding-bottom:0}
+ .solutions-mobile-progress{display:none}
+}

@@ -1,0 +1,26 @@
+/* Real photographs fill the idle columns; expanded layout keeps its original styles. */
+/* The stationary host clips the enlarged entrance from the very first frame. */
+body #main #solutions #solutions-accordion{border-radius:var(--radius,8px);overflow:hidden}
+body #main #solutions .solution-canvas.solution-full-frame{border-radius:var(--radius,8px);overflow:hidden}
+body #main #solutions .solution-full-frame .solution-columns .solution .solution-closed-product{
+ inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--closed-photo-focus,50% 50%);
+ transform:none;filter:none;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;
+ padding:0;border-radius:0;
+}
+.solution-full-frame .solution-pergola{--closed-photo-focus:72% 40%}
+.solution-full-frame .solution-glass{--closed-photo-focus:48% 50%}
+.solution-full-frame .solution-screens{--closed-photo-focus:47% 50%}
+.solution-full-frame .solution-laundry{--closed-photo-focus:55% 50%}
+.solution-full-frame .solution-fences{--closed-photo-focus:60% 50%}
+.solution-full-frame .solution-cladding{--closed-photo-focus:40% 50%}
+.solution-full-frame .solution-curtain:after{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#192832a6 0%,transparent 24%,transparent 58%,#192832eb 100%);
+}
+body #main #solutions .solution-full-frame .solution-column-title{color:#fff;text-shadow:0 1px 12px #10233080}
+body #main #solutions .solution-full-frame .solution-column-number{color:#fff;text-shadow:0 1px 5px #10233080}
+/* Hide immediately on preview, independently of the GSAP opacity entrance. */
+body #main #solutions .solution-full-frame:is([data-phase=preview],[data-phase=expanded]) .solution-column-number{visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ body #main #solutions .solution-full-frame :is(.solution-curtain,.solution-scene,.solution-scene-shade,.solution-column-number,.solution-column-title,.solution-detail,.solution-reset){transition:none;transition-delay:0s}
+}

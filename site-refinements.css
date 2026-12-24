@@ -1,0 +1,85 @@
+/* Readable text roles; the existing brand surfaces and decorative cyan stay intact. */
+:root{
+ --text-primary:#192832;
+ --text-secondary:#465d6a;
+ --text-link:#066d8c;
+ --text-inverse:#f7fbff;
+ --text-inverse-secondary:#dde8ee;
+ --text-inverse-link:#c7f0ff;
+ --muted:var(--text-secondary);
+ --active:var(--text-link);
+ --dark-copy:var(--text-inverse-secondary);
+ --contact-field-placeholder:#d7e5ed;
+}
+body{color:var(--text-primary)}
+body #main :is(#solutions,#company,#partners){color:var(--text-primary)}
+body #main :is(#solutions,#company,#partners) :is(.section-lead,.company-story>p,.partners-subtitle,.company-facts dd){color:var(--text-secondary)!important}
+body #main #solutions :is(.solution-column-title,.solution-closed-label){color:var(--text-primary)}
+body #main #solutions .solution-column-number{color:var(--blue)}
+body #main #company .company-facts dt{color:var(--blue)}
+body #main #company .company-facts dd{color:var(--text-secondary)!important}
+body #main :is(#projects,#engineering,#needs,#contact,#quick-contact){color:var(--text-inverse)}
+body #main :is(#projects,#engineering,#needs,#contact,#quick-contact) :is(.section-lead,.contact-intro,.company-story>p,.project-topic-panel p,.commitment-description,form label,.consent,.form-status){color:var(--text-inverse-secondary)!important}
+body #main #engineering .commitment-card :is(h3,li,.commitment-number){color:var(--text-inverse)!important}
+body #main #projects .project-topic-toggle{color:#d1e1eb}
+body #main #projects .project-topic.is-active .project-topic-toggle{color:var(--text-inverse)}
+body #main #projects .project-topic-number{color:#afcad9}
+body #main #projects .project-topic.is-active .project-topic-number{color:#9ae3ff}
+body #main #projects .project-mobile-tabs button:not([aria-pressed=true]){color:var(--text-inverse)}
+body #main #projects .project-mobile-tabs button[aria-pressed=true]{color:#b3ebff}
+/* Closed FAQ rows remain dark; open rows retain their existing pale surface. */
+body #main #needs .need:not([open]){color:var(--text-inverse)}
+body #main #needs .need[open]{color:var(--text-primary)}
+body #main #needs .need h3{color:inherit}
+body #main #needs .need[open] .need-answer p{color:var(--text-secondary)!important}
+body #main #needs .need[open] .need-plus{color:var(--text-link)}
+body #main #needs .need:not([open]) .need-plus{color:#b3ebff}
+body #main :is(#contact,#quick-contact) :is(input:not([type=checkbox]),select,textarea){color:var(--text-inverse)}
+body #main :is(#contact,#quick-contact) :is(input,textarea)::placeholder{color:var(--contact-field-placeholder);opacity:1}
+body #main :is(#contact,#quick-contact) .consent a{color:var(--text-inverse-link)}
+body #main #contact .contact-direct-links .contact-phone{color:var(--text-primary)}
+body #main #contact .contact-direct-links .contact-phone svg{color:var(--text-link)}
+body #main :is(a.button,button.button,.solution-page-link,.project-topic-link,.hero-submit){color:var(--text-primary)}
+body #main :is(#hero-form-status,#form-status) a{color:var(--text-inverse-link);text-decoration:underline}
+body #top .restored-product-copy li a{color:var(--text-secondary)}
+body #top .restored-product-feature :is(.official-group-title,li a){color:var(--text-inverse)}
+body #top .restored-product-feature:after{background:linear-gradient(0deg,#081722f0,#081722b8 65%,#08172273)}
+body #top .restored-mega a:is(:hover,:focus-visible){color:var(--text-link)}
+body #top .restored-product-feature a:is(:hover,:focus-visible){color:var(--text-inverse-link)}
+body .copied-footer-scope .footer :is(.footer-address p,.footer-hours,.footer-policy>a,.plain-link,.footer-contact>a,.footer-nav a,.footer-bottom p){color:var(--text-secondary)}
+body .copied-footer-scope .footer .footer-follow :is(h2,p,a,span){color:var(--text-inverse)}
+body .copied-footer-scope .footer a:is(:hover,:focus-visible){color:var(--text-link)}
+body .copied-footer-scope .footer .footer-follow a:is(:hover,:focus-visible){color:var(--text-inverse-link)}
+/* The copied footer has its own scoped palette and important hover rules. */
+body .copied-footer-scope{--copy-on-light:var(--text-secondary);--copy-on-dark:var(--text-inverse-secondary)}
+body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial :is(a,button):is(:hover,:focus-visible){color:var(--text-link)!important}
+body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-follow :is(a,button):is(:hover,:focus-visible){color:var(--text-inverse-link)!important}
+/* A consistent lighter outline system, with white icons whenever the nav is white. */
+body #top .header-socials svg{fill:currentColor;stroke:none}
+body #top .header-socials .social-icon-dot{fill:currentColor;stroke:none}
+body #top .header-socials .header-facebook-icon{fill:currentColor;stroke:none}
+body #top .header-socials a:is(:hover,:focus-visible){color:var(--text-link)}
+body.hero-on-stage:not(.navigation-open) #top .header-socials a{color:white}
+body.hero-on-stage:not(.navigation-open) #top .header-socials a:is(:hover,:focus-visible){color:#b3ebff}
+body.hero-on-stage:not(.navigation-open) #top :is(.nav-primary>a,.nav-page>a,.nav-trigger):is(:hover,:focus-visible){color:var(--text-inverse-link)}
+/* Restore the category cutouts' soft transition into the pale canvas on every edge. */
+body #main #solutions .solution-closed-product[src*="photographic-products/"]{
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 73%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
+ mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 73%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-composite:intersect;
+ -webkit-mask-repeat:no-repeat;
+ mask-repeat:no-repeat;
+}
+body #main #solutions .solution-detail-title{font-family:'Noto Sans Hebrew',Arial,sans-serif;font-size:clamp(34px,3.7vw,58px);font-weight:400;line-height:1.1;letter-spacing:-.045em;color:var(--text-inverse)}
+body #main #solutions .solution-detail-copy p{color:var(--text-inverse-secondary)}
+body #main #solutions .solution-scene-shade{background:linear-gradient(270deg,#081722ed 0%,#081722cf 58%,#08172240 82%,transparent 100%),linear-gradient(0deg,#081722b3,transparent 75%)}
+@media(max-width:700px){
+ body #main #solutions .solution-detail-title{font-size:clamp(28px,8vw,36px)}
+ body #main #solutions .solution-scene-shade{background:linear-gradient(0deg,#081722f5 0%,#081722e6 55%,#0817228c 85%,#0817224d 100%)}
+}
+/* Preserve the filled Facebook, Instagram and WhatsApp brand silhouettes. */
+body #top .header-socials .brand-social-icon,body .copied-footer-scope .footer .brand-social-icon{fill:currentColor;stroke:none;stroke-width:0}
+body .copied-footer-scope .footer-follow .brand-social-icon{width:24px;height:24px}
+body .copied-footer-scope .footer-follow .social-labels a{min-height:44px}
+body .copied-footer-scope .footer-follow .social-labels .brand-social-icon{box-sizing:content-box;padding:6px;background:#fff;border-radius:8px;flex-shrink:0}

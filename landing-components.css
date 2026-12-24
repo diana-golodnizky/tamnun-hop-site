@@ -1,0 +1,86 @@
+/* Shared with the approved laundry landing: fills, arrow insets and 8px corners. */
+body #main :is(#needs .need-link,#solutions .solution-page-link){display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px;padding:6px 18px 6px 6px;border:0;border-radius:8px;font-size:16px;font-weight:700;line-height:1.25;color:var(--ink);text-decoration:none;transform:none;box-shadow:none;transition:background-color .2s}
+body #main :is(#needs .need-link,#solutions .solution-page-link) .arrow-cell{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;padding:8px;border:0;border-radius:6px;background:#ffffff38}
+body #main :is(#needs .need-link,#solutions .solution-page-link) .arrow-cell svg{width:20px;height:20px;transform:none}
+body #main #solutions .solution-scene-heading{font-weight:500}
+body #main #solutions .solution-detail-copy{display:grid;justify-items:start;gap:16px;min-width:0}
+body #main #solutions .solution-page-link{background:var(--blue);pointer-events:none;visibility:hidden}
+body #main #solutions .solution-page-link:is(:hover,:focus-visible){background:#20a5d5}
+body #main #solutions .solution-canvas[data-phase=expanded] .solution-page-link{visibility:visible;pointer-events:auto}
+body #main #solutions .solution-orbit{top:16%}
+
+/* The product-question surfaces and chevrons follow the first landing section. */
+body #main #needs .needs-list{display:grid;gap:8px;align-content:start;border:0}
+body #main #needs .need{margin:0;padding:0;border:0;border-bottom:1px solid #19283233;border-radius:8px;background:#f4f7f9;color:var(--ink);transition:background-color .18s,border-color .18s}
+body #main #needs .need>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:15px 18px;border:0;border-radius:inherit;list-style:none;color:inherit}
+body #main #needs .need>summary::-webkit-details-marker{display:none}
+body #main #needs .need>summary::marker{content:''}
+body #main #needs .need h3{flex:1;min-width:0;margin:0;color:inherit;font-size:18px;font-weight:600;line-height:1.45;letter-spacing:-.02em}
+body #main #needs .need-number{font-size:12px;align-self:center;color:var(--muted)}
+body #main #needs .need-plus{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:6px;background:transparent;color:inherit;transform:none}
+body #main #needs .need-plus svg{width:20px;height:20px;transition:transform .18s}
+body #main #needs .need:is([open],:hover,:focus-within){background:linear-gradient(110deg,#192832,#254454);border-color:transparent;color:white}
+body #main #needs .need:is([open],:hover,:focus-within) .need-number{color:var(--blue)}
+body #main #needs .need:is([open],:hover,:focus-within) .need-plus{background:#2ab3df18;color:#2ab3df}
+body #main #needs .need[open] .need-plus svg{transform:rotate(180deg)}
+body #main #needs .need-answer{padding:0 18px 18px;margin:0}
+body #main #needs .need-answer p{margin:0 0 18px;color:var(--dark-copy);font-size:17px;font-weight:300;line-height:1.65}
+body #main #needs .need-link{background:#f4a04c}
+body #main #needs .need-link:is(:hover,:focus-visible){background:#e78e38}
+body #main #needs .needs-image{border-radius:8px;overflow:hidden}
+body #main #needs .needs-image>img{height:500px}
+
+/* Photo navigation moves into the lower-left image corner. */
+body #main #projects .project-media{position:relative;min-width:0;width:100%;height:100%;overflow:hidden}
+body #main #projects .project-media>img{width:100%;height:100%;object-fit:cover;object-position:center}
+body #main #projects .carousel-controls{position:absolute;z-index:2;left:18px;bottom:18px;display:flex;align-items:center;gap:8px;direction:rtl;padding:0;margin:0}
+body #main #projects .carousel-controls .icon-button{display:grid;place-items:center;width:44px;height:44px;padding:10px;border:1px solid #ffffff70;border-radius:8px;background:#fffffff0;color:var(--ink);backdrop-filter:blur(8px);box-shadow:none;transition:background-color .2s}
+body #main #projects .carousel-controls .icon-button:is(:hover,:focus-visible){background:#f4a04c;border-color:transparent}
+body #main #projects .carousel-controls .icon-button svg{width:20px;height:20px}
+body #main #projects #project-counter{display:grid;place-items:center;min-width:76px;height:44px;padding:0 12px;border:1px solid #ffffff70;border-radius:8px;background:#fffffff0;color:var(--ink);font-size:15px;line-height:1;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px)}
+
+/* The landing's logo heading, authentic assets and continuous marquee. */
+body #main #partners{overflow:hidden;padding-block:var(--space);background:white}
+body #main #partners>.wrap,body #main #partners .partners-v8{width:100%;max-width:none;margin-inline:0}
+body #main #partners .partners-heading{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2vw,24px);margin:0 auto 4px;padding-inline:clamp(20px,6.4vw,92px)}
+body #main #partners .partners-heading #partners-title{width:auto;margin:0;padding:0;text-align:center}
+body #main #partners .partners-heading-logo{width:clamp(70px,9vw,120px);height:auto;flex-shrink:0}
+body #main #partners .partners-subtitle{max-width:900px;margin:0 auto 28px;padding-inline:20px;color:var(--ink);font-size:18px;font-weight:300;line-height:1.7;text-align:center;text-wrap:balance}
+body #main #partners .partner-marquee{position:relative;width:100%;direction:ltr;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+body #main #partners .partner-marquee:before,body #main #partners .partner-marquee:after{content:'';position:absolute;inset-inline:0;height:1px;background:#19283226;z-index:1;pointer-events:none}
+body #main #partners .partner-marquee:before{top:0}
+body #main #partners .partner-marquee:after{bottom:0}
+body #main #partners .partner-belt{display:flex;width:max-content;animation:corporate-partner-flow 28s linear infinite}
+body #main #partners .partner-grid{display:flex;flex-shrink:0;gap:0;width:auto;min-width:100vw;justify-content:space-around;direction:rtl;border:0;background:transparent}
+body #main #partners .partner-box{display:grid;place-items:center;flex:0 0 clamp(220px,18vw,340px);height:150px;padding:12px 30px;border:0;border-radius:0;background:transparent;box-shadow:none;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body #main #partners .partner-box img{width:100%;max-width:250px;min-height:0;height:100%;object-fit:cover;object-position:center;background:transparent;border:0;border-radius:0;mix-blend-mode:multiply;transform:none}
+body #main #partners .partner-marquee:is(:hover,:focus-within) .partner-belt{animation-play-state:paused}
+body #main #partners .partner-marquee.is-paused{overflow-x:auto;mask-image:none}
+body #main #partners .partner-marquee.is-paused .partner-belt{animation:none;transform:none}
+body #main #partners .partner-marquee.is-paused .partner-grid[aria-hidden]{display:none}
+@keyframes corporate-partner-flow{to{transform:translateX(-50%)}}
+
+/* Shorter copy, paired fields and less vertical padding in the contact form. */
+body #main #contact{padding-block:clamp(64px,6vw,92px)}
+body #main #contact .contact-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);align-items:center;gap:64px}
+body #main #contact .contact-story>p{margin-block:22px 26px}
+body #main #contact .contact-form-panel{padding:28px}
+body #main #contact .contact-form-panel h3{font-size:26px;line-height:1.25}
+body #main #contact .form-intro{margin:7px 0 18px;font-size:15px;line-height:1.6}
+body #main #contact form{display:grid;gap:12px}
+body #main #contact .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+body #main #contact label{display:block;min-width:0;margin:0;font-size:14px;line-height:1.5}
+body #main #contact :is(input:not([type=checkbox]),select,textarea){margin-top:6px;min-height:46px;padding:10px 12px;border-radius:8px;font-size:15px;line-height:1.5}
+body #main #contact textarea{height:64px;min-height:64px;resize:vertical}
+body #main #contact .consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0;font-size:13px;line-height:1.6}
+body #main #contact .consent input{margin:3px 0 0}
+body #main #contact .button.submit{min-height:52px;margin:0}
+body #main #contact .official-form{display:inline-block;margin-top:12px;font-size:13px;line-height:1.6}
+body #main #contact .form-status{margin:0;font-size:13px;line-height:1.6}
+@media(max-width:1000px){body #main #contact .contact-layout{gap:36px}body #main #contact .contact-form-panel{padding:24px}body #main #needs .needs-image>img{height:470px}}
+@media(max-width:800px){body #main #contact .contact-layout{grid-template-columns:1fr;align-items:start;gap:30px}body #main #projects .project-media{height:410px}body #main #needs .needs-image>img{height:385px}}
+@media(max-width:700px){body #main #solutions .solution-orbit{display:none}body #main #solutions .solution-detail-copy{gap:14px}body #main #solutions .solution-page-link{margin-top:2px}body #main #solutions .solution-canvas{height:660px}}
+@media(max-width:650px){body #main #partners .partner-box{flex-basis:200px;height:128px;padding:12px 24px}body #main #partners .partner-marquee{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}body #main #partners .partners-subtitle{font-size:16px}body #main #partners .partners-heading-logo{align-self:flex-end}}
+@media(max-width:600px){body #main #needs .need>summary{padding:13px 12px;gap:10px}body #main #needs .need h3{font-size:17px}body #main #needs .need-answer{padding:0 12px 14px}body #main #needs .need-answer p{font-size:16px}body #main #needs .need-link{font-size:15px;max-width:100%;gap:12px}body #main #needs .needs-image>img{height:270px}body #main #projects .project-media{height:300px}body #main #projects .carousel-controls{left:12px;bottom:12px;gap:6px}body #main #projects .carousel-controls .icon-button{width:40px;height:40px;padding:8px}body #main #projects #project-counter{height:40px;min-width:68px;padding:0 9px;font-size:14px}body #main #contact .contact-form-panel{padding:22px 18px}body #main #contact .form-row{gap:10px}body #main #contact .contact-form-panel h3{font-size:24px}body #main #contact :is(input:not([type=checkbox]),select,textarea){font-size:16px}body #main #contact .optional{font-size:12px}body #main #contact .consent{font-size:12px}body #main #partners .partners-heading{align-items:center;gap:14px}body #main #partners .partners-heading #partners-title{font-size:32px}body #main #solutions .solution-page-link{font-size:15px;min-height:50px}}
+@media(max-width:370px){body #main #contact .contact-form-panel h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){body #main :is(#needs .need,#needs .need-plus svg,#solutions .solution-page-link,#projects .carousel-controls .icon-button){transition:none}body #main #partners .partner-belt{animation:none;transform:none}body #main #partners .partner-marquee{overflow:auto;mask-image:none}body #main #partners .partner-grid[aria-hidden]{display:none}}

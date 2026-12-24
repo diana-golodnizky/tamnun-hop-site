@@ -1,0 +1,18 @@
+/* SplitText supplies responsive masks; typography stays in the page's system. */
+.rio-word-mask{display:inline-block;overflow:clip;vertical-align:top;padding-inline:.035em;margin-inline:-.035em;line-height:inherit}
+.rio-word{display:inline-block;white-space:nowrap;line-height:inherit}
+.rio-line-mask{display:block;overflow:clip;line-height:inherit}
+.rio-line{display:block;line-height:inherit;text-align:inherit}
+body #main #company .company-portrait{overflow:hidden;border-radius:var(--radius,8px)}
+body #main #company .company-portrait img{display:block;border-radius:0}
+#solutions-accordion{overflow:clip}
+/* Independent scale layers preserve the curtain/crossfade hover transforms. */
+#solutions .solution-scene-entrance{position:absolute;inset:0;transform-origin:center}
+#solutions .solution-curtain{overflow:hidden}
+#solutions .solution-image,.testimonial-proof,.review-image-fallback-row>a{overflow:hidden}
+#solutions .solution-column-title :is(.rio-word-mask,.rio-word),
+#solutions .solution-detail-title :is(.rio-word-mask,.rio-word){font:inherit;letter-spacing:inherit;color:inherit}
+.copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-top h2 :is(.rio-word-mask,.rio-word){font:inherit!important;letter-spacing:inherit;color:inherit!important}
+@media(prefers-reduced-motion:reduce){
+ .rio-word,.rio-line{transform:none!important}
+}

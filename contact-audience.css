@@ -1,0 +1,19 @@
+/* Native radio controls styled as a compact, keyboard-accessible tab selector. */
+body #main #contact .contact-audience{min-width:0;margin:0;padding:0 0 16px;border:0;border-bottom:1px solid #91cbe838}
+body #main #contact .contact-audience legend{padding:0;margin-bottom:12px;color:#f4f7f9;font-size:16px;font-weight:500}
+body #main #contact .audience-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #91cbe845;border-radius:10px;background:#10232d80}
+body #main #contact .audience-option{position:relative;cursor:pointer}
+body #main #contact .audience-option input[type=radio]{position:absolute;inset:0;z-index:1;width:100%;height:100%;min-height:0;padding:0;margin:0;border:0;opacity:0;cursor:pointer}
+body #main #contact .audience-option>span{display:flex;align-items:center;justify-content:center;min-height:38px;padding:6px 4px;border:1px solid transparent;border-radius:6px;color:#e8f1f5;font-size:16px;font-weight:400;line-height:1.4;transition:background-color .2s,color .2s,border-color .2s}
+body #main #contact .audience-option:hover>span{background:#ffffff0d;border-color:#91cbe845}
+body #main #contact .audience-option input:checked+span{background:#2bb5e1;color:#10232d;font-weight:600;box-shadow:inset 0 1px 0 #ffffff30}
+body #main #contact .audience-option input:focus-visible+span{outline:2px solid #ffad53;outline-offset:2px}
+body #main #contact [data-audience-fields][hidden]{display:none}
+body #main #contact .field-optional{color:#c6d5dd;font-size:14px;font-weight:300}
+body #main #contact .form-status[style]{display:block;margin:0}
+@media(max-width:600px){body #main #contact .audience-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+@media(max-width:900px){
+ body.contact-form-visible .sticky-contact,
+ body.contact-form-visible .back-top{visibility:hidden;opacity:0;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){body #main #contact .audience-option>span{transition:none}}

@@ -1,0 +1,24 @@
+const section=document.querySelector('#engineering');
+if(section){
+ const cards=[...section.querySelectorAll('.commitment-card')];
+ const desktop=matchMedia('(min-width:901px) and (min-height:601px)');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0,near=true;
+ function update(){
+  frame=0;
+  const animate=desktop.matches&&!reduced.matches;
+  cards.forEach((card,index)=>{
+   const next=cards[index+1];
+   const top=Number.parseFloat(getComputedStyle(card).top)||0;
+   const depth=animate&&next?Math.max(0,Math.min(1,(top+card.offsetHeight-next.getBoundingClientRect().top)/card.offsetHeight)):0;
+   card.style.setProperty('--card-depth',depth.toFixed(4));
+  });
+ }
+ function schedule(){if(!frame&&(near||!desktop.matches||reduced.matches))frame=requestAnimationFrame(update)}
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule);
+ desktop.addEventListener('change',schedule);
+ reduced.addEventListener('change',schedule);
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{near=entries[0].isIntersecting;if(near)schedule()},{rootMargin:'200px'}).observe(section);
+ schedule();
+}

@@ -1,0 +1,19 @@
+/* Same easing, timing and icon replacement as button-motion-v40/v89 on the landing. */
+body .boa-action{--boa-ease:cubic-bezier(.215,.61,.355,1);transition:background-color .45s var(--boa-ease),border-color .45s var(--boa-ease),color .45s var(--boa-ease),transform .45s var(--boa-ease)!important}
+body .boa-icon-window{display:inline-grid;place-items:center;overflow:hidden;flex-shrink:0;vertical-align:middle;width:var(--boa-icon-width,24px);height:var(--boa-icon-height,24px);line-height:1;--roll-x:-100%;--roll-y:0%}
+body .boa-icon-window>svg{grid-area:1/1;transform:var(--boa-rest-transform,translate(0,0))!important;transition:opacity var(--boa-icon-duration,.45s) var(--boa-ease),transform var(--boa-icon-duration,.45s) var(--boa-ease)!important}
+body .boa-icon-window>svg.boa-icon-copy{opacity:0;transform:translate(calc(-1 * var(--roll-x)),calc(-1 * var(--roll-y))) var(--boa-rest-transform,translate(0,0))!important}
+body .boa-action .arrow-cell{transition:background-color .45s var(--boa-ease)!important}
+@media(hover:hover){
+ body .boa-action:hover:not(:disabled){transform:none!important}
+ body .boa-action:hover .arrow-cell{background:#ffffff50!important}
+ body .boa-action:hover .boa-icon-window>svg:not(.boa-icon-copy){transform:translate(var(--roll-x),var(--roll-y)) var(--boa-rest-transform,translate(0,0))!important;opacity:0}
+ body .boa-action:hover .boa-icon-window>svg.boa-icon-copy{transform:var(--boa-rest-transform,translate(0,0))!important;opacity:1}
+}
+body .boa-action:focus-visible:not(:disabled){transform:none!important}
+body .boa-action:focus-visible .boa-icon-window>svg:not(.boa-icon-copy){transform:translate(var(--roll-x),var(--roll-y)) var(--boa-rest-transform,translate(0,0))!important;opacity:0}
+body .boa-action:focus-visible .boa-icon-window>svg.boa-icon-copy{transform:var(--boa-rest-transform,translate(0,0))!important;opacity:1}
+/* The source landing footer keeps its quiet colour-only interaction. */
+body .copied-footer-scope .boa-action:not(.social-action):is(:hover,:focus-visible) .boa-icon-window>svg:not(.boa-icon-copy){transform:var(--boa-rest-transform,translate(0,0))!important;opacity:1}
+body .copied-footer-scope .boa-action:not(.social-action) .boa-icon-copy{display:none}
+@media(prefers-reduced-motion:reduce){body .boa-action,body .boa-action *,body .boa-action .arrow-cell,body .boa-icon-window>svg{transition:none!important}}

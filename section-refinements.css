@@ -1,0 +1,43 @@
+/* Align the title and all disclosures with the full-height media column. */
+body #main #needs .needs-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch;gap:clamp(32px,4.4vw,64px)}
+body #main #needs .needs-content{min-width:0}
+body #main #needs .needs-content .section-heading{display:block;margin:0 0 28px;padding:0}
+body #main #needs #needs-title{font-size:var(--landing-text-section);line-height:1.2;max-width:620px}
+body #main #needs .needs-content .section-lead{max-width:470px;margin-top:18px;padding:0;font-size:17px;line-height:1.65}
+body #main #needs .needs-list{gap:4px}
+body #main #needs .need,body #main #needs .need:is([open],:hover,:focus-within){background:white;color:var(--ink);border:0;border-bottom:1px solid #19283233;border-radius:8px}
+body #main #needs .need:is([open],:hover,:focus-within){border-color:#30b4e866}
+body #main #needs .need>summary{min-height:64px;padding:12px 16px;gap:16px;color:var(--ink)}
+body #main #needs .need h3{color:var(--ink);font-size:18px;line-height:1.45;font-weight:600}
+body #main #needs .need-plus{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;padding:0;border-radius:6px;background:#2ab3df18;color:#2ab3df;font-size:27px;font-weight:400;line-height:1;text-align:center;transform:none;transition:background-color .2s,color .2s}
+body #main #needs .need:is([open],:hover,:focus-within) .need-plus{background:#2ab3df18;color:#2ab3df}
+body #main #needs .need[open] .need-plus{transform:none}
+body #main #needs .need-plus>span{display:block;line-height:1;transition:transform .25s}
+body #main #needs .need[open] .need-plus>span{transform:rotate(45deg)}
+body #main #needs .need-answer{padding:0 20px 22px}
+body #main #needs .need-answer p{margin:0;color:var(--muted);font-size:17px;line-height:1.7}
+body #main #needs .needs-image{display:block;position:relative;top:auto;align-self:stretch;height:auto;min-height:0;overflow:hidden;border-radius:8px;background:var(--light)}
+body #main #needs .needs-image>img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
+/* Match the inset dark labels in the landing page's customer-photo gallery. */
+body #main #needs .needs-image figcaption{position:absolute;inset:auto 17px 16px;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:transparent;color:white;border:0;padding:0;backdrop-filter:none}
+body #main #needs .needs-image figcaption>span{padding:5px 13px;border-radius:8px;background:#192832d9;color:white;font-size:15px;font-weight:400;line-height:1.5}
+body #main #needs #need-counter{flex-shrink:0;font-variant-numeric:tabular-nums}
+
+/* Match the contact form heading in the approved landing page exactly. */
+body #main #contact .contact-form-panel h3{font-size:32px;font-weight:600;line-height:1.35;letter-spacing:-.03em;text-align:right;margin:0 0 20px}
+
+/* A broader, deeper scrim protects both the headline and the long descriptions. */
+body #main #solutions .solution-scene-shade{background:linear-gradient(0deg,#081722fa 0%,#081722e0 28%,#08172280 56%,#08172242 75%,#0817228c 100%),linear-gradient(90deg,#08172240,transparent 70%)}
+body #main #solutions .solution-scene-heading{font-size:clamp(28px,2.8vw,40px);font-weight:500;line-height:1.3;letter-spacing:-.015em;max-width:45%;text-wrap:balance;color:white;text-shadow:0 1px 10px #07182633}
+body #main #solutions .solution-scene-heading:before{width:48px;margin-bottom:20px}
+body #main #solutions .solution-detail-title{font-size:clamp(36px,3.4vw,52px);font-weight:700;line-height:1.15;letter-spacing:-.025em;text-wrap:balance;max-width:95%}
+body #main #solutions .solution-detail-copy{gap:20px}
+body #main #solutions .solution-detail p{font-size:18px;font-weight:300;line-height:1.75;letter-spacing:0;color:#edf4f7;text-wrap:pretty;max-width:45ch}
+body #main #solutions .solution-column-title{font-weight:700;line-height:1.4;letter-spacing:-.015em}
+body #main #solutions .solution-page-link{letter-spacing:0;max-width:100%}
+@media(max-width:1100px){body #main #needs .needs-layout{gap:32px}body #main #needs .need>summary{padding-inline:16px;gap:12px}body #main #needs .need h3{font-size:17px}body #main #solutions .solution-detail p{font-size:17px;line-height:1.7}}
+@media(max-width:800px){body #main #needs .needs-layout{grid-template-columns:1fr;gap:30px}body #main #needs .needs-image{height:390px}body #main #needs .needs-image>img{height:100%}body #main #needs .needs-content .section-lead{max-width:none}}
+@media(max-width:700px){body #main #solutions .solution-detail-title{font-size:34px;line-height:1.2;max-width:100%}body #main #solutions .solution-detail p{font-size:16px;line-height:1.7;max-width:none}body #main #solutions .solution-detail-copy{gap:16px}}
+@media(max-width:600px){body #main #needs .needs-content .section-heading{margin-bottom:24px}body #main #needs .needs-content .section-lead{margin-top:16px;font-size:16px}body #main #needs .need>summary{min-height:64px;padding:12px 14px;gap:10px}body #main #needs .need-answer{padding:0 14px 18px}body #main #needs .need-answer p{font-size:16px}body #main #needs .needs-image{height:300px}body #main #needs .needs-image figcaption{inset:auto 12px 12px;padding:0;gap:8px}body #main #needs .needs-image figcaption>span{padding:5px 10px;font-size:14px}body #main #solutions .solution-column-title{font-size:19px}}
+@media(max-width:370px){body #main #solutions .solution-detail-title{font-size:30px}body #main #solutions .solution-detail p{font-size:15px}body #main #solutions .solution-column-title{font-size:17px}}
+@media(prefers-reduced-motion:reduce){body #main #needs .need-plus,body #main #needs .need-plus>span{transition:none}}

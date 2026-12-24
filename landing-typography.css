@@ -1,0 +1,30 @@
+/* Typography source: approved laundry landing client-version, measured 2026-11-16.
+   The corporate layout and footer stay intact; roles share the landing's exact scale. */
+:root{--landing-text-caption:15px;--landing-text-body:18px;--landing-text-action:16px;--landing-text-question:20px;--landing-text-card:24px;--landing-text-model:32px;--landing-text-section:clamp(36px,4vw,64px)}
+body{font-size:17px;font-weight:300}
+body #main h2{font-size:var(--landing-text-section);font-weight:800;line-height:1.2;letter-spacing:-.04em}
+/* The hero has its own display scale; all other roles match the landing page. */
+body #main .hero-v2 h1{font-size:clamp(64px,6.4vw,100px);font-weight:800;line-height:1.1;letter-spacing:-.04em}
+body #main .hero-description p{font-size:18px;font-weight:300;line-height:1.65;letter-spacing:normal}
+body #main :is(.section-lead,.company-story>p,.engineering-copy>p,.contact-story>p,.need-answer p,.solution-caption p,.process li){font-size:var(--landing-text-body);font-weight:300;line-height:1.65;letter-spacing:normal}
+body #main .partners>.wrap>p{font-size:18px;font-weight:300;line-height:1.7;letter-spacing:normal}
+body #main .solution-caption h3{font-size:var(--landing-text-model);font-weight:800;line-height:1.15;letter-spacing:-.025em}
+body #main .project-overlay h3{font-size:var(--landing-text-card);font-weight:750;line-height:1.3;letter-spacing:-.03em}
+body #main .need h3{font-size:var(--landing-text-question);font-weight:600;line-height:1.45;letter-spacing:-.02em}
+body #main .contact-form-panel h3{font-size:32px;font-weight:600;line-height:1.35;letter-spacing:-.03em}
+body #main .testimonial-content blockquote{font-size:var(--landing-text-body);font-weight:300;line-height:1.8;letter-spacing:normal}
+body #main :is(.hero-topline,.hero-project-note,.hero-project-note a,.hero-project-note>span,.hero-index a,.hero-index a>span,.image-index,.company-portrait figcaption,.company-facts dd,.need-number,.needs-image figcaption,.project-overlay .eyebrow,.carousel-bottom>p,.carousel-controls>span,.source-link,.testimonial-content figcaption,.testimonial-content figcaption>span,.engineering-tag,.process span,.form-intro,.official-form,.contact-email,.contact-address,.form-status,.laundry-link){font-size:var(--landing-text-caption)}
+body #main :is(label,label .optional,input:not([type=checkbox]),select,textarea,.consent){font-size:var(--landing-text-caption);font-weight:400}
+body :is(.button,.button.small,.hero-description .button,.project-overlay .button.white,.text-link,.need-answer .text-link,.engineering-copy .text-link,.button.submit){font-size:var(--landing-text-action);font-weight:700;line-height:1.25;letter-spacing:normal}
+body .floating-contact{font-size:15px;font-weight:700}
+body #top .button{font-size:var(--landing-text-action);font-weight:700;line-height:1.25}
+body .site-header #navigation :is(a,button),body .mega-back,body .mega-all,body .mega-tile strong{font-size:15px;font-weight:500;line-height:1.65;letter-spacing:normal}
+body :is(.mega-tile small,.mega-feature small){font-size:15px;font-weight:400}
+body .mega-feature strong{font-size:var(--landing-text-card);font-weight:700;line-height:1.3}
+body #main .contact-phone{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+@media(max-width:900px){body #main .hero-description p{font-size:16px}body #main .contact-phone{font-size:23px}}
+@media(600px < width <= 900px){body #main .hero-v2 h1{font-size:clamp(54px,7.6vw,70px)}}
+@media(max-width:650px){:root{--landing-text-body:17px;--landing-text-action:15px;--landing-text-question:18px;--landing-text-card:22px}body #main .partners>.wrap>p{font-size:16px}}
+@media(max-width:600px){body #main .hero-v2 h1{font-size:clamp(38px,10.5vw,62px)}}
+@media(max-width:360px){body #main .hero-description p{font-size:15px}}
+@media(700px <= width <= 900px) and (orientation:landscape){body #main .hero-v2 h1{font-size:clamp(42px,5.5vw,50px)}body #main .hero-description p{font-size:15px}}

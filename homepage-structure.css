@@ -1,0 +1,28 @@
+/* Separate project inspiration from practical questions, within the shared site grid. */
+body #main #projects .projects-heading{display:block;padding-bottom:32px;border-bottom:1px solid #dde8ee40;margin-bottom:56px}
+body #main #projects .projects-heading h2{width:100%;max-width:none;margin-inline:auto;text-align:center;color:white}
+body #main #projects .projects-heading .section-lead{color:var(--dark-copy);max-width:440px}
+body #main #needs .needs-layout{display:block;max-width:960px}
+body #main #needs .needs-intro{text-align:center;margin-bottom:40px}
+body #main #needs #needs-title{width:100%;max-width:none;margin:0;text-align:center;text-wrap:balance}
+body #main #needs .needs-intro .section-lead{margin:20px auto 0;max-width:760px}
+body #main #needs .needs-list{display:grid;gap:12px;margin:0;border:0;min-width:0}
+body #main #needs .needs-list:has(>.need:first-child[open]){border-top-color:transparent}
+body #main #needs .need>summary,body #main #needs .need[open]>summary{align-items:center;min-height:80px;gap:20px;padding:22px 28px}
+body #main #needs .need-answer{padding:0 28px 24px}
+body #main #needs .need h3{font-size:clamp(18px,1.55vw,22px);font-weight:400;line-height:1.5;text-align:right;text-wrap:pretty}
+body #main #needs .need-plus{display:grid;place-items:center;flex:0 0 32px}
+body #main #needs .need-answer p{max-width:none;font-size:var(--landing-text-body);font-weight:300;line-height:1.75}
+@media(max-width:900px){
+ body #main #needs .needs-intro{margin-bottom:32px}
+ body #main #needs .needs-intro .section-lead{max-width:620px;margin-top:20px}
+ body #main #projects .projects-heading{align-items:flex-start;gap:24px;flex-direction:column}
+}
+@media(max-width:600px){
+ body #main #projects .projects-heading{padding-bottom:24px;margin-bottom:32px}
+ body #main #needs .needs-intro{margin-bottom:28px}
+ body #main #needs .need>summary,body #main #needs .need[open]>summary{min-height:76px;gap:14px;padding:18px}
+ body #main #needs .need-answer{padding:0 18px 22px}
+ body #main #needs .need h3{font-size:18px}
+ body #main #needs .need-answer p{font-size:16px}
+}

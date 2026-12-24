@@ -1,0 +1,26 @@
+/* The approved landing page's quick-contact rail and return-to-top control. */
+.sticky-contact{position:fixed;left:15px;top:43%;z-index:35;display:flex;flex-direction:column;gap:8px;padding:0;border-radius:8px}
+.sticky-contact>a{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid transparent;border-radius:8px;background:#fff;color:#192832;box-shadow:0 2px 12px #19283212;text-decoration:none}
+.sticky-contact>a:nth-child(-n+2){background:#dce3e8}
+.sticky-contact>a>.rail-icon{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px}
+.sticky-contact .icon,.back-top .icon{display:block;width:24px;height:24px;fill:currentColor;stroke:none}
+.sticky-contact>.sticky-order{background:#f4a04c;box-shadow:none}
+.sticky-contact>.sticky-order:hover{background:#e78e38}
+.sticky-contact>a>.sticky-label{position:absolute;left:58px;top:50%;transform:translateY(-50%);padding:6px 13px;border-radius:8px;background:#fff;color:#192832;font-size:15px;font-weight:400;line-height:1.65;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s}
+.sticky-contact>a:is(:hover,:focus-visible)>.sticky-label{opacity:1;visibility:visible}
+.sticky-contact>a:focus-visible,.back-top:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.back-top{position:fixed;right:15px;bottom:18px;z-index:35;display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #dce0d6;border-radius:8px;background:#fff;color:#192832;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s}
+.back-top.visible{opacity:1;visibility:visible;pointer-events:auto}
+.back-top .icon{transform:rotate(90deg)}
+.back-top:hover{color:var(--active)}
+@media(max-width:900px){
+ .sticky-contact{top:auto;bottom:calc(11px + env(safe-area-inset-bottom));left:16px;right:16px;flex-direction:row;gap:2px;padding:4px;border:1px solid #1928321c;background:#fffffff2;box-shadow:0 5px 24px #19283218;backdrop-filter:blur(12px)}
+ .sticky-contact>a{flex:1 1 auto;min-width:0;width:auto;height:44px;min-height:44px;gap:clamp(4px,1.2vw,8px);box-shadow:none;background:transparent}
+ .sticky-contact>a>.rail-icon{width:24px;height:24px;flex-basis:24px}
+ .sticky-contact>a>.sticky-label{position:static;transform:none;padding:0;background:transparent;font-size:15px;line-height:1.25;opacity:1;visibility:visible}
+ .sticky-contact>.sticky-order{flex:0 0 auto;gap:6px;padding:4px 9px 4px 5px;background:#f4a04c}
+ .sticky-contact>.sticky-order>.rail-icon{order:1;width:30px;height:30px;flex-basis:30px;border-radius:6px;background:#ffffff38}
+ .back-top{right:16px;bottom:calc(83px + env(safe-area-inset-bottom));width:40px;height:40px}
+}
+@media(max-width:360px){.sticky-contact>a>.sticky-label{font-size:14px}.sticky-contact>.sticky-order{gap:4px;padding-inline-start:6px}.sticky-contact>.sticky-order>.rail-icon{width:26px;height:26px;flex-basis:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky-contact>a>.sticky-label,.back-top{transition:none}}

@@ -1,0 +1,5 @@
+/* Static, low-contrast brand glows over the established navy surface. */
+:root{--landing-dark-base:#080f16}
+body #main :is(#projects,#engineering,#needs,#contact,#quick-contact){position:relative;isolation:isolate;background:radial-gradient(ellipse at 92% 8%,#30b4e847 0%,#30b4e800 60%),radial-gradient(ellipse at 4% 92%,#ff9c3636 0%,#ff9c3600 58%),var(--landing-dark-base)}
+
+body .copied-footer-scope .landing-footer-page.design-boa .footer{background:radial-gradient(ellipse at 85% 8%,#30b4e83d,transparent 62%),radial-gradient(ellipse at 8% 92%,#ff9c3630,transparent 58%),#080f16}

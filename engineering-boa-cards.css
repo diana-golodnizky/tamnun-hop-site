@@ -1,0 +1,80 @@
+/* BOA homepage's Our commitment cards: 5% white glass, 4px blur, fine blue frame,
+   small white step, right-aligned title and three unboxed check-led columns. */
+body #main #engineering .commitment-card{
+ --commitment-heading-size:clamp(23px,2.222222vw,32px);
+ min-height:0;
+ padding:clamp(32px,3.333333vw,48px) clamp(20px,1.666667vw,24px);
+ border:1px solid #72b9ff26;
+ border-radius:8px;
+ background:#ffffff0d;
+ color:white;
+ box-shadow:none;
+ -webkit-backdrop-filter:blur(4px);
+ backdrop-filter:blur(4px);
+}
+body #main #engineering .commitment-card-header{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;
+ gap:24px;
+ padding:0 0 clamp(24px,2.083333vw,30px);
+ margin:0 0 clamp(28px,2.777778vw,40px);
+ border-bottom:1px solid #01a41f26;
+}
+body #main #engineering .commitment-number{
+ grid-column:2;grid-row:1;
+ color:white;
+ font-size:var(--commitment-heading-size);
+ font-weight:400;
+ line-height:1.2;
+ letter-spacing:0;
+}
+body #main #engineering .commitment-card h3{
+ grid-column:1;grid-row:1;
+ margin:0;
+ max-width:none;
+ color:white;
+ font-size:var(--commitment-heading-size);
+ font-weight:400;
+ line-height:1.2;
+ text-align:right;
+ letter-spacing:-.025em;
+}
+body #main #engineering .commitment-card ul{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(16px,1.666667vw,24px);
+ padding:0;margin:0;
+ border:0;border-radius:0;
+ background:transparent;
+}
+body #main #engineering .commitment-card li{
+ --check-color:var(--blue);
+ display:flex;flex-direction:column;
+ align-items:flex-start;justify-content:flex-start;
+ gap:10px;
+ min-width:0;
+ padding:0;
+ border:0;
+ color:#fff;
+ font-size:16px;
+ font-weight:400;
+ line-height:1.6;
+ text-align:right;
+ text-wrap:pretty;
+}
+body #main #engineering .commitment-card li svg{width:28px;height:28px;flex-shrink:0;color:white;filter:drop-shadow(0 0 2px var(--check-color));stroke-width:1}
+body #main #engineering .commitment-card li svg circle{stroke:var(--check-color)}
+body #main #engineering .commitment-card li svg path{stroke:white}
+@media(min-width:901px){body #main #engineering .commitment-card-header{padding-inline-end:18px}}
+/* Retain the original vertical spacing while narrowing the card column. */
+body #main #engineering .commitment-cards{width:88%;max-width:620px;margin-inline:0 auto}
+@media(max-width:600px){
+ body #main #engineering .commitment-cards{width:100%}
+ body #main #engineering .commitment-card{--commitment-heading-size:22px;padding:28px 16px}
+ body #main #engineering .commitment-card-header{gap:18px;padding-bottom:17px;margin-bottom:24px}
+ body #main #engineering .commitment-card h3{font-size:var(--commitment-heading-size);line-height:1.3}
+ body #main #engineering .commitment-card ul{gap:12px}
+ body #main #engineering .commitment-card li{gap:10px;font-size:14px;line-height:1.6}
+ body #main #engineering .commitment-card li svg{width:24px;height:24px}
+}

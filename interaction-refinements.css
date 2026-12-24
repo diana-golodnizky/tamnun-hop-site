@@ -1,0 +1,22 @@
+/* Keep the disclosure stationary and make its action affordance respond. */
+body #main #needs .need-plus{--need-angle:0deg;overflow:hidden;transition:background-color .6s cubic-bezier(.215,.61,.355,1),color .6s cubic-bezier(.215,.61,.355,1)}
+body #main #needs .need[open] .need-plus{--need-angle:45deg}
+body #main #needs .need .need-plus>span,body #main #needs .need-plus::after{grid-area:1/1;display:grid;place-items:center;width:100%;height:100%;line-height:1;transition:transform .6s cubic-bezier(.215,.61,.355,1),opacity .6s cubic-bezier(.215,.61,.355,1)}
+body #main #needs .need .need-plus>span,body #main #needs .need[open] .need-plus>span{transform:translateX(var(--need-roll,0px)) rotate(var(--need-angle));opacity:var(--need-original,1)}
+body #main #needs .need-plus::after{content:'+';transform:translateX(calc(var(--need-roll,0px) + 32px)) rotate(var(--need-angle));opacity:var(--need-copy,0)}
+body #main #needs .need>summary:focus-visible .need-plus{--need-roll:-32px;--need-original:0;--need-copy:1;background:#30b4e8;color:#192832}
+@media(hover:hover){
+ body #main #needs .need>summary:hover .need-plus{--need-roll:-32px;--need-original:0;--need-copy:1;background:#30b4e8;color:#192832}
+}
+/* Inline links retain their underline while getting clear pointer/keyboard feedback. */
+body #main :is(.hero-statement,.hero-consent,.consent) a{transition:color .2s ease,text-decoration-color .2s ease}
+body #main :is(#hero,#quick-contact,#contact) :is(.hero-statement,.hero-consent,.consent) a:is(:hover,:focus-visible){color:#9de6ff;text-decoration:underline;text-underline-offset:3px}
+body #top a.brand,body .copied-footer-scope .footer-brand>a{transition:opacity .2s ease}
+body #top a.brand:is(:hover,:focus-visible),body .copied-footer-scope .footer-brand>a:is(:hover,:focus-visible){opacity:.82}
+body #main :is(.hero-consent,.consent) input[type=checkbox]:hover{outline:2px solid #8fdcff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+ body #main #needs .need>summary:is(:hover,:focus-visible) .need-plus{--need-roll:0px;--need-original:1}
+ body #main #needs .need .need-plus>span{transition:none}
+ body #main #needs .need-plus::after{display:none;transition:none}
+ body #main #needs .need-plus,body #main :is(.hero-statement,.hero-consent,.consent) a,body #top a.brand,body .copied-footer-scope .footer-brand>a{transition:none}
+}

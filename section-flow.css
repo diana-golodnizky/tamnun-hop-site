@@ -1,0 +1,2 @@
+/* Keep the section frame and its contents together during native scrolling. */
+body #main > section.section:not([data-scroll-chapter]){overflow:clip;overflow-clip-margin:0;isolation:isolate}

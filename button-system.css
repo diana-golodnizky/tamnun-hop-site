@@ -1,0 +1,23 @@
+/* The gallery action is the shared action design, with the site's cyan fill. */
+body #main .button,
+body #main :is(#solutions,#projects,#contact) .button{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;width:max-content;max-width:100%;min-height:52px;height:auto;margin-top:0;padding:6px 18px 6px 6px;border:0;border-radius:8px;background:var(--blue);color:var(--ink);font-size:16px;font-weight:700;line-height:1.25;letter-spacing:normal;text-decoration:none;box-shadow:none;transform:none;transition:background .2s}
+body #main .button:is(:hover,:focus-visible),
+body #main :is(#solutions,#projects,#contact) .button:is(:hover,:focus-visible){background:#68cbef;color:var(--ink);text-decoration:none;transform:none}
+body #main .button .arrow-cell,
+body #main :is(#solutions,#projects,#contact) .button .arrow-cell{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;padding:0;border-radius:6px;background:#ffffff38;color:var(--ink)}
+body #main .button .arrow-cell svg,
+body #main :is(#solutions,#projects,#contact) .button .arrow-cell svg{width:24px;height:24px;transform:none}
+body #main #company .button,body #main #projects .project-topic-link{margin-top:24px}
+body #main #contact .button.submit{width:min(100%,260px)}
+
+/* Compact controls retain their purpose and get the same colour and corners. */
+body #main :is(.project-playback,.solution-reset){border:0;border-radius:8px;background:var(--blue);color:var(--ink);box-shadow:none}
+body #main :is(.project-playback,.solution-reset):enabled:hover{background:#68cbef;color:var(--ink)}
+body #main #projects .project-mobile-tabs button{display:grid;place-items:center;min-width:40px;min-height:40px;padding:4px 8px;border-radius:8px;background:#30b4e826;color:#bdeaff;text-decoration:none}
+body #main #projects .project-mobile-tabs button[aria-pressed=true]{background:var(--blue);color:var(--ink)}
+body #main #projects :is(.button,.project-gallery-action,.project-playback,.project-mobile-tabs button){border-radius:5px}
+body #main #projects .button .arrow-cell{border-radius:3px}
+body .back-top{border:0;border-radius:8px;background:var(--blue);color:var(--ink);box-shadow:none}
+body .back-top:is(:hover,:focus-visible){background:#68cbef;color:var(--ink)}
+@media(max-width:600px){body #main .button,body #main :is(#solutions,#projects,#contact) .button{font-size:15px;gap:14px}}
+@media(prefers-reduced-motion:reduce){body #main .button{transition:none}}

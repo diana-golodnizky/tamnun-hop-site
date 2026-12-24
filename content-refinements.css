@@ -1,0 +1,59 @@
+/* One type style for questions, solution cards and review quotations. */
+:root{--question-copy-size:clamp(21px,1.9vw,27px);--question-copy-leading:1.4;--question-copy-weight:400}
+body #main #needs .need h3,
+body #main #solutions :is(.solution-column-title,.solution-scene-heading,.solution-detail-title),
+body #main #reviews .reel-content p.text-lg,
+body #main #reviews .reel-fallback blockquote{font-family:'Noto Sans Hebrew',Arial,sans-serif;font-size:var(--question-copy-size);font-weight:var(--question-copy-weight);line-height:var(--question-copy-leading);letter-spacing:-.02em}
+/* Only the divider directly above an expanded question disappears. */
+body #main #needs .need:has(+.need[open]){border-bottom-color:transparent}
+body #main #contact .contact-story>.contact-intro{width:100%;max-width:540px}
+
+/* Match every body item in these footer columns to the existing hours. */
+.copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial :is(.footer-address,.footer-policy,.footer-contact) :is(p,a,button,span,dt,dd,bdi){font-size:15px!important;line-height:1.65!important;font-weight:400!important;color:#192832!important}
+.copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial :is(.footer-policy,.footer-contact) :is(a,button):is(:hover,:focus-visible),
+.copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact a:is(:hover,:focus-visible) :is(span,bdi){color:#087d9f!important}
+@media(max-width:1100px){:root{--question-copy-size:21px}}
+@media(max-width:800px){:root{--question-copy-size:22px}}
+@media(max-width:600px){:root{--question-copy-size:19px;--question-copy-leading:1.45}}
+
+/* Keep hover body copy at the site's reading size, in a short left-hand column. */
+body #main #solutions .solution-detail{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
+body #main #solutions .solution-detail-copy{width:100%;max-width:360px;justify-self:end}
+body #main #solutions .solution-detail p{width:100%;max-width:none;font-family:'Noto Sans Hebrew',Arial,sans-serif;font-size:var(--landing-text-body);font-weight:300;line-height:1.65;letter-spacing:normal}
+body #main #needs .need h3{font-size:clamp(18px,1.55vw,22px)}
+body #main #needs .needs-content .section-lead{max-width:none;text-wrap:normal}
+@media(max-width:700px){body #main #solutions .solution-detail-copy{max-width:310px;margin-inline-start:auto}body #main #needs .need h3{font-size:18px}}
+
+/* A centred, explicit scroll cue; section spacing follows the shared rhythm. */
+body #main .hero-v2 .hero-scroll{left:50%;right:auto;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 40px);height:auto;padding:0;border:0;border-radius:0;background:none;color:white;text-align:center;text-decoration:none}
+body #main .hero-v2 .hero-scroll-label{font-size:14px;font-weight:400;line-height:1.5;letter-spacing:0}
+body #main .hero-v2 .hero-scroll-arrow{display:grid;place-items:center;width:24px;height:24px;color:var(--blue);line-height:1}
+body #main .hero-v2 .hero-scroll-arrow svg{width:24px;height:24px;transform:rotate(-90deg);transition:transform .25s}
+body #main .hero-v2 .hero-scroll:hover .hero-scroll-arrow svg{transform:translateY(4px) rotate(-90deg)}
+body #main .hero-v2 .hero-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+body #main #projects{padding-block:var(--space)}
+body #main #partners .partners-heading{width:100%;padding-inline:0;justify-content:center}
+body #main #partners .partners-title-group{width:100%;text-align:center}
+body #main #partners .partners-heading #partners-title{width:100%;max-width:none;text-align:center}
+body #main #contact .contact-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+body #main #contact .contact-form-panel{width:100%;max-width:none;justify-self:stretch}
+@media(max-width:800px){body #main #contact .contact-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body #main .hero-v2 .hero-content{padding-bottom:132px}body #main .hero-v2 .hero-scroll{bottom:24px}body #main .hero-v2 .hero-scroll-label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){body #main .hero-v2 .hero-scroll-arrow svg{transition:none}}
+
+/* A quieter counter on the third section's selected photograph. */
+body #main #needs #need-counter{min-width:76px;padding:6px 11px;font-size:16px;font-weight:400;line-height:1.4}
+@media(max-width:600px){body #main #needs #need-counter{min-width:68px;padding:5px 10px;font-size:14px}}
+
+/* Same direct-contact grouping, number and WhatsApp glyph as the landing page. */
+body #main #contact .contact-direct-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+body #main #contact .contact-direct-links .contact-phone{margin:0;white-space:nowrap}
+body #main #contact .contact-whatsapp svg{fill:currentColor;stroke:none;flex:0 0 36px}
+@media(max-width:800px){body #main #contact .contact-whatsapp svg{flex-basis:32px}}
+
+/* Expanded category names use the exact primary section-heading typography. */
+body #main #solutions .solution-detail-title{max-width:100%;font-size:var(--landing-text-section);font-weight:800;line-height:1.2;letter-spacing:-.04em}
+
+/* Five project galleries follow the official site's navigation order. */
+@media(min-width:1025px){body #main #projects .project-accordion{min-height:640px}body #main #projects .project-topic{padding:22px 28px}body #main #projects .project-topic-toggle{font-size:clamp(22px,2vw,30px)}}
+@media(max-width:1024px){body #main #projects .project-mobile-tabs{gap:clamp(6px,2vw,12px);flex-wrap:wrap}}

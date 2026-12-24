@@ -1,0 +1,22 @@
+/* A clearer hierarchy inside the existing blue scroll cards. */
+.commitment-card{min-height:350px;padding:24px 28px;border-inline-start:3px solid var(--blue);box-shadow:0 12px 32px #10212b12}
+.commitment-card-header{gap:24px;margin-bottom:18px;padding-bottom:18px}
+.commitment-number{font-size:56px;font-weight:200;line-height:1;letter-spacing:-.055em}
+body #main #engineering .commitment-card h3{font-size:clamp(26px,2.3vw,34px);font-weight:600;line-height:1.25;letter-spacing:-.025em}
+.commitment-description{margin-bottom:20px;line-height:1.7}
+.commitment-card ul{grid-template-columns:minmax(0,1fr);margin:0;padding:0;border:0;border-top:1px solid #ffffff26;border-radius:0;background:transparent}
+.commitment-card li{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:12px;min-width:0;padding:8px 0;color:#edf6fa;font-size:16px;font-weight:400;line-height:1.5}
+.commitment-card li+li{border-inline-start:0;border-top:0}
+.commitment-card li:last-child{padding-bottom:0}
+.commitment-card li svg{width:20px;height:20px}
+@media(max-width:1100px){.commitment-card-header{gap:18px}.commitment-number{font-size:48px}body #main #engineering .commitment-card h3{font-size:26px}.commitment-description{font-size:16px}}
+@media(max-width:900px),(max-height:600px){.commitment-card{min-height:0;margin-bottom:20px;padding:22px}.commitment-description{font-size:16px}}
+@media(max-width:600px){
+ .commitment-card{padding:20px 22px}
+ .commitment-card-header{gap:16px;margin-bottom:16px;padding-bottom:16px}
+ body #main #engineering .commitment-card h3{font-size:23px;line-height:1.3}
+ .commitment-number{font-size:42px}
+ .commitment-description{margin-bottom:18px;line-height:1.7}
+ .commitment-card li{grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15px;padding-block:8px}
+ .commitment-card li:last-child{padding-bottom:0}
+}

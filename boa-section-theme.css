@@ -1,0 +1,61 @@
+/* Original Tamnun blue-grey surfaces, with a diffuse gradient in the same palette. */
+:root{
+ --boa-night:#192832;
+ --boa-night-surface:radial-gradient(ellipse at 78% 12%,#087e9f38 0%,transparent 66%),radial-gradient(ellipse at 8% 88%,#30b4e810 0%,transparent 57%),linear-gradient(118deg,#17252e 4%,#192832 58%,#1d303b 100%);
+}
+body #main :is(#projects,#engineering,#needs,#contact){background:var(--boa-night-surface);color:white}
+body #main :is(#solutions,#company,#partners,#reviews){background:#fff;color:var(--ink)}
+body #main :is(#projects,#engineering,#contact){padding-block:var(--space)}
+body #main :is(#solutions-title,#projects-title,#company-title,#engineering-title,#partners-title,#needs-title,#contact-title){font-weight:800;line-height:1.16;letter-spacing:-.045em}
+body #main :is(#projects-title,#engineering-title,#needs-title,#contact-title){color:white}
+body #main #engineering h2{color:white}
+body #main :is(#solutions-title,#company-title,#partners-title){color:var(--ink)}
+body #main .hero-v2 h1{font-weight:800;letter-spacing:-.05em;line-height:1.12}
+body #main .hero-v2 h1>span:last-child{color:inherit}
+body #main #quick-contact{background:var(--boa-night-surface)}
+
+/* Each dark section is one continuous surface, with photographs kept at full scale. */
+body #main #projects :is(.project-accordion,.project-topic-list,.project-topic){background:transparent}
+body #main #projects .project-topic+.project-topic{border-top-color:#c1d3f333}
+body #main #projects .project-topic-toggle{color:#b6c6df;font-weight:400}
+body #main #projects .project-topic.is-active .project-topic-toggle{color:white}
+body #main #projects .project-topic-panel p{color:#dae4f4}
+body #main #projects .projects-heading .section-lead{color:#cbd9ee}
+body #main #projects .project-accordion-media{border:1px solid #b7ccf02b}
+body #main #projects .project-mobile-tabs button{border-radius:5px}
+
+/* Company facts mirror the light, cyan-numbered statistics in the reference. */
+body #main #company:after{display:none}
+body #main #company .company-story>p{color:var(--muted)}
+body #main #company .company-portrait figcaption{color:var(--muted)}
+body #main #company .company-facts>div{border-top-color:#19283233}
+body #main #company .company-facts>div:before{background:var(--ink)}
+body #main #company .company-facts dd{color:var(--muted)}
+
+body #main #engineering .engineering-tag{background:#192832d9}
+
+/* The reel keeps its existing layout and reviews over the shared navy glow. */
+body #main #reviews :is(.reel-card,.reel-fallback){background:transparent;border:0;box-shadow:none}
+body #main #reviews .reel-placeholder{border-color:#aac6ef30;background:linear-gradient(140deg,#ffffff10,#539cff08)}
+body #main #reviews .reel-featured{border-color:#82d9fa80;background:#203541}
+body #main #reviews .reel-content p.text-sm{color:#c3d4ec}
+
+/* Invert the FAQ surfaces to retain clear contrast in its new dark position. */
+body #main #needs .needs-intro .section-lead{color:var(--dark-copy)}
+body #main #needs .needs-list{border:0}
+body #main #needs .needs-list:has(>.need:first-child[open]){border-top-color:transparent}
+body #main #needs .need,body #main #needs .need:not([open]):is(:hover,:focus-within){background:#ffffff05;color:white;border:1px solid #ffffff30;border-radius:8px}
+body #main #needs .need:has(+.need[open]){border-bottom-color:#ffffff30}
+body #main #needs .need[open],body #main #needs .need[open]:is(:hover,:focus-within){background:radial-gradient(ellipse at 70% 0%,#30b4e81c,transparent 65%),#f4f7f9;color:var(--ink);border-color:transparent}
+body #main #needs .need-answer p{color:#40535f}
+body #main #needs .need-plus{background:#30b4e829;color:#8fdcff}
+body #main #needs .need[open] .need-plus{background:#30b4e824;color:#087e9f}
+body #main #needs .need h3{font-weight:400}
+
+body #main #contact .contact-story>p{color:#d7e3f5}
+body #main #contact .contact-form-panel{background:linear-gradient(120deg,#ffffff14,#30b4e80d);border-color:#a9c6ef40;box-shadow:none}
+body #main #contact .contact-form-panel h3{font-weight:500}
+@media(max-width:600px){
+ body #main :is(#solutions-title,#projects-title,#company-title,#partners-title,#needs-title,#contact-title){line-height:1.24}
+ body #main .hero-v2 h1{font-weight:800;line-height:1.17}
+}

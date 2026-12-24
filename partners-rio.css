@@ -1,0 +1,14 @@
+/* RIO's open, full-width client strip: small centered label and unboxed marks. */
+body #main #partners{padding-block:clamp(48px,6.25vw,80px) clamp(80px,12.5vw,160px);background:#fff;overflow:hidden}
+body #main #partners .partners-v8{display:flex;flex-direction:column;gap:0}
+body #main #partners .partners-heading{display:block;margin:0 0 12px;padding-inline:var(--site-gutter)}
+body #main #partners .partners-subtitle{margin:0 auto 40px}
+body #main #partners .partner-marquee{width:100%;border:0;border-radius:0;mask-image:none;overflow:hidden}
+body #main #partners .partner-marquee:before,body #main #partners .partner-marquee:after{display:none}
+body #main #partners .partner-belt{animation:none;will-change:transform}
+body #main #partners .partner-grid{min-width:0;justify-content:flex-start;direction:ltr;gap:0;padding:0}
+body #main #partners .partner-box{display:flex;align-items:center;justify-content:center;flex:0 0 clamp(124px,12vw,200px);height:133px;margin-inline:clamp(18px,2.5vw,40px);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body #main #partners .partner-box img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:none;opacity:1;mix-blend-mode:normal;transform:none}
+body #main #partners .partner-marquee.is-paused .partner-belt{will-change:auto}
+@media(max-width:700px){body #main #partners .partner-box{height:110px}body #main #partners .partners-subtitle{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){body #main #partners .partner-marquee{overflow-x:auto}body #main #partners .partner-belt{will-change:auto;translate:none!important}}

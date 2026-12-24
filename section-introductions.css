@@ -1,0 +1,18 @@
+/* A paired right-angle mark recalls an aluminium profile, rather than BOA's slash. */
+body #main p.section-kicker{position:relative;display:flex;align-items:center;width:fit-content;max-width:100%;min-height:34px;margin:0 0 18px;padding:6px 12px 6px 14px;padding-inline-start:42px;border:0;border-radius:0;background:transparent;color:var(--active);font-size:15px;font-weight:600;line-height:1.45;letter-spacing:0;text-wrap:balance}
+body #main p.section-kicker:before,body #main p.section-kicker:after{content:'';position:absolute;inset-inline-start:12px;top:50%;width:17px;height:15px;border-block-start:2px solid var(--blue);border-inline-start:2px solid var(--blue);transform:translateY(-50%);pointer-events:none}
+body #main p.section-kicker:after{inset-inline-start:18px;width:8px;height:7px;border-color:var(--button);transform:translateY(-15%)}
+body #main :is(#company,#contact) p.section-kicker{color:#a4def4;background:transparent}
+body #main #partners .section-kicker{margin:0 auto 14px;text-align:center}
+body #main #partners .partners-title-group{min-width:0}
+@media(max-width:600px){body #main p.section-kicker{margin-bottom:14px}body #main #partners .partners-heading{align-items:center}}
+
+/* Restore the full-scene hover composition with a broader reading column. */
+body #main #solutions .solution-canvas{height:clamp(560px,46vw,680px)}
+body #main #solutions .solution-detail{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+body #main #solutions .solution-detail p{max-width:none;font-size:18px;line-height:1.8}
+body #main #solutions .solution-scene-heading{font-size:clamp(24px,2.4vw,34px);font-weight:400;line-height:1.35}
+body #main #solutions .solution-detail-copy{gap:20px}
+@media(max-width:1100px){body #main #solutions .solution-detail{gap:30px}body #main #solutions .solution-detail p{font-size:17px;line-height:1.75}}
+@media(max-width:700px){body #main #solutions .solution-canvas{height:700px}body #main #solutions .solution-detail{display:block}body #main #solutions .solution-detail p{font-size:16px;line-height:1.75}body #main #solutions .solution-detail-copy{gap:18px}}
+body:has(#solutions .solution-canvas[data-phase=expanded]) .floating-contact{opacity:0;visibility:hidden;pointer-events:none}

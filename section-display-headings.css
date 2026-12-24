@@ -1,0 +1,13 @@
+/* Main section titles only. Regular weight, one step above the previous light setting. */
+body #main :is(#solutions-title,#projects-title,#company-title,#engineering-title,#partners-title,#needs-title,#contact-title){
+ font-size:clamp(48px,4.9vw,78px)!important;
+ font-weight:400!important;
+ line-height:1.1!important;
+}
+/* This title retains its existing unbroken two-line composition in a narrower column. */
+body #main #engineering-title{font-size:clamp(35px,4.25vw,68px)!important}
+/* Keep the larger display hierarchy readable within the existing mobile columns. */
+@media(max-width:800px){
+ body #main :is(#solutions-title,#projects-title,#company-title,#engineering-title,#partners-title,#needs-title,#contact-title){font-size:clamp(37px,10.2vw,52px)!important}
+ body #main #engineering-title{font-size:clamp(28px,8.7vw,48px)!important}
+}

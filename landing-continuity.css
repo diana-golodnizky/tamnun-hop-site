@@ -1,0 +1,79 @@
+/* Reference: approved laundry client-version, same brand and component roles.
+   Light blue hero, dark ink copy, fine bottom rules, orange actions and 8px frames. */
+:root{--frame-rule:#19283233;--cta-hover:#e78e38}
+
+/* Reading color follows the same light/dark surface roles as the landing. */
+body #main :is(.section-lead,.need-answer p,.partners-subtitle,.engineering-copy>p){color:var(--ink)}
+body #main :is(.company-story>p,.company-facts dd,.contact-story>p,.contact-email,.contact-address){color:var(--dark-copy)}
+body #main :is(.company-portrait img,.needs-image,.engineering-media,.project-stage,.solution-canvas){border-radius:8px}
+body #main :is(.needs-image,.engineering-media,.project-stage,.solution-canvas){border:0;border-bottom:1px solid var(--frame-rule);box-shadow:none}
+body #main .section-heading{margin-bottom:40px}
+body #main .company-portrait figcaption{font-size:15px;line-height:1.65;color:var(--dark-copy);letter-spacing:0}
+
+/* Primary actions use the landing's inset arrow cell and orange hover. */
+body :is(.button,.button.small,.floating-contact){border-radius:8px;box-shadow:none}
+body :is(.button,.button.small){background:var(--button);color:var(--ink);gap:20px}
+body :is(.button,.button.small):is(:hover,:focus-visible){background:var(--cta-hover);color:var(--ink);transform:none}
+body .button .arrow-cell{border-radius:6px;background:#ffffff38}
+body .button:is(:hover,:focus-visible) .arrow-cell{background:#ffffff38}
+body .button .arrow-cell svg,body .button:hover .arrow-cell svg{transform:none}
+body #main .text-link{font-weight:700;color:var(--active);text-decoration:none}
+body #main .text-link:is(:hover,:focus-visible){color:var(--blue);text-decoration:none}
+body #main #company .text-link{color:var(--blue)}
+body #main #company .text-link:is(:hover,:focus-visible){color:white}
+body #main #projects .project-overlay{background:var(--light);border-bottom:1px solid var(--frame-rule);border-radius:8px}
+body #main #projects .project-overlay .button.white{min-height:52px;padding:6px 18px 6px 6px;max-width:280px;background:var(--button);color:var(--ink);font-size:16px}
+body #main #projects .project-overlay .button.white:is(:hover,:focus-visible){background:var(--cta-hover)}
+body #main #projects .project-overlay .button.white .arrow-cell{width:40px;height:40px;background:#ffffff38}
+body #main .process{display:grid;gap:4px;margin-block:28px;padding:0;border:0}
+body #main .process li{align-items:center;gap:16px;padding:15px 18px;background:var(--light);border:0;border-bottom:1px solid var(--frame-rule);border-radius:8px;color:var(--ink)}
+body #main .process li>span{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:6px;background:#2ab3df18;color:var(--active);font-size:15px;line-height:1}
+
+/* Match the measured contact form in the approved landing page. */
+body #main #contact .contact-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4.2vw,64px)}
+body #main #contact .contact-form-panel{width:100%;max-width:600px;margin-inline:auto;padding:32px;background:linear-gradient(119.5deg,#ffffff2e,#ffffff1c 54%,#2ab3df16);border:1px solid #ffffff36;border-radius:8px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:none}
+body #main #contact form{display:block}
+body #main #contact .contact-form-panel h3{font-size:32px;line-height:1.35;font-weight:600;letter-spacing:-.03em;margin:0 0 25px;text-align:right;color:white}
+body #main #contact .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+body #main #contact form label{display:block;min-width:0;margin:0 0 16px;font-size:15px;line-height:1.65;font-weight:400;color:white}
+body #main #contact form label>.field-label{display:block;margin-bottom:7px}
+body #main #contact .field-label em{font-style:normal;color:var(--blue)}
+body #main #contact :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;height:51px;min-height:51px;margin:0;padding:11px 12px;background:white;border:1px solid #c6d9e3;color:var(--ink);border-radius:8px;font-size:15px;line-height:1.4}
+body #main #contact .contact-form-panel select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='m208 96-80 80-80-80' fill='none' stroke='%23192832' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px 18px;background-position:left 18px center;padding-inline-end:50px}
+body #main #contact .contact-form-panel textarea{height:74px;min-height:74px;line-height:1.65;resize:vertical}
+body #main #contact :is(input,textarea)::placeholder{color:var(--ink);opacity:1}
+body #main #contact :is(input,select,textarea):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+body #main #contact form .consent{display:flex;align-items:flex-start;gap:9px;margin:8px 0 19px;color:var(--dark-copy);font-size:15px;line-height:1.65}
+body #main #contact .consent>span{font-size:15px;line-height:1.65;color:inherit}
+body #main #contact .consent input{width:17px;height:17px;min-height:0;flex:0 0 17px;margin:4px 0 0;padding:0;accent-color:var(--blue)}
+body #main #contact .consent a{color:#83d8f1;text-decoration:underline;text-underline-offset:3px}
+body #main #contact .button.submit{display:flex;justify-content:space-between;width:min(100%,260px);height:52px;min-height:52px;margin:0;padding:6px 18px 6px 6px;gap:16px;font-size:16px;line-height:1.25}
+body #main #contact .button.submit .arrow-cell{width:40px;height:40px;flex:0 0 40px;padding:8px;border-radius:6px;background:#ffffff32}
+body #main #contact .button.submit .arrow-cell svg{width:20px;height:20px}
+body #main #contact .form-status:empty{display:none}
+body #main #contact .form-status:not(:empty){margin-top:16px;font-size:15px;line-height:1.65}
+body #main #contact .contact-phone{display:inline-flex;align-items:center;gap:12px;width:max-content;max-width:100%;padding:10px 14px;background:#ffffffed;border:1px solid #c5dce5;border-inline-start:3px solid var(--blue);border-radius:8px;color:var(--ink);font-size:25px;line-height:1.15;box-shadow:none}
+body #main #contact .contact-phone:is(:hover,:focus-visible){background:white;border-color:var(--blue)}
+body #main #contact .contact-phone svg{width:36px;height:36px;color:var(--blue)}
+@media(max-width:900px){body #main #contact .contact-phone{font-size:23px;gap:10px}body #main #contact .contact-phone svg{width:32px;height:32px}}
+@media(max-width:800px){body #main #contact .contact-layout{grid-template-columns:1fr;gap:30px}}
+@media(max-width:600px){body #main #contact .contact-form-panel{padding:24px 19px 21px}body #main #contact .form-row{grid-template-columns:1fr;gap:0}body #main #contact :is(input:not([type=checkbox]),select,textarea){font-size:16px}body #main #contact .button.submit{width:min(100%,230px);font-size:15px}}
+
+/* Keep only the larger, legible image counter in the customer-gallery position. */
+body #main #needs .needs-image figcaption{justify-content:flex-end}
+body #main #needs #need-counter{min-width:104px;padding:8px 16px;font-size:22px;font-weight:500;line-height:1.4;text-align:center}
+
+
+@media(max-width:800px){
+ body #main #projects .project-overlay .button.white{font-size:15px}
+}
+@media(max-width:600px){
+ body #main .section-heading{margin-bottom:30px}
+ body #main #needs #need-counter{min-width:92px;padding:7px 14px;font-size:20px}
+ body #main #projects .project-overlay .button.white{font-size:15px;max-width:100%;gap:12px}
+ body #main #contact .contact-phone svg{width:32px;height:32px}
+}
+
+/* A fuller contact introduction, with the approved form proportions retained. */
+body #main #contact .contact-story>.contact-intro{margin:22px 0 28px;line-height:1.75}
+body #main .hero-v2 .hero-main{margin-top:auto}

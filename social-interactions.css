@@ -1,0 +1,10 @@
+/* The shared button motion, with a gentler 600ms pace for social icons. */
+body a:is(.social-action,.contact-action){--boa-icon-duration:.6s}
+body a:is(.social-action,.contact-action):focus-visible{outline:2px solid var(--orange,#ff9c36);outline-offset:4px}
+/* Keep the footer's white icon tile stationary while the logo moves inside it. */
+body .copied-footer-scope .footer-follow .social-action .brand-social-icon{padding:0;background:transparent;border-radius:0}
+body .copied-footer-scope .footer-follow .social-action .boa-icon-window{box-sizing:content-box;padding:6px;background:#fff;border-radius:8px}
+@media(prefers-reduced-motion:reduce){
+ body .boa-action:is(.social-action,.contact-action):is(:hover,:focus-visible,:active) .boa-icon-window>svg:not(.boa-icon-copy){transform:none!important;opacity:1}
+ body .boa-action:is(.social-action,.contact-action) .boa-icon-window>svg.boa-icon-copy{display:none!important}
+}

@@ -1,0 +1,96 @@
+/* RIO's ~4.2vw content inset and open column rhythm, mirrored for Hebrew.
+   Scope: FAQ/contact and the project/client heading areas. */
+:root{--rio-grid-inset:clamp(20px,4.196429vw,80px);--rio-grid-gap:clamp(16px,1.25vw,24px)}
+body #main #needs .needs-layout,
+body #main #contact .contact-layout{
+ display:grid;
+ grid-template-columns:repeat(12,minmax(0,1fr));
+ column-gap:var(--rio-grid-gap);
+ row-gap:0;
+ align-items:start;
+ width:calc(100% - var(--rio-grid-inset)*2);
+ max-width:1920px;
+ margin-inline:auto;
+}
+body #main #needs .needs-intro{
+ grid-column:1 / span 5;
+ align-self:start;
+ min-width:0;
+ margin:0;
+ padding-top:8px;
+ text-align:right;
+}
+body #main #needs #needs-title{width:100%;max-width:none;margin:0;text-align:right;text-wrap:balance}
+body #main #needs .needs-intro .section-lead{max-width:440px;margin:24px 0 0;text-align:right;text-wrap:pretty}
+body #main #needs .needs-list{grid-column:7 / -1;min-width:0;width:100%;margin:0}
+body #main #contact .contact-story{
+ grid-column:1 / span 5;
+ align-self:start;
+ min-width:0;
+ padding:0;
+ margin:0;
+}
+body #main #contact .contact-form-panel{grid-column:7 / -1;min-width:0;width:100%;max-width:none;margin:0}
+/* A paired editorial heading above the unchanged project galleries. */
+body #main #projects .projects-heading-inner{
+ display:grid;
+ grid-template-columns:repeat(12,minmax(0,1fr));
+ align-items:end;
+ gap:var(--rio-grid-gap);
+ width:calc(100% - (var(--rio-grid-inset) - var(--site-gutter))*2);
+ margin-inline:auto;
+}
+body #main #projects .projects-heading #projects-title{
+ grid-column:1 / span 7;
+ width:100%;
+ max-width:none;
+ margin:0;
+ text-align:right;
+}
+body #main #projects .projects-heading .section-lead{grid-column:9 / -1;width:100%;max-width:none;margin:0 0 4px;padding-inline-start:22px;border-inline-start:3px solid var(--blue);font-size:var(--landing-text-body);font-weight:300;line-height:1.65;text-align:right;text-wrap:pretty}
+/* Same readable measure as the existing two-line solutions introduction. */
+body #main :is(#solutions .section-heading,#projects .projects-heading) .section-lead{width:16.23em;max-width:100%;font-size:18px}
+/* Give only the solutions introduction room for its two editorial lines. */
+body #main #solutions .section-heading .section-lead{width:22.5em;max-width:100%}
+/* Selected editorial heading: retain the site's original title scale. */
+body #main #projects .projects-heading .section-lead{width:100%;max-width:375px}
+body #main #partners .partners-heading #partners-title{
+ width:100%;
+ max-width:none;
+ margin-inline:auto;
+ text-align:center;
+}
+body #main #partners .partners-subtitle{margin-inline:auto;text-align:center}
+@media(max-width:1100px){
+ body #main :is(#solutions .section-heading,#projects .projects-heading) .section-lead{font-size:16px}
+}
+@media(max-width:1000px){
+ body #main #needs .needs-intro,
+ body #main #contact .contact-story{grid-column:1 / span 5}
+ body #main #needs .needs-list,
+ body #main #contact .contact-form-panel{grid-column:6 / -1}
+ body #main #contact .contact-form-panel{padding:24px}
+ body #main #contact .form-row{gap:18px}
+}
+@media(max-width:800px){
+ body #main #projects .projects-heading-inner{grid-template-columns:minmax(0,1fr);gap:20px}
+ body #main #projects .projects-heading #projects-title,
+ body #main #projects .projects-heading .section-lead{grid-column:1}
+ body #main #needs .needs-layout,
+ body #main #contact .contact-layout{grid-template-columns:minmax(0,1fr);row-gap:32px}
+ body #main #needs .needs-intro,
+ body #main #contact .contact-story,
+ body #main #needs .needs-list,
+ body #main #contact .contact-form-panel{grid-column:1;align-self:start}
+ body #main #needs .needs-intro{padding:0}
+ body #main #needs .needs-intro .section-lead{max-width:640px;margin-top:20px}
+}
+@media(max-width:600px){
+ body #main :is(#solutions .section-heading,#projects .projects-heading) .section-lead{font-size:15px}
+}
+@media(max-width:500px){
+ body #main #needs .needs-layout,
+ body #main #contact .contact-layout{row-gap:28px}
+ body #main #contact .contact-form-panel{padding:22px 20px}
+ body #main #contact .form-row{gap:22px}
+}

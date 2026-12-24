@@ -1,0 +1,20 @@
+/* Landing-page social destinations and phone, alongside one right-hand page group. */
+body #top .header-inner{gap:20px}
+body #top #navigation{min-width:0;justify-content:flex-start}
+body #top .nav-primary{gap:clamp(28px,2.4vw,38px)}
+body #top .nav-service{display:block}
+body #top .header-actions{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-inline-start:auto}
+body #top .header-socials{display:flex;align-items:center;gap:8px;flex-shrink:0}
+body #top .header-socials a{display:grid;place-items:center;width:32px;height:36px;padding:0;color:var(--ink);border-radius:6px;transition:color .2s}
+body #top .header-socials a::after{content:none;display:none}
+body #top .header-socials a:is(:hover,:focus-visible){color:var(--blue);background:transparent}
+body #top .header-socials svg{width:24px;height:24px;fill:currentColor;stroke:none}
+body #top .header-socials{position:static;inset:auto;width:auto;max-height:none;overflow:visible;padding:0;background:transparent;border:0;box-shadow:none}
+body #top .header-phone.button.small{display:inline-flex;margin:0;gap:12px;font-size:17px;font-weight:700;white-space:nowrap}
+body #top .header-phone .arrow-cell svg{fill:currentColor;stroke:none;width:22px;height:22px}
+@media(min-width:1101px) and (max-width:1250px){body #top .header-inner{gap:12px}body #top .brand img{width:96px}body #top .nav-primary{gap:22px}body #top #navigation :is(a,button){font-size:14px}body #top .nav-trigger{gap:8px}body #top .header-actions{gap:8px}body #top .header-socials{gap:6px}body #top .header-socials a{width:28px}body #top .header-phone.button.small{font-size:15px;gap:10px}}
+@media(max-width:1100px){body #top .header-inner{gap:12px}body #top .nav-primary{gap:0}body #top #navigation .header-socials{justify-content:flex-start;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}body #top #navigation .header-socials a{width:40px;height:40px}body #top .header-phone.button.small{font-size:16px}}
+@media(max-width:600px){body #top .header-phone.button.small{font-size:14px;gap:8px;padding:5px 8px 5px 5px;min-height:42px}body #top .header-phone.button.small .arrow-cell{width:28px;height:28px;flex-basis:28px}body #top .header-phone .arrow-cell svg{width:20px;height:20px}}
+@media(max-width:380px){body #top .header-inner{gap:8px}body #top .brand img{width:86px}body #top .menu-toggle{width:30px}body #top .header-phone.button.small{font-size:13px}body #top .header-phone.button.small .arrow-cell{width:26px;height:26px;flex-basis:26px}}
+
+@media(min-width:1251px) and (max-width:1279px){body #top .nav-primary{gap:28px}}
