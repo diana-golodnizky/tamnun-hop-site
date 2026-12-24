@@ -1,6 +1,7 @@
-:root{color-scheme:light;--ink:#192832;--cyan:#30b4e8;--orange:#f7a14b;--night:#080f16;--gx:clamp(20px,5.4vw,96px);--u:min(1vw,1.78vh);--show:"Noto Sans Hebrew","Noto Sans",sans-serif;--mono:"Noto Sans Hebrew","Noto Sans",sans-serif;--ease:cubic-bezier(.23,1,.32,1);--paper:#fffdfd}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--night)}
+:root{color-scheme:light;--ink:#192832;--cyan:#30b4e8;--night:#080f16;--gx:clamp(20px,5.4vw,96px);--u:min(1vw,1.78vh);--show:"Noto Sans Hebrew","Noto Sans",sans-serif;--mono:"Noto Sans Hebrew","Noto Sans",sans-serif;--ease:cubic-bezier(.23,1,.32,1);--paper:#fffdfd}
+main,main *,#chapters,#chapters *{min-width:0;text-wrap-style:auto}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;background:var(--night)}
 body{margin:0;color:#f7fbff;font:400 18px/1.6 "Noto Sans Hebrew","Noto Sans",Arial,sans-serif;overflow-x:clip}
 #film,#shade,#shade i{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #shade i{opacity:0}
@@ -8,32 +9,38 @@ body{margin:0;color:#f7fbff;font:400 18px/1.6 "Noto Sans Hebrew","Noto Sans",Ari
 #shade .b{background:linear-gradient(0deg,#080f16e0,#080f1600 58%)}
 #shade .t{background:linear-gradient(180deg,#0a2536cc,#0a253600 62%)}
 #shade .c{background:radial-gradient(ellipse 48% 62%,#080f16e0 15%,#080f1600)}
-header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4.4vw,64px)}
-.logo{display:grid}.logo img{grid-area:1/1;width:auto;height:clamp(46px,5vw,64px);transition:opacity .4s}
-.l-light{opacity:0}body.light .l-light{opacity:1}body.light .l-dark{opacity:0}
-.phone{background:var(--orange);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;padding:10px 18px;border-radius:8px}
+/* the site's menu, over the film as over the home page's opening */
+body .site-header{position:fixed;inset:0 0 auto;font:300 17px/1.75 "Noto Sans Hebrew",Arial,sans-serif;color:#192832}
+/* keeps the white menu readable when the picture behind it is bright */
+body:before{content:"";position:fixed;z-index:4;inset:0 0 auto;height:150px;pointer-events:none;background:linear-gradient(180deg,#080f16b8,#080f1670 45%,#080f1600);opacity:0;transition:opacity .4s}
+body.hero-on-stage:before{opacity:1}
 #chapters{position:fixed;z-index:5;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:10px;background:#fffffff0;box-shadow:0 8px 30px #080f1626;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;transition:opacity .4s}
 #chapters a{position:relative;flex:none;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:7px;transition:background .3s}
 #chapters a.on{background:var(--cyan)}
 body.over #chapters{opacity:0;pointer-events:none}
-a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-section{position:relative;height:calc(var(--h)*1vh)}
+main a:focus-visible,#chapters a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+:where(main) section{position:relative;height:calc(var(--h)*1vh)}
 
 /* ---------- type ----------
-   The site's own typeface, one light weight, large and close-set. Lines rise out of a mask, slightly skewed, one after the other.
+   The site's own typeface, one light weight, large and close-set. Its motion is the home page's (words.js).
    Every beat is as big as the screen, so the script can move it together with the camera. */
 .beat{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--paper);pointer-events:none;will-change:transform,opacity}
 .beat.behind{z-index:1}
 #front{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-h1,h2{margin:0;font:400 calc(6.6*var(--u))/.98 var(--show);letter-spacing:-.045em}
-h1,h2.big{font-size:calc(8.5*var(--u));line-height:.96}
+:where(main) h1,:where(main) h2{margin:0;font:400 calc(6.6*var(--u))/.98 var(--show);letter-spacing:-.045em}
+:where(main) h1,:where(main) h2.big{font-size:calc(8.5*var(--u));line-height:.96}
 .l{display:block;overflow:clip;margin-block:-.2em;padding:.2em .06em}
-.l>span{display:block;transform:translateY(105%) skewY(-5deg);opacity:0;transition:transform .5s ease,opacity .4s linear;will-change:transform}
-.on .l>span{transform:none;opacity:1;transition:transform 1.6s var(--ease) calc(.05s + var(--i)*.12s),opacity .9s linear calc(.05s + var(--i)*.12s)}
-.past .l>span{transform:translateY(-105%) skewY(-5deg)}
+.l>span{display:block}
+/* Words, lines and letters rise as on the home page: words.js splits them. */
+.rio-word-mask,.rio-line-mask{overflow:clip;overflow-clip-margin:0;vertical-align:top}
+.rio-word-mask{display:inline-block;padding:.22em .07em;margin:-.22em -.07em}
+.rio-word,.glyph>span{display:inline-block;white-space:nowrap}
+.rio-line{display:block}
+.glyph-word{display:inline-block;white-space:nowrap}
+.glyph{display:inline-block;overflow:clip;padding-block:.2em;margin-block:-.2em}
+.beat:not(.wall) .is-split{background:none!important}
+.beat:not(.wall) .is-split :is(.rio-word,.glyph>span){color:transparent;background:var(--light) var(--gx0,0) var(--gy0,0)/var(--gw,100%) var(--gh,100%);-webkit-background-clip:text;background-clip:text;padding:.12em .06em;margin:-.12em -.06em}
 .beat p{margin:0;font:300 calc(1.55*var(--u))/1.5 var(--show);letter-spacing:-.01em}
-.words i{font-style:normal;opacity:calc(.18 + .82*clamp(0,(var(--w,1)*(var(--n) + 3) - var(--i))/3,1))}
-.fade{opacity:0;transform:translateY(60%);transition:.4s ease;transition-property:transform,opacity}.on .fade{opacity:1;transform:none;transition:1.2s var(--ease) .35s;transition-property:transform,opacity}
 
 .hero{justify-content:flex-end;padding-bottom:calc(84px + .4*var(--u))}
 /* the letters take the light of the scene they stand in */
@@ -41,8 +48,7 @@ h1,h2.big{font-size:calc(8.5*var(--u));line-height:.96}
 .hero{--light:linear-gradient(180deg,#fffaf4 30%,#ffdcb8 88%)}.side{--light:linear-gradient(200deg,#fffdfd 35%,#f3dcc6)}.high{--light:linear-gradient(180deg,#fffdfd 30%,#dbe9f7)}
 .year{--light:linear-gradient(90deg,#f1c7a0,#f4f2ef 42%,#c9e2ec)}.mid{--light:linear-gradient(180deg,#fffdfd 40%,#cfd9de)}.top{--light:linear-gradient(180deg,#fffdfd 30%,#ffe3c6 92%)}.end{--light:linear-gradient(100deg,#e9eef2,#fffdfd 45%,#fff0dc)}
 .hero h1{font-size:calc(9.3*var(--u));white-space:nowrap}
-.hero .l>span{transform:translateY(50%) scaleX(1.1);transition:transform 1.2s var(--ease) calc(var(--i)*.2s),opacity 1.2s linear calc(var(--i)*.2s)}
-.hero.on .l>span{transform:none}.hero .l{overflow:visible}
+.hero .l{overflow:visible}
 .corner{position:fixed;z-index:3;right:var(--gx);bottom:32px;margin:0;color:var(--paper);font:400 14px/1 var(--mono);letter-spacing:0;transition:opacity .4s}
 .side{align-items:flex-start;justify-content:center;text-align:right;padding:0 calc(50vw - 45.5*var(--u)) 6vh}
 .side h2{font-size:calc(8*var(--u))}.side p{width:calc(26*var(--u));margin-top:calc(2.2*var(--u))}
@@ -74,7 +80,7 @@ dd small{font-size:44px;letter-spacing:0}
 @keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
 
 .end{justify-content:flex-end;padding-bottom:calc(5.5*var(--u))}.end h2{margin-bottom:calc(2.6*var(--u))}
-.end .acts{opacity:0;transform:translateY(60%);transition:1s var(--ease) .45s;transition-property:transform,opacity;pointer-events:none}.end.on .acts{opacity:1;transform:none;pointer-events:auto}
+.end .acts{pointer-events:none}.end.on .acts{pointer-events:auto}
 #next{height:calc(var(--h)*1vh)}
 .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
 .btn{display:inline-flex;align-items:center;gap:18px;min-height:52px;padding:6px 18px 6px 6px;border-radius:8px;background:var(--cyan);color:var(--ink);font-size:16px;font-weight:700;text-decoration:none}
@@ -97,6 +103,5 @@ dd small{font-size:44px;letter-spacing:0}
  dl{margin-top:16px;width:100%}dl div{padding:8px 0 10px;align-items:center}dt{font-size:15px}dd{font-size:15vw}dd small{font-size:5vw}
  .end.beat{padding-bottom:24px}.end h2{margin-bottom:22px}.end h2.big{font-size:12vw}
  #chapters{bottom:14px;left:12px;transform:none;right:12px;max-width:none}
- .phone{font-size:15px;padding:8px 13px}
 }
-@media(prefers-reduced-motion:reduce){.hint span{animation:none}.beat *,.beat .l>span{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.hint span{animation:none}.beat *{transition:none!important}}
