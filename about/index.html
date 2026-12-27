@@ -34,7 +34,7 @@
 @import url("../social-interactions.css?v=cadd293a") layer(site);
 @import url("../interaction-refinements.css?v=8c7cb153") layer(site);
 </style>
-<link rel="stylesheet" href="story.css?v=1539236b">
+<link rel="stylesheet" href="story.css?v=575a332b">
   <link rel="stylesheet" href="../link-hover.css?v=6dfb332b">
 </head>
 <body class="hero-on-stage">
@@ -77,13 +77,12 @@
  <feComposite in="SourceGraphic" in2="ob" operator="out" result="in"/><feFlood flood-color="#1d1712" flood-opacity=".78"/><feComposite in2="in" operator="in" result="dark"/>
  <feOffset in="SourceGraphic" dx="-2" dy="2.4" result="h"/><feGaussianBlur in="h" stdDeviation=".5" result="hb"/><feComposite in="hb" in2="SourceGraphic" operator="out" result="hl"/><feFlood flood-color="#fffaf0" flood-opacity=".8"/><feComposite in2="hl" operator="in" result="lit"/>
  <feMerge><feMergeNode in="lit"/><feMergeNode in="fill"/><feMergeNode in="dark"/></feMerge></filter>
-<!-- the plaster wall stands in shade: a deeper groove, a fainter lit edge -->
-<filter id="carve-shade" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
- <feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .8 0" result="fill"/>
- <feOffset in="SourceGraphic" dx="-5" dy="6" result="o"/><feGaussianBlur in="o" stdDeviation="2.2" result="ob"/>
- <feComposite in="SourceGraphic" in2="ob" operator="out" result="in"/><feFlood flood-color="#1d1712" flood-opacity=".78"/><feComposite in2="in" operator="in" result="dark"/>
- <feOffset in="SourceGraphic" dx="-2" dy="2.4" result="h"/><feGaussianBlur in="h" stdDeviation=".5" result="hb"/><feComposite in="hb" in2="SourceGraphic" operator="out" result="hl"/><feFlood flood-color="#fff6ea" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="lit"/>
- <feMerge><feMergeNode in="lit"/><feMergeNode in="fill"/><feMergeNode in="dark"/></feMerge></filter></defs></svg>
+<!-- letters of dark metal standing out from the plaster wall: a lit edge, their thickness, and a soft shadow on the wall -->
+<filter id="raised" x="-12%" y="-20%" width="124%" height="150%" color-interpolation-filters="sRGB">
+ <feOffset in="SourceAlpha" dx="-16" dy="18" result="s"/><feGaussianBlur in="s" stdDeviation="9" result="sb"/><feFlood flood-color="#2a1c10" flood-opacity=".5"/><feComposite in2="sb" operator="in" result="shadow"/>
+ <feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="m"/><feOffset in="m" dx="-3.4" dy="3.4" result="t"/><feFlood flood-color="#120e0b"/><feComposite in2="t" operator="in" result="side"/>
+ <feOffset in="SourceAlpha" dx="-1.8" dy="1.8" result="i"/><feComposite in="SourceAlpha" in2="i" operator="out" result="e"/><feFlood flood-color="#c9a884" flood-opacity=".85"/><feComposite in2="e" operator="in" result="edge"/>
+ <feMerge><feMergeNode in="shadow"/><feMergeNode in="side"/><feMergeNode in="SourceGraphic"/><feMergeNode in="edge"/></feMerge></filter></defs></svg>
 <main>
 <section id="air" style="--h:430">
   <div class="beat mid intro" data-r="-1,0"><h2 data-live aria-label="רוצים להכיר אותנו?"><span class="l"><span style="--i:0">רוצים להכיר אותנו?</span></span></h2><p>גללו לאט, ונספר לכם איך הגענו עד לכאן</p><p class="acts"><button class="go" type="button" aria-label="גללו למטה"><span aria-hidden="true"><svg viewBox="12 12 24 24"><path d="M18 24.5L24 30.5L30 24.5M24 30.5V17.5"/></svg></span></button></p></div>
@@ -110,7 +109,7 @@
     <div class="logo-strip"><div class="partner-grid"><div class="partner-box"><img src="logo-ashtrom.webp" width="450" height="450" alt="אשטרום"></div><div class="partner-box"><img src="logo-dimri.webp" width="450" height="450" alt="י. ח. דמרי"></div><div class="partner-box"><img src="logo-prashkovsky.webp" width="450" height="450" alt="פרשקובסקי"></div><div class="partner-box"><img src="logo-stern.webp" width="450" height="450" alt="קבוצת שטרן"></div><div class="partner-box"><img src="logo-zemach.webp" width="450" height="450" alt="צמח המרמן"></div><div class="partner-box"><img src="logo-magen.webp" width="450" height="450" alt="מגן"></div></div></div></div>
 </section>
 <section id="service" style="--h:420">
-  <div class="beat wall plaster" data-wall="H" data-r=".42,.88"><h2 data-live aria-label="גם אחרי ההתקנה"><span class="l"><span style="--i:0">גם אחרי</span></span><span class="l"><span style="--i:1">ההתקנה</span></span></h2><p>מערך השירות של החברה זמין למתן מענה, ומעניק אחריות מלאה בכל שלב, גם לאחר ההתקנה</p></div>
+  <div class="beat wall plaster" data-wall="H" data-r=".47,.9"><h2 data-live aria-label="גם אחרי ההתקנה"><span class="l"><span style="--i:0">גם אחרי</span></span><span class="l"><span style="--i:1">ההתקנה</span></span></h2><p>מערך השירות של החברה זמין למתן מענה, ומעניק אחריות מלאה בכל שלב, גם לאחר ההתקנה</p></div>
 </section>
 <section id="next" style="--h:330">
   <div class="beat end" data-r=".38,2"><h2 data-live class="big" aria-label="עכשיו תורו של הפרויקט שלכם"><span class="l"><span style="--i:0">עכשיו תורו</span></span><span class="l"><span style="--i:1">של הפרויקט שלכם</span></span></h2><p class="acts"><a class="btn" href="../index.html#contact">צור קשר<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn line" href="../index.html#solutions">לכל המוצרים</a></p></div>
@@ -120,7 +119,7 @@
 <script src="../vendor/gsap.min.js?v=b2cff385" defer></script>
 <script src="../vendor/ScrollTrigger.min.js?v=c07f2876" defer></script>
 <script src="../vendor/SplitText.min.js?v=ac0878d9" defer></script>
-<script src="story.js?v=93d6256e"></script>
+<script src="story.js?v=be90b3ac"></script>
 <script type="module" src="../landing-components.js?v=c2071e4e"></script>
 <script type="module" src="words.js?v=a75c5c8c"></script>
 <script type="module" src="../app.js?v=ba4b83d0"></script>

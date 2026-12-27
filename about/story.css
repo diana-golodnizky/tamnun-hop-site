@@ -94,8 +94,8 @@ dl{margin:62px 0 0;width:640px;display:grid;grid-template-columns:1fr 1fr;column
 dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start;padding-top:22px}dl div:before,dl div:after{height:2px}dl div:nth-child(2){--i:3}
 dd{margin:0;font:400 116px/1.1 var(--show);letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}dd small{font-size:42px;letter-spacing:0}
 dt{font:300 25px/1.35 var(--show);letter-spacing:-.01em;margin-top:10px;max-width:11.5em}
-.plaster:not(.flat){mix-blend-mode:normal;color:#2a2622}.plaster:not(.flat) .l{font-weight:500;color:#3a342e;filter:url(#carve-shade)}.plaster:not(.flat) p{text-shadow:-1px 1px 0 #fff6ea59}
-.plaster h2{font-size:156px;line-height:.98}.plaster p{font-size:34px;line-height:1.32;margin-top:40px;width:540px}
+.plaster:not(.flat){mix-blend-mode:normal;width:540px;height:403px;color:#2b2520}.plaster:not(.flat) .l{font-weight:500;color:#2d2622;filter:url(#raised)}.plaster:not(.flat) p{font-weight:500;text-shadow:-1px 1px 0 #fff6ea70}
+.plaster:not(.flat) h2{font-size:162px;line-height:.86;white-space:nowrap}.plaster:not(.flat) p{font-size:26.5px;line-height:1.28;margin-top:20px;width:520px;text-wrap:balance}
 
 /* stays in every scene for as long as there is more to scroll; at the opening the message in the middle says it instead */
 .hint{position:fixed;z-index:5;bottom:22px;left:max(24px,2.7vw);display:flex;align-items:center;gap:16px;transition:opacity .4s,visibility .4s,bottom .4s var(--ease)}
