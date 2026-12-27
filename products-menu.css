@@ -39,18 +39,10 @@ body #top #mega-products{--e:cubic-bezier(.22,.8,.24,1);--pad:var(--landing-edge
 
  #top #mega-products .pm-stage{position:absolute;inset:24px calc(var(--pad) + var(--list) + var(--models) + var(--gap) + 24px) 24px var(--pad);overflow:hidden;border-radius:8px;background:#dbe4e9}
  #top #mega-products .pm-stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
- /* swap: dissolve, one photo melts into the next while it settles */
- #top #mega-products[data-swap=dissolve] .pm-stage img{opacity:0;scale:1.06}
- #top #mega-products[data-swap=dissolve] .pm-stage img:is(.on,.was){opacity:1;scale:1}
- #top #mega-products[data-swap=dissolve] .pm-stage img.on{transition:opacity .6s ease-in-out,scale 1.4s var(--e)}
- /* swap: roll, one strip of photos moving with the list, up or down */
- #top #mega-products[data-swap=roll] .pm-stage img{translate:0 calc(100%*var(--dir));transition:none}
- #top #mega-products[data-swap=roll] .pm-stage img.on{translate:0 0;transition:translate .7s cubic-bezier(.65,0,.2,1)}
- #top #mega-products[data-swap=roll] .pm-stage img.was{translate:0 calc(-100%*var(--dir));transition:translate .7s cubic-bezier(.65,0,.2,1)}
- /* swap: curtain, the new photo is uncovered from the list's side while the old one drifts away */
- #top #mega-products[data-swap=curtain] .pm-stage img{clip-path:inset(0 0 0 100%);translate:7% 0}
- #top #mega-products[data-swap=curtain] .pm-stage img.on{clip-path:inset(0);translate:0 0;transition:clip-path .8s cubic-bezier(.65,0,.2,1),translate .8s cubic-bezier(.65,0,.2,1)}
- #top #mega-products[data-swap=curtain] .pm-stage img.was{clip-path:inset(0);translate:-7% 0;transition:translate .8s cubic-bezier(.65,0,.2,1)}
+ /* one photo melts into the next while it settles */
+ #top #mega-products .pm-stage img{opacity:0;scale:1.06}
+ #top #mega-products .pm-stage img:is(.on,.was){opacity:1;scale:1}
+ #top #mega-products .pm-stage img.on{transition:opacity .6s ease-in-out,scale 1.4s var(--e)}
  #top #mega-products .pm-all{position:absolute;bottom:40px;left:calc(var(--pad) + 16px);display:inline-flex;align-items:center;gap:18px;min-height:52px;padding:6px 18px 6px 6px;border-radius:8px;background:#30b4e8;color:#192832;font-size:16px;font-weight:700;line-height:1.3;transition:background .2s}
  #top #mega-products .pm-all:is(:hover,:focus-visible){background:#68cbef;color:#192832}
  #top #mega-products .pm-all svg{width:24px;height:24px;stroke-width:1.8}

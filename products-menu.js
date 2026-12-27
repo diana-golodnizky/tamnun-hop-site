@@ -1,21 +1,17 @@
 // Products menu. Opening and closing the panel itself stays in app.js.
 const panel = document.querySelector('#mega-products');
 if (panel) {
-  panel.dataset.swap ||= 'dissolve';
   const wide = matchMedia('(min-width: 1101px)');
   const stage = panel.querySelector('.pm-stage');
   const all = panel.querySelector('.pm-all');
   const items = [...panel.querySelectorAll('.pm-item')];
-  const order = [...panel.querySelectorAll('.pm-list [data-photo]')].map(node => node.dataset.photo);
-  let shown = '', last = 0, timer = 0;
+  let shown = '', timer = 0;
 
   // Each photo fades in over the last one, inside one fixed frame.
   const photo = (src, position) => {
     if (!wide.matches || !src || src === shown) return;
     const first = !shown;
     shown = src;
-    const at = order.indexOf(src), dir = at < last ? -1 : 1;
-    last = at;
     const image = new Image();
     image.alt = '';
     image.src = src;
@@ -23,7 +19,6 @@ if (panel) {
     image.decode().catch(() => {}).then(() => {
       if (shown !== src) return;
       const old = [...stage.children];
-      stage.style.setProperty('--dir', dir);
       stage.append(image);
       if (first) image.style.transition = 'none';
       image.getBoundingClientRect();
