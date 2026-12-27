@@ -1,5 +1,5 @@
 // Landing-page reference: stationary labels and a 450ms icon exit/re-entry.
-const actionSelector='button,a.button,a.text-link,.sticky-contact>a,.back-top,a:has(svg.brand-social-icon),.contact-direct-links>a,[data-boa]';
+const actionSelector='button,a.button,a.text-link,.sticky-contact>a,.back-top,a:has(svg.brand-social-icon),[data-boa]';
 function sizeWindow(window){
  const svg=window.querySelector('svg:not(.boa-icon-copy)');if(!svg)return;
  const style=getComputedStyle(svg);
@@ -9,7 +9,6 @@ function sizeWindow(window){
 function enhanceAction(action){
  if(action.classList.contains('architecture-pin'))return;
  if(action.querySelector('svg.brand-social-icon'))action.classList.add('social-action');
- if(action.matches('.contact-direct-links>a'))action.classList.add('contact-action');
  action.classList.add('boa-action');
  for(const svg of action.querySelectorAll('svg')){
   if(svg.closest('.boa-icon-window,.pg-empty'))continue;
