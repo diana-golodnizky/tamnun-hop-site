@@ -5,8 +5,8 @@ export const business = {
   address: 'הבנאי 23, חולון', hours: 'לבירור שעות פעילות המפעל',
   facebook: 'https://www.facebook.com/tamnonhop/',
   instagram: 'https://www.instagram.com/your_profile/', // Placeholder approved by user.
-  privacy: 'https://www.tamnun-hop.co.il/privecy-policy',
-  accessibility: 'https://www.tamnun-hop.co.il/accessibility-statement',
+  privacy: '',
+  accessibility: '',
 };
 export const models = {
   adir: {

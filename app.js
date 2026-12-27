@@ -44,7 +44,7 @@ triggers.forEach(trigger=>trigger.addEventListener('click',event=>{const wasOpen
 menu.addEventListener('click',()=>{if(nav.classList.contains('open')){closeMenu();return}nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','סגירת תפריט');syncBackdrop()});
 document.querySelectorAll('.mega-back').forEach(button=>button.addEventListener('click',()=>closePanel(true)));
 backdrop.addEventListener('click',()=>closeMenu());
-header.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+header.addEventListener('click',e=>{if(e.target.closest('a[href]'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(activeTrigger)closePanel(true);else if(nav.classList.contains('open'))closeMenu(true)});
 header.addEventListener('focusout',e=>{if(!mobile.matches&&e.relatedTarget&&!header.contains(e.relatedTarget))closeMenu()});
 mobile.addEventListener('change',()=>closeMenu());

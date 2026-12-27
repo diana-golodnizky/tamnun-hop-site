@@ -39,7 +39,7 @@ document.querySelectorAll('.mega-panel.pm').forEach(panel => {
     panel.style.setProperty('--at', items.indexOf(item));
     const cat = item.querySelector('.pm-cat');
     if (all) {
-      all.href = cat.getAttribute('href');
+      if (cat.hasAttribute('href')) all.href = cat.getAttribute('href'); else all.removeAttribute('href');
       all.firstElementChild.textContent = item.dataset.all;
     }
     photo(item.dataset.photo, item.dataset.position);

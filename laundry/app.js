@@ -1,11 +1,11 @@
-import {business,models} from './config.js?v=61';
+import {business,models} from './config.js?v=62';
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const icon=(name)=>`<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 $$('[data-phone]').forEach(a=>a.href=business.phoneHref);
 $$('[data-whatsapp]').forEach(a=>a.href=business.whatsapp);
-$$('[data-privacy]').forEach(a=>a.href=business.privacy);
-$$('[data-accessibility]').forEach(a=>a.href=business.accessibility);
+$$('[data-privacy]').forEach(a=>{if(business.privacy)a.href=business.privacy});
+$$('[data-accessibility]').forEach(a=>{if(business.accessibility)a.href=business.accessibility});
 const socials=[['facebook','פייסבוק'],['instagram','אינסטגרם'],['tiktok','טיקטוק'],['youtube','YouTube']];
 function socialHtml(labels=false){return socials.map(([key,label])=>{const temporary=key==='instagram'||key==='tiktok';return `<a href="${business[key]}" target="_blank" rel="noopener" aria-label="${label}${temporary?' (קישור זמני)':''}" ${temporary?'title="קישור דמה — יוחלף בקישור הרשמי"':''}>${icon(key)}${labels?`<span>${label}</span>`:''}</a>`;}).join('');}
 $$('[data-social]').forEach(el=>el.innerHTML=socialHtml(el.dataset.social==='labels'));

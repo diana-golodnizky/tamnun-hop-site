@@ -73,7 +73,7 @@ async function mountArchitecture(){
  }
  // Explicit activation navigates immediately; hover and focus only preview the product.
  function openCategory(index){
-   if(!items[index])return;
+   if(!items[index]?.href)return; // a category without a page only previews
    cancelClose();cancelHover();
    window.location.assign(items[index].href);
  }
@@ -108,7 +108,7 @@ async function mountArchitecture(){
    stage.classList.remove('is-complete');
    title.textContent=item.title;
    description.textContent=item.description;copy.textContent=item.details;
-   setActionLabel(link,item.cta);link.href=item.href;
+   setActionLabel(link,item.cta);if(item.href)link.href=item.href;else link.removeAttribute('href');
    controls.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.category)===index)));
    outlines.forEach(outline=>outline.classList.toggle('is-active',Number(outline.dataset.outline)===index));
    live.textContent=item.title+' — '+item.description;

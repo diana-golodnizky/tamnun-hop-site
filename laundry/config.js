@@ -7,8 +7,8 @@ export const business = {
   instagram: 'https://www.instagram.com/your_profile/', // Placeholder approved by user.
   tiktok: 'https://www.tiktok.com/@your_profile', // Placeholder approved by user.
   youtube: 'https://www.youtube.com/watch?v=14DFpLQNoEQ',
-  privacy: 'https://www.tamnun-hop.co.il/privecy-policy',
-  accessibility: 'https://www.tamnun-hop.co.il/accessibility-statement',
+  privacy: '',
+  accessibility: '',
 };
 export const models = {
   adir: {
