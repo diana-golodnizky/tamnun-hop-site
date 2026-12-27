@@ -7,13 +7,13 @@ const narrow=()=>innerWidth<=760||innerWidth/innerHeight<=1;
 const secs=$$('main>section'), nav=$$('#chapters a'), steps=$$('.steps li'), shades=$$('#shade i');
 const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind')}));
 
-// Clip K goes in through the helicopter's window, where 1987 stands in the reflection.
+// Clip L goes in through the helicopter's window. 1987 stands in the glass from the start of the approach (drawn into the footage, tracked to the window).
 // Clip J joins F to G: the opening profiles of F with the hall of G behind them, so the hall only ever moves forward.
 // F is used up to where J starts and G from where J ends ("cut" in film.json: pictures left out at the start of a clip).
 // [chapter, place in chapter 0-1, clip, second in clip]. Two stops on the same second hold the picture while people read.
 const STOPS=[
  [0,0,'A',0],[0,.14,'A',.35],[0,.52,'A',5],[0,.82,'A',5],
- [1,.0,'K',1.7],[1,.46,'K',5.6],[1,.8,'K',6],
+ [1,.0,'L',1.7],[1,.46,'L',5.6],[1,.8,'L',6],
  [2,0,'C',1.7],[2,.46,'C',6.6],[2,.82,'C',7],
  [3,0,'D',2.6],[3,.32,'D',6],[3,.44,'E',.7],[3,.8,'E',4.9],[3,.9,'E',5],
  [4,0,'F',2.8],[4,.22,'J',1.08],[4,.46,'G',1.6],[4,.86,'G',4.3],
@@ -203,7 +203,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);if(beats[0].v>.004)soften(beats[0].v);front(pic,seen);close(pic,beats.find(b=>b.wall==='E').v);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
 (async()=>{
-  const all=await(await fetch('film.json?v=3')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
+  const all=await(await fetch('film.json?v=4')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
   clips=list.map(c=>{const o={...c,name:c.file[2],n:c.at.length,from,desc:Uint8Array.from(atob(c.head),x=>x.charCodeAt(0)),img:new Image()};from+=o.n;return o});
   build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster;total=from;
   first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster});
