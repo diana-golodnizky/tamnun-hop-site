@@ -356,3 +356,12 @@ body #main #solutions .architecture-detail-actions{margin-top:24px}
  body #main #solutions .architecture-detail-description{margin-bottom:18px;padding-bottom:16px}
 }
 
+
+/* Phones: the scene fills the screen between the header and the contact bar.
+   The building is as large as it can be with every marker still inside the frame, and its own sky continues above it. */
+@media(max-width:700px){
+ .architecture-viewport{--scene-height:max(62.5vw,min(calc(100svh - 136px),150vw));--building-height:min(var(--scene-height),calc((100vw - 48px)/.828))}
+ .architecture-world{width:auto;height:var(--building-height);top:auto;bottom:0;right:auto;left:calc(50vw - var(--building-height)*1.4367)}
+ .architecture-world:before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:150vw;pointer-events:none;background:linear-gradient(0deg,transparent,#0b2239b3 70%),linear-gradient(90deg,#30567c 0%,#2d567d 8.333%,#2c5984 16.67%,#2e5c88 25%,#285b8b 33.33%,#27598a 41.67%,#25598b 50%,#225788 58.33%,#225485 66.67%,#1e4e7f 75%,#184875 83.33%,#14416b 91.67%,#1a426a 100%)}
+ .architecture-pin[data-category="2"]{left:77.1%}
+}
