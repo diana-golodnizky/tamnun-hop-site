@@ -70,7 +70,7 @@ async function loadAll(){let left=clips.slice();
 
 // ---------- drawing ----------
 let W=0,H=0,D=1;
-function size(){D=Math.min(devicePixelRatio||1,narrow()?2:1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);shown=-1}
+function size(){D=Math.min(devicePixelRatio||1,narrow()?2:1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);shown=-1;for(const b of beats)if(b.wall)b.e.classList.toggle('flat',narrow())}
 addEventListener('resize',size);size();
 // on phones the picture fills the top 64%; this says which part of the wide frame to centre there, per chapter
 const FOCUS=[.42,.5,.4,.38,.5,.42,.36,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
@@ -99,8 +99,10 @@ function paint(p,ch,push){
       // no further sideways than the picture reaches, so that the move ends softly in every window
       side=c=>Math.max(c[2],-(w*Math.max(cw/w,chh/h)*c[1]/cw-1)/2),
       // where words are laid on a wall, the frame moves over just enough for them to stay inside it
-      onWall=Math.max(span(ch,3.06,3.34)*(1-span(ch,3.92,4)),span(ch,6.1,6.42)*(1-span(ch,6.92,7))),room=Math.min(0,cw*.965-(cw/2+(1822-960)*over*w/1920)),
-      right=onWall*onWall*(3-2*onWall)*room+mix(side(a),side(b),e)*cw,down=mix(a[3],b[3],e)*chh;
+      onStone=span(ch,3.06,3.34)*(1-span(ch,3.92,4)),onWall=Math.max(onStone,span(ch,6.1,6.42)*(1-span(ch,6.92,7))),room=Math.min(0,cw*.965-(cw/2+(1822-960)*over*w/1920)),
+      right=onWall*onWall*(3-2*onWall)*room+mix(side(a),side(b),e)*cw,
+      // the carved heading sits high on the wall: in low, wide windows the picture keeps its top, clear of the menu
+      down=mix(a[3],b[3],e)*chh+onStone*onStone*(3-2*onStone)*Math.max(0,h*over-chh)/2;
     // normally the picture covers the window; standing back it fits inside. Between the two it moves in one straight glide
     const fit=Math.min(cw/w,chh/h)*(BACKUP.zoom+push*.5);
     const at=(size,full,shift,more)=>{const m=(size-full*over)/2;return mix(clamp(m+shift,2*m,0),(size-full*fit)/2+shift+more,back)},s=mix(over,fit,back);
@@ -130,11 +132,12 @@ function front(p,f){const need=rect&&matData&&beats.some(b=>b.behind&&b.v>.01),m
   const sh=(o,c,x0,y0,x1,y1)=>{if(o<.01)return;const a=fg.createLinearGradient(x0,y0,x1,y1);a.addColorStop(0,c+Math.round(o*255*(c==='#0a2536'?.8:c0)).toString(16).padStart(2,'0'));a.addColorStop(1,c+'00');fg.fillStyle=a;fg.fillRect(0,0,w,h)};
   let c0=.702;sh(+shades[0].style.opacity,'#080f16',w,0,w*.48,0);c0=.878;sh(+shades[1].style.opacity,'#080f16',0,h,0,h*.42);sh(+shades[2].style.opacity,'#0a2536',0,0,0,h*.62)}
 // 2. walls: a flat sheet of type is laid on the stone and on the plaster, and moves with them. Corners in film pixels (1920 x 1080).
-const SW=720,SH=850,QUAD={E:[[1140,212],[1800,155],[1800,1000],[1140,890]],H:[[1262,300],[1812,196],[1812,960],[1262,834]]};
+// The stone sheet follows the joints: its corners are where they meet.
+const SHEET={E:[400,800],H:[720,850]},QUAD={E:[[1405,153],[1843,110],[1843,996],[1405,929]],H:[[1262,300],[1812,196],[1812,960],[1262,834]]};
 const TRACK=[[99,0.875,118.2394,100.8765],[104,0.8956,99.1042,84.5907],[109,0.916,79.1936,69.6347],[114,0.9343,61.851,54.8798],[119,0.9518,46.2234,39.1582],[124,0.9677,31.1174,26.0605],[129,0.9718,27.3052,22.9814],[134,0.9886,11.1751,9.0226],[139,1.0,0.0,-0.0],[144,1.0118,-11.7388,-9.3743],[149,1.0347,-33.8429,-17.7566],[154,1.0565,-52.3484,-26.8247],[159,1.0902,-85.4215,-34.8449],[164,1.1195,-115.0177,-36.2685],[169,1.1599,-153.2511,-43.4002],[174,1.1984,-192.2104,-45.8234]];
 function moved(f){let i=0;while(i<TRACK.length-2&&f>TRACK[i+1][0])i++;const a=TRACK[i],b=TRACK[i+1],k=(f-a[0])/(b[0]-a[0]);return[1,2,3].map(j=>mix(a[j],b[j],k))}
 function lay(b,f){const flat=!rect;b.e.classList.toggle('flat',flat);if(flat){b.e.style.transform='';return}
-  const t=b.wall==='H'?moved(f-clips.find(c=>c.name==='H').from):[1,0,0],k=rect.w/1920/D,[p0,p1,p2,p3]=QUAD[b.wall].map(([x,y])=>[(x*t[0]+t[1])*k+rect.x/D,(y*t[0]+t[2])*k+rect.y/D]);
+  const t=b.wall==='H'?moved(f-clips.find(c=>c.name==='H').from):[1,0,0],k=rect.w/1920/D,[SW,SH]=SHEET[b.wall],[p0,p1,p2,p3]=QUAD[b.wall].map(([x,y])=>[(x*t[0]+t[1])*k+rect.x/D,(y*t[0]+t[2])*k+rect.y/D]);
   // unit square -> quad
   const dx1=p1[0]-p2[0],dx2=p3[0]-p2[0],dx3=p0[0]-p1[0]+p2[0]-p3[0],dy1=p1[1]-p2[1],dy2=p3[1]-p2[1],dy3=p0[1]-p1[1]+p2[1]-p3[1],q=dx1*dy2-dx2*dy1,G=(dx3*dy2-dx2*dy3)/q,Hh=(dx1*dy3-dx3*dy1)/q;
   const m=[p1[0]-p0[0]+G*p1[0],p1[1]-p0[1]+G*p1[1],0,G,p3[0]-p0[0]+Hh*p3[0],p3[1]-p0[1]+Hh*p3[1],0,Hh,0,0,1,0,p0[0],p0[1],0,1];

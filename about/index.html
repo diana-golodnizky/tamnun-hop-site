@@ -34,7 +34,7 @@
 @import url("../social-interactions.css?v=cadd293a") layer(site);
 @import url("../interaction-refinements.css?v=8c7cb153") layer(site);
 </style>
-<link rel="stylesheet" href="story.css?v=64092d6d">
+<link rel="stylesheet" href="story.css?v=39c69c47">
   <link rel="stylesheet" href="../link-hover.css?v=6dfb332b">
 </head>
 <body class="hero-on-stage">
@@ -70,6 +70,13 @@
 </nav>
 <div class="hint"><button class="go" type="button" aria-label="גללו למטה"><em>גללו למטה</em><span aria-hidden="true"><svg viewBox="12 12 24 24"><path d="M18 24.5L24 30.5L30 24.5M24 30.5V17.5"/></svg></span></button></div>
 
+<!-- letters carved in the stone wall: the sun stands at the upper right, as in the film -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="carve" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+ <feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .62 0" result="fill"/>
+ <feOffset in="SourceGraphic" dx="-5" dy="6" result="o"/><feGaussianBlur in="o" stdDeviation="2.2" result="ob"/>
+ <feComposite in="SourceGraphic" in2="ob" operator="out" result="in"/><feFlood flood-color="#1d1712" flood-opacity=".78"/><feComposite in2="in" operator="in" result="dark"/>
+ <feOffset in="SourceGraphic" dx="-2" dy="2.4" result="h"/><feGaussianBlur in="h" stdDeviation=".5" result="hb"/><feComposite in="hb" in2="SourceGraphic" operator="out" result="hl"/><feFlood flood-color="#fffaf0" flood-opacity=".8"/><feComposite in2="hl" operator="in" result="lit"/>
+ <feMerge><feMergeNode in="lit"/><feMergeNode in="fill"/><feMergeNode in="dark"/></feMerge></filter></defs></svg>
 <main>
 <section id="air" style="--h:430">
   <div class="beat mid intro" data-r="-1,0"><h2 data-live aria-label="רוצים להכיר אותנו?"><span class="l"><span style="--i:0">רוצים להכיר אותנו?</span></span></h2><p>גללו לאט, ונספר לכם איך הגענו עד לכאן</p><p class="acts"><button class="go" type="button" aria-label="גללו למטה"><span aria-hidden="true"><svg viewBox="12 12 24 24"><path d="M18 24.5L24 30.5L30 24.5M24 30.5V17.5"/></svg></span></button></p></div>
@@ -84,8 +91,8 @@
   <div class="beat side high" data-r=".44,.86"><h2 data-live aria-label="שותף לכתיבת התקן"><span class="l"><span style="--i:0">שותף</span></span><span class="l"><span style="--i:1">לכתיבת התקן</span></span></h2><p>בני ירון השתתף בוועדת המומחים של מכון התקנים, שכתבה את התקן למסתורי הכביסה.</p></div>
 </section>
 <section id="patents" style="--h:480">
-  <div class="beat wall stone" data-wall="E" data-r=".34,.9"><h2 data-live aria-label="פטנטים רשומים"><span class="l"><span style="--i:0">פטנטים רשומים</span></span></h2><p>לחברה מספר פטנטים רשומים בתחום מתקני הכביסה.</p>
-    <dl><div><dt>דגם אדיר ננעל ב-4 זוויות</dt><dd><bdi id="deg">0°</bdi></dd></div><div><dt>אורך המוט הטלסקופי בפתיחה מלאה</dt><dd><bdi>2.70</bdi> <small>מ׳</small></dd></div></dl></div>
+  <div class="beat wall stone" data-wall="E" data-r=".34,.9"><h2 data-live aria-label="פטנטים רשומים"><span class="l"><span style="--i:0">פטנטים</span></span> <span class="l"><span style="--i:1">רשומים</span></span></h2><p><span class="row"><span class="stop">לחברה מספר</span> פטנטים רשומים</span> <span class="row"><span class="stop">בתחום מתקני</span> הכביסה.</span></p>
+    <dl><div><dt>דגם אדיר ננעל<br> ב-4 זוויות</dt><dd><bdi id="deg">0°</bdi></dd></div><div><dt>אורך המוט הטלסקופי<br> בפתיחה מלאה</dt><dd><bdi>2.70</bdi> <small>מ׳</small></dd></div></dl></div>
 </section>
 <section id="making" style="--h:560">
   <div class="beat mid" data-r=".22,.42"><h2 data-live class="big" aria-label="אלפי מטרים בחודש"><span class="l"><span style="--i:0">אלפי מטרים</span></span><span class="l"><span style="--i:1">בחודש</span></span></h2><p>זו יכולת הייצור של החברה</p></div>
@@ -106,7 +113,7 @@
 <script src="../vendor/gsap.min.js?v=b2cff385" defer></script>
 <script src="../vendor/ScrollTrigger.min.js?v=c07f2876" defer></script>
 <script src="../vendor/SplitText.min.js?v=ac0878d9" defer></script>
-<script src="story.js?v=88de7592"></script>
+<script src="story.js?v=ab75eb82"></script>
 <script type="module" src="../landing-components.js?v=c2071e4e"></script>
 <script type="module" src="words.js?v=a75c5c8c"></script>
 <script type="module" src="../app.js?v=ba4b83d0"></script>
