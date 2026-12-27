@@ -1,12 +1,12 @@
 // Cards that pile up on scroll: the home page's process section, and [data-stack] on inner pages.
 const section=document.querySelector('#engineering,[data-stack]');
 if(section){
- const cards=[...section.querySelectorAll('.commitment-card,.pg-step')];
+ const cards=[...section.querySelectorAll('.commitment-card,.pg-step,.pg-rows li')];
  const desktop=matchMedia('(min-width:901px) and (min-height:601px)');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let frame=0,near=true;
  // inner pages keep the heading in place too: the cards stop right under it
- const head=section.querySelector('.pg-stack-head');
+ const head=section.querySelector('.pg-stack-head,.pg-rows-side');
  if(head)new ResizeObserver(()=>{section.style.setProperty('--stack-head',`${head.offsetHeight}px`);schedule()}).observe(head);
  function update(){
   frame=0;
