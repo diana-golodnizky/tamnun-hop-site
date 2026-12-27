@@ -34,7 +34,7 @@ const triggers=[...document.querySelectorAll('.nav-trigger')],panels=[...documen
 document.querySelector('[data-open-products]')?.addEventListener('click',()=>{
  const productsTrigger=document.querySelector('[aria-controls="mega-products"].nav-trigger');
  if(productsTrigger.getAttribute('aria-expanded')!=='true')productsTrigger.click();
- document.querySelector('#mega-products .official-group-title').focus({preventScroll:true});
+ document.querySelector('#mega-products .pm-cat').focus({preventScroll:true});
 });
 let activeTrigger=null;
 function syncBackdrop(){const open=!!activeTrigger||nav.classList.contains('open');backdrop.hidden=!open;document.body.classList.toggle('navigation-open',open);document.body.classList.toggle('mobile-navigation-open',mobile.matches&&open)}
