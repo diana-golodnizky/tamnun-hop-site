@@ -260,6 +260,21 @@ body .pg .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:
 .pg-adv .pg-row p{width:500px;margin-right:auto;font-size:18px;text-align:left}
 @media(min-width:1181px){.pg-adv .pg-row h3{flex:none;white-space:nowrap}.pg-adv .pg-row p{flex:0 1 500px;width:auto}}
 @media(hover:hover){.pg-row:hover{background:#ffffff17!important;border-color:#30b4e8cc!important}}
+/* The same pile for the glass rows: the heading stays beside them. A covered card is solid, so the text under it does not show through. */
+@media(min-width:1001px) and (min-height:661px) and (prefers-reduced-motion:no-preference){
+ .pg-rows[data-stack]{--row-h:104px}
+ .pg-adv[data-stack]{--row-h:80px}
+ /* the bottom margin lines the end of the heading up with the end of the pile, so both let go together */
+ .pg-rows[data-stack] .pg-rows-side{position:sticky;top:124px;margin-bottom:calc(var(--row-h) + 56px - var(--stack-head,210px))}
+ .pg-rows[data-stack] ul{display:block}
+ .pg-rows[data-stack] ul::after{content:"";display:block;height:18vh}
+ .pg-rows[data-stack] li{--card-depth:0;position:sticky;top:calc(130px + var(--card-index)*14px);z-index:calc(var(--card-index) + 1);transform:scale(calc(1 - var(--card-depth)*.035));transform-origin:center top;opacity:calc(1 - var(--card-depth)*.22);filter:blur(calc(var(--card-depth)*3px));will-change:transform,filter}
+ .pg-rows[data-stack] li+li{margin-top:30vh}
+ .pg-rows[data-stack] :is(li+li.pg-row,li+li .pg-row){background:#14222d}
+ /* a covered link that gets keyboard focus comes to the front */
+ .pg-rows[data-stack] li:has(:focus-visible){z-index:20;opacity:1;filter:none}
+}
+@media(min-width:1001px) and (min-height:661px) and (prefers-reduced-motion:no-preference) and (hover:hover){.pg-rows[data-stack] :is(li+li.pg-row,li+li .pg-row):hover{background:#1f2e39!important}}
 
 /* Lists of articles and projects. */
 .pg-list{padding:var(--space) var(--in);background:var(--light);scroll-margin-top:80px}
