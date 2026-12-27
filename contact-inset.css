@@ -6,8 +6,8 @@ body #main #contact .contact-layout{display:grid;grid-template-columns:minmax(0,
 body #main #contact .contact-story{position:static;min-width:0;padding-top:48px}
 body #main #contact #contact-title{max-width:none;margin:0;font-size:var(--landing-text-section);font-weight:800;line-height:1.16;letter-spacing:-.045em}
 body #main #contact .contact-story>.contact-intro{width:100%;max-width:none;margin:28px 0 0;font-size:var(--landing-text-body);font-weight:300;line-height:1.65;letter-spacing:normal;color:var(--dark-copy);text-align:right}
-/* Phone and WhatsApp: the same lines as the contact page's card (.pg-contact-card in pages.css). */
-body #main #contact .contact-lines{margin:28px 0 0;padding:12px 0 0;font-weight:400;text-align:right;color:#fff;border-top:1px solid #72b9ff26;list-style:none}
+/* Phone, WhatsApp and email: the same lines and dark ground as the contact page's card (.pg-contact-card in pages.css). */
+body #main #contact .contact-lines{margin:32px 0 0;padding:0 24px;font-weight:400;text-align:right;color:#fff;border:1px solid #ffffff14;border-radius:8px;background:linear-gradient(90deg,#34373d,#1a1e26 42%,#11151d 60%,#30343b);list-style:none}
 body #main #contact .contact-lines li{margin:0;padding:0}
 body #main #contact .contact-lines li+li{border-top:1px solid #ffffff1f}
 body #main #contact .contact-lines a{display:flex;align-items:center;gap:16px;min-height:79px;color:#fff;text-decoration:none}
@@ -15,7 +15,7 @@ body #main #contact .contact-lines .pg-ic{display:grid;place-items:center;flex:n
 body #main #contact .contact-lines .pg-ic svg{width:20px;height:20px;stroke:none}
 body #main #contact .contact-lines small{display:block;margin-bottom:2px;font-size:14px;line-height:19px;color:#dde8ee}
 body #main #contact .contact-lines strong{display:block;font-size:19px;font-weight:500;line-height:26px}
-@media(max-width:1180px){body #main #contact .contact-lines strong{font-size:17px}}
+@media(max-width:1180px){body #main #contact .contact-lines{padding-inline:16px}body #main #contact .contact-lines strong{font-size:17px}}
 body #main #contact .contact-form-panel{width:100%;max-width:none;min-width:0;margin:0;padding:32px;background:#ffffff0d;border:1px solid #72b9ff26;border-radius:8px;box-shadow:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 body #main #contact #contact-form{display:flex;flex-direction:column;gap:16px;width:100%;max-width:none;margin:0}
 body #main #contact .contact-form-panel h3{margin:0;padding-bottom:20px;border-bottom:1px solid #ffffff20;font-size:32px;font-weight:600;line-height:1.35;letter-spacing:-.025em;text-align:right;color:#f4f7f9}
