@@ -49,6 +49,9 @@ body .pg .pg-tile .pg-cell.arrow-cell{background:transparent!important}
 .pg-btn.is-line .pg-cell{background:#ffffff1a}
 .pg-btn.is-glass{padding-block:6px;background:#ffffff0f;border:1px solid #72b9ff4d;color:#fff!important;padding-inline:18px 6px;height:54px}
 .pg-btn.is-glass .pg-cell{background:#ffffff1a}
+/* Waze and Google Maps look as their own app icons do. */
+body .pg .pg-btn .pg-cell.is-brand{background:#fff!important}
+body .pg .pg-btn .pg-cell.is-waze{background:#3cf!important}
 .pg .pg-down .boa-icon-window{--roll-x:0%;--roll-y:100%}
 .pg .pg-diag .boa-icon-window{--roll-x:-100%;--roll-y:100%}
 @media(hover:hover){
