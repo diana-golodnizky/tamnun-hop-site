@@ -1,29 +1,39 @@
 // Products menu. Opening and closing the panel itself stays in app.js.
 const panel = document.querySelector('#mega-products');
 if (panel) {
+  panel.dataset.swap ||= 'dissolve';
   const wide = matchMedia('(min-width: 1101px)');
   const stage = panel.querySelector('.pm-stage');
   const all = panel.querySelector('.pm-all');
   const items = [...panel.querySelectorAll('.pm-item')];
-  let shown = '', timer = 0;
+  const order = [...panel.querySelectorAll('.pm-list [data-photo]')].map(node => node.dataset.photo);
+  let shown = '', last = 0, timer = 0;
 
-  // Each photo opens over the last one like slats, inside one fixed frame.
+  // Each photo fades in over the last one, inside one fixed frame.
   const photo = (src, position) => {
     if (!wide.matches || !src || src === shown) return;
+    const first = !shown;
     shown = src;
-    stage.querySelectorAll('.was').forEach(old => old.remove());
-    stage.querySelectorAll('.on').forEach(old => { old.className = 'was'; });
+    const at = order.indexOf(src), dir = at < last ? -1 : 1;
+    last = at;
     const image = new Image();
     image.alt = '';
     image.src = src;
     if (position) image.style.objectPosition = position;
-    stage.append(image);
     image.decode().catch(() => {}).then(() => {
+      if (shown !== src) return;
+      const old = [...stage.children];
+      stage.style.setProperty('--dir', dir);
+      stage.append(image);
+      if (first) image.style.transition = 'none';
       image.getBoundingClientRect();
-      if (image.isConnected && shown === src) image.className = 'on';
+      old.forEach(photo => { photo.className = 'was'; });
+      image.className = 'on';
+      setTimeout(() => { old.forEach(photo => photo.remove()); image.style.transition = ''; }, first ? 0 : 1000);
     });
   };
 
+  items.forEach((item, i) => item.style.setProperty('--n', i));
   const clearModel = () => panel.querySelectorAll('.pm-sub a.on').forEach(link => link.classList.remove('on'));
   const pick = item => {
     items.forEach(other => {
@@ -32,6 +42,7 @@ if (panel) {
     });
     clearModel();
     if (!item) return;
+    panel.style.setProperty('--at', items.indexOf(item));
     const cat = item.querySelector('.pm-cat');
     all.href = cat.getAttribute('href');
     all.firstElementChild.textContent = item.dataset.all;
