@@ -108,6 +108,13 @@ function paint(p,ch,push){
     const at=(size,full,shift,more)=>{const m=(size-full*over)/2;return mix(clamp(m+shift,2*m,0),(size-full*fit)/2+shift+more,back)},s=mix(over,fit,back);
     rect={x:at(cw,w,right,0),y:at(chh,h,down,BACKUP.down*w*fit),w:w*s,h:h*s};g.drawImage(p,rect.x,rect.y,rect.w,rect.h);if(back)beyond(p,w,h,cw,chh)}}
 let rect=null;
+// Two upright joints would cut through the carved words. While the words show, the stone beside each joint is drawn over it.
+// Film pixels: left, top, width, height, and how far to the side the clean stone is taken from.
+const JOINTS=[[1595,349,24,189,26],[1393,548,24,179,26]],stone=document.createElement('canvas');
+function close(p,k){if(!rect||k<.01)return;const s=rect.w/1920,q=(p.width||p.videoWidth||p.naturalWidth)/1920,x=stone.getContext('2d');
+  for(const[l,t,w,h,by]of JOINTS){stone.width=w*2;stone.height=h*2;x.drawImage(p,(l+by)*q,t*q,w*q,h*q,0,0,w*2,h*2);
+    x.globalCompositeOperation='destination-in';const a=x.createLinearGradient(0,0,w*2,0);a.addColorStop(0,'#0000');a.addColorStop(.25,'#000');a.addColorStop(.75,'#000');a.addColorStop(1,'#0000');x.fillStyle=a;x.fillRect(0,0,w*2,h*2);
+    g.globalAlpha=k;g.drawImage(stone,rect.x+l*s,rect.y+t*s,w*s,h*s);g.globalAlpha=1}}
 // behind the opening message the picture is out of focus: drawn small and back up, which costs far less than a filter
 const tiny=[4,20].map(by=>({by,c:document.createElement('canvas')}));
 function soften(k){const w=cv.width,h=cv.height;let from=cv;
@@ -192,7 +199,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(!pic&&clip.video){const v=clip.video,t=(f-clip.from+(clip.cut||0)+.5)/24;if(!v.seeking&&Math.abs(v.currentTime-t)>.02)v.currentTime=t;if(v.readyState>=2)pic=v}
   if(!pic&&clip.data){let best=99;for(const[k,p]of pics)if(Math.abs(k-f)<best&&clipAt(k)===clip){best=Math.abs(k-f);pic=p;seen=k}}
   if(!pic&&!clip.data&&!clip.video&&clip.img?.complete&&clip.img.naturalWidth){const n=clips[clips.indexOf(clip)+1];pic=(f-clip.from)/clip.n>.6&&n?.img.complete&&n.img.naturalWidth?n.img:clip.img}
-  if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);if(beats[0].v>.004)soften(beats[0].v);front(pic,seen);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
+  if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);if(beats[0].v>.004)soften(beats[0].v);front(pic,seen);close(pic,beats.find(b=>b.wall==='E').v);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
 (async()=>{
   const all=await(await fetch('film.json?v=2')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;

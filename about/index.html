@@ -34,7 +34,7 @@
 @import url("../social-interactions.css?v=cadd293a") layer(site);
 @import url("../interaction-refinements.css?v=8c7cb153") layer(site);
 </style>
-<link rel="stylesheet" href="story.css?v=39c69c47">
+<link rel="stylesheet" href="story.css?v=7fa31d66">
   <link rel="stylesheet" href="../link-hover.css?v=6dfb332b">
 </head>
 <body class="hero-on-stage">
@@ -76,6 +76,13 @@
  <feOffset in="SourceGraphic" dx="-5" dy="6" result="o"/><feGaussianBlur in="o" stdDeviation="2.2" result="ob"/>
  <feComposite in="SourceGraphic" in2="ob" operator="out" result="in"/><feFlood flood-color="#1d1712" flood-opacity=".78"/><feComposite in2="in" operator="in" result="dark"/>
  <feOffset in="SourceGraphic" dx="-2" dy="2.4" result="h"/><feGaussianBlur in="h" stdDeviation=".5" result="hb"/><feComposite in="hb" in2="SourceGraphic" operator="out" result="hl"/><feFlood flood-color="#fffaf0" flood-opacity=".8"/><feComposite in2="hl" operator="in" result="lit"/>
+ <feMerge><feMergeNode in="lit"/><feMergeNode in="fill"/><feMergeNode in="dark"/></feMerge></filter>
+<!-- the plaster wall stands in shade: a deeper groove, a fainter lit edge -->
+<filter id="carve-shade" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+ <feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .8 0" result="fill"/>
+ <feOffset in="SourceGraphic" dx="-5" dy="6" result="o"/><feGaussianBlur in="o" stdDeviation="2.2" result="ob"/>
+ <feComposite in="SourceGraphic" in2="ob" operator="out" result="in"/><feFlood flood-color="#1d1712" flood-opacity=".78"/><feComposite in2="in" operator="in" result="dark"/>
+ <feOffset in="SourceGraphic" dx="-2" dy="2.4" result="h"/><feGaussianBlur in="h" stdDeviation=".5" result="hb"/><feComposite in="hb" in2="SourceGraphic" operator="out" result="hl"/><feFlood flood-color="#fff6ea" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="lit"/>
  <feMerge><feMergeNode in="lit"/><feMergeNode in="fill"/><feMergeNode in="dark"/></feMerge></filter></defs></svg>
 <main>
 <section id="air" style="--h:430">
@@ -91,7 +98,7 @@
   <div class="beat side high" data-r=".44,.86"><h2 data-live aria-label="שותף לכתיבת התקן"><span class="l"><span style="--i:0">שותף</span></span><span class="l"><span style="--i:1">לכתיבת התקן</span></span></h2><p>בני ירון השתתף בוועדת המומחים של מכון התקנים, שכתבה את התקן למסתורי הכביסה.</p></div>
 </section>
 <section id="patents" style="--h:480">
-  <div class="beat wall stone" data-wall="E" data-r=".34,.9"><h2 data-live aria-label="פטנטים רשומים"><span class="l"><span style="--i:0">פטנטים</span></span> <span class="l"><span style="--i:1">רשומים</span></span></h2><p><span class="row"><span class="stop">לחברה מספר</span> פטנטים רשומים</span> <span class="row"><span class="stop">בתחום מתקני</span> הכביסה.</span></p>
+  <div class="beat wall stone" data-wall="E" data-r=".34,.9"><h2 data-live aria-label="פטנטים רשומים"><span class="l"><span style="--i:0">פטנטים</span></span> <span class="l"><span style="--i:1">רשומים</span></span></h2><p><span class="row">לחברה מספר פטנטים רשומים</span> <span class="row">בתחום מתקני הכביסה</span></p>
     <dl><div><dt>דגם אדיר ננעל<br> ב-4 זוויות</dt><dd><bdi id="deg">0°</bdi></dd></div><div><dt>אורך המוט הטלסקופי<br> בפתיחה מלאה</dt><dd><bdi>2.70</bdi> <small>מ׳</small></dd></div></dl></div>
 </section>
 <section id="making" style="--h:560">
@@ -103,7 +110,7 @@
     <div class="logo-strip"><div class="partner-grid"><div class="partner-box"><img src="logo-ashtrom.webp" width="450" height="450" alt="אשטרום"></div><div class="partner-box"><img src="logo-dimri.webp" width="450" height="450" alt="י. ח. דמרי"></div><div class="partner-box"><img src="logo-prashkovsky.webp" width="450" height="450" alt="פרשקובסקי"></div><div class="partner-box"><img src="logo-stern.webp" width="450" height="450" alt="קבוצת שטרן"></div><div class="partner-box"><img src="logo-zemach.webp" width="450" height="450" alt="צמח המרמן"></div><div class="partner-box"><img src="logo-magen.webp" width="450" height="450" alt="מגן"></div></div></div></div>
 </section>
 <section id="service" style="--h:420">
-  <div class="beat wall plaster" data-wall="H" data-r=".42,.88"><h2 data-live aria-label="גם אחרי ההתקנה"><span class="l"><span style="--i:0">גם אחרי</span></span><span class="l"><span style="--i:1">ההתקנה</span></span></h2><p>מערך השירות של החברה זמין למתן מענה, ומעניק אחריות מלאה בכל שלב, גם לאחר ההתקנה.</p></div>
+  <div class="beat wall plaster" data-wall="H" data-r=".42,.88"><h2 data-live aria-label="גם אחרי ההתקנה"><span class="l"><span style="--i:0">גם אחרי</span></span><span class="l"><span style="--i:1">ההתקנה</span></span></h2><p>מערך השירות של החברה זמין למתן מענה, ומעניק אחריות מלאה בכל שלב, גם לאחר ההתקנה</p></div>
 </section>
 <section id="next" style="--h:330">
   <div class="beat end" data-r=".38,2"><h2 data-live class="big" aria-label="עכשיו תורו של הפרויקט שלכם"><span class="l"><span style="--i:0">עכשיו תורו</span></span><span class="l"><span style="--i:1">של הפרויקט שלכם</span></span></h2><p class="acts"><a class="btn" href="../index.html#contact">צור קשר<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn line" href="../index.html#solutions">לכל המוצרים</a></p></div>
@@ -113,7 +120,7 @@
 <script src="../vendor/gsap.min.js?v=b2cff385" defer></script>
 <script src="../vendor/ScrollTrigger.min.js?v=c07f2876" defer></script>
 <script src="../vendor/SplitText.min.js?v=ac0878d9" defer></script>
-<script src="story.js?v=ab75eb82"></script>
+<script src="story.js?v=9d93a54e"></script>
 <script type="module" src="../landing-components.js?v=c2071e4e"></script>
 <script type="module" src="words.js?v=a75c5c8c"></script>
 <script type="module" src="../app.js?v=ba4b83d0"></script>
