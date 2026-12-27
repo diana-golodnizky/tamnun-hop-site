@@ -7,14 +7,14 @@ const narrow=()=>innerWidth<=760||innerWidth/innerHeight<=1;
 const secs=$$('main>section'), nav=$$('#chapters a'), steps=$$('.steps li'), shades=$$('#shade i');
 const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind')}));
 
-// Clip M goes in through the helicopter's window: 1987 stands on the hills reflected in it, and the hills slowly turn into the hall.
+// Clip K goes in through the helicopter's window, where 1987 stands in the reflection.
 // Clip N flies from the city to the terrace in the photograph; clip O looks up to its pergola.
 // Clip J joins F to G: the opening profiles of F with the hall of G behind them, so the hall only ever moves forward.
 // F is used up to where J starts and G from where J ends ("cut" in film.json: pictures left out at the start of a clip).
 // [chapter, place in chapter 0-1, clip, second in clip]. Two stops on the same second hold the picture while people read.
 const STOPS=[
  [0,0,'A',0],[0,.14,'A',.35],[0,.52,'A',5],[0,.82,'A',5],
- [1,.0,'M',1.7],[1,.3,'M',4.75],[1,.52,'M',5.75],[1,.84,'M',6],
+ [1,.0,'K',1.7],[1,.46,'K',5.6],[1,.8,'K',6],
  [2,0,'C',1.7],[2,.46,'C',6.6],[2,.82,'C',7],
  [3,0,'D',2.6],[3,.32,'D',6],[3,.44,'E',.7],[3,.8,'E',4.9],[3,.9,'E',5],
  [4,0,'F',2.8],[4,.22,'J',1.08],[4,.46,'G',1.6],[4,.86,'G',4.3],
@@ -79,7 +79,7 @@ const FOCUS=[.42,.5,.4,.38,.5,.42,.36,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
 // wide screens: [chapter, zoom, move right, move down] makes room for the words
 const CAM=[[0,1.13,0,-.06],[.14,1.13,0,-.06],[.4,1.025,0,0],[2.2,1.025,0,0],[2.46,1.15,-.12,0],[2.84,1.15,-.12,0],[3.1,1.025,0,0],[8,1.025,0,0]];
 // 1987: while its words are on screen the camera stands back, so the whole number fits between them in any window
-const BACKUP={from:1.41,full:1.56,hold:1.87,to:2.05,zoom:1,down:.014};
+const BACKUP={from:1.34,full:1.52,hold:1.87,to:2.05,zoom:1,down:.014};
 function stepBack(ch){const t=ch<BACKUP.hold?span(ch,BACKUP.from,BACKUP.full):1-span(ch,BACKUP.hold,BACKUP.to);return t*t*(3-2*t)}
 // where the picture ends before the window does, the dark hall goes on: its outermost pixels, drawn out and dimmed
 function beyond(p,w,h,cw,chh){
@@ -209,7 +209,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);if(beats[0].v>.004)soften(beats[0].v);front(pic,seen);close(pic,beats.find(b=>b.wall==='E').v);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
 (async()=>{
-  const all=await(await fetch('film.json?v=5')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
+  const all=await(await fetch('film.json?v=6')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
   clips=list.map(c=>{const o={...c,name:c.file[2],n:c.at.length,from,desc:Uint8Array.from(atob(c.head),x=>x.charCodeAt(0)),img:new Image()};from+=o.n;return o});
   build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster;total=from;
   first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster});
