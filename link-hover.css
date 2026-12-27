@@ -30,3 +30,4 @@ body :is(#x,.pg-models a,#chapters a){transition:color .45s cubic-bezier(.215,.6
 
 /* links whose page is not on this site yet: same look, no click */
 body a:not([href]){cursor:default}
+body .nav-split>a:not([href]){cursor:pointer}
