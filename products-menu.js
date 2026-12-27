@@ -1,0 +1,76 @@
+// Products menu. Opening and closing the panel itself stays in app.js.
+const panel = document.querySelector('#mega-products');
+if (panel) {
+  const wide = matchMedia('(min-width: 1101px)');
+  const stage = panel.querySelector('.pm-stage');
+  const all = panel.querySelector('.pm-all');
+  const items = [...panel.querySelectorAll('.pm-item')];
+  let shown = '', timer = 0;
+
+  // Each photo opens over the last one like slats, inside one fixed frame.
+  const photo = (src, position) => {
+    if (!wide.matches || !src || src === shown) return;
+    shown = src;
+    stage.querySelectorAll('.was').forEach(old => old.remove());
+    stage.querySelectorAll('.on').forEach(old => { old.className = 'was'; });
+    const image = new Image();
+    image.alt = '';
+    image.src = src;
+    if (position) image.style.objectPosition = position;
+    stage.append(image);
+    image.decode().catch(() => {}).then(() => {
+      image.getBoundingClientRect();
+      if (image.isConnected && shown === src) image.className = 'on';
+    });
+  };
+
+  const clearModel = () => panel.querySelectorAll('.pm-sub a.on').forEach(link => link.classList.remove('on'));
+  const pick = item => {
+    items.forEach(other => {
+      other.classList.toggle('on', other === item);
+      other.querySelector('.pm-toggle')?.setAttribute('aria-expanded', String(other === item));
+    });
+    clearModel();
+    if (!item) return;
+    const cat = item.querySelector('.pm-cat');
+    all.href = cat.getAttribute('href');
+    all.firstElementChild.textContent = item.dataset.all;
+    photo(item.dataset.photo, item.dataset.position);
+  };
+
+  items.forEach(item => {
+    const row = item.querySelector('.pm-row');
+    const choose = () => { if (!item.classList.contains('on')) pick(item); };
+    // A short pause lets the pointer cross other names on its way to the models.
+    row.addEventListener('pointerenter', event => {
+      if (!wide.matches || event.pointerType === 'touch') return;
+      clearTimeout(timer);
+      timer = setTimeout(choose, 90);
+    });
+    row.addEventListener('pointerleave', () => clearTimeout(timer));
+    item.addEventListener('focusin', event => {
+      if (wide.matches && event.target.matches(':focus-visible')) choose();
+    });
+    // By touch, the first tap shows the models; the category page has its own link.
+    let touch = false;
+    row.addEventListener('pointerdown', event => { touch = event.pointerType === 'touch'; });
+    row.addEventListener('click', event => {
+      if (!item.querySelector('.pm-toggle')) return;
+      const open = item.classList.contains('on');
+      if (wide.matches && (!touch || open)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      pick(!wide.matches && open ? null : item);
+    });
+    item.querySelectorAll('[data-photo]').forEach(link => ['pointerenter', 'focus'].forEach(type => link.addEventListener(type, () => {
+      if (!wide.matches) return;
+      clearModel();
+      link.classList.add('on');
+      photo(link.dataset.photo);
+    })));
+  });
+
+  new MutationObserver(() => {
+    if (!panel.hidden) pick(wide.matches ? items.find(item => item.dataset.first) : null);
+  }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+}
