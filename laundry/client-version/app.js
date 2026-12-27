@@ -1,11 +1,11 @@
-import {business,models} from './config.js?v=282';
+import {business,models} from './config.js?v=283';
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const icon=(name)=>`<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 $$('[data-phone]').forEach(a=>a.href=business.phoneHref);
 $$('[data-whatsapp]').forEach(a=>a.href=business.whatsapp);
-$$('[data-privacy]').forEach(a=>a.href=business.privacy);
-$$('[data-accessibility]').forEach(a=>a.href=business.accessibility);
+$$('[data-privacy]').forEach(a=>{if(business.privacy)a.href=business.privacy});
+$$('[data-accessibility]').forEach(a=>{if(business.accessibility)a.href=business.accessibility});
 const socials=[['facebook','פייסבוק'],['instagram','אינסטגרם']];
 const headerSocials=[...socials,['whatsapp','וואטסאפ','wa']];
 function socialHtml(links, labels=false){

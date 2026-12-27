@@ -27,3 +27,6 @@ body :is(#x,.nav-primary>a,.nav-split>a,.pm-sub a,.footer-policy a,.footer-polic
 body :is(#x,.nav-primary>a,.nav-split>a,.pm-sub a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a,.contact-lines a):focus-visible::after{opacity:1}
 body :is(#x,.pg-models a,#chapters a){transition:color .45s cubic-bezier(.215,.61,.355,1),background-color .45s cubic-bezier(.215,.61,.355,1),border-color .45s cubic-bezier(.215,.61,.355,1)}
 @media(prefers-reduced-motion:reduce){body :is(#x,.nav-primary>a,.nav-split>a,.pm-sub a,.footer-policy a,.footer-policy button,.footer-address>p,.footer-contact a,.footer-nav a,.social-labels a,.hero-statement a,.consent a,.pg-consent a,.pg-aside nav a,.pg-contact-card a,.contact-lines a,.pg-models a,#chapters a),body :is(#x,a)::after{transition:none!important}}
+
+/* links whose page is not on this site yet: same look, no click */
+body a:not([href]){cursor:default}
