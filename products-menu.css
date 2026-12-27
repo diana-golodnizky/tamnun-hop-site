@@ -49,9 +49,9 @@ body #top :is(#x,.pm){--e:cubic-bezier(.22,.8,.24,1);--pad:var(--landing-edge);t
  #top :is(#x,.pm) .pm-all svg{width:24px;height:24px;stroke-width:1.8}
  #top :is(#x,.pm) .pm-all i{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#ffffff38}
 
- /* projects and more information have no models: a wider list in larger type, the photo exactly as in products */
+ /* projects and more information have no models: the same type as in products, in a lower panel */
+ body #top :is(#x,.pm-flat){height:min(320px,calc(100dvh - 120px))}
  #top :is(#x,.pm-flat) .pm-row{width:calc(var(--list) + var(--gap) + var(--models))}
- #top :is(#x,.pm-flat) .pm-cat{font-size:clamp(26px,2.1vw,34px);letter-spacing:-.04em}
  #top :is(#x,.pm-flat) .pm-name{flex:1}
  #top :is(#x,.pm-flat) .pm-thumb{display:none}
 
