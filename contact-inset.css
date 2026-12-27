@@ -7,7 +7,7 @@ body #main #contact .contact-story{position:static;min-width:0;padding-top:48px}
 body #main #contact #contact-title{max-width:none;margin:0;font-size:var(--landing-text-section);font-weight:800;line-height:1.16;letter-spacing:-.045em}
 body #main #contact .contact-story>.contact-intro{width:100%;max-width:none;margin:28px 0 0;font-size:var(--landing-text-body);font-weight:300;line-height:1.65;letter-spacing:normal;color:var(--dark-copy);text-align:right}
 /* Phone, WhatsApp and email: the same lines as the contact page's card (.pg-contact-card in pages.css). */
-body #main #contact .contact-lines{margin:20px 0 0;padding:0;font-weight:400;text-align:right;color:#fff;list-style:none}
+body #main #contact .contact-lines{width:fit-content;max-width:100%;margin:20px 0 0;padding:0;font-weight:400;text-align:right;color:#fff;list-style:none}
 body #main #contact .contact-lines li{margin:0;padding:0}
 body #main #contact .contact-lines li+li{border-top:1px solid #ffffff1f}
 body #main #contact .contact-lines a{display:flex;align-items:center;gap:16px;min-height:79px;color:#fff;text-decoration:none}
