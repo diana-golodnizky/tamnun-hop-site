@@ -372,6 +372,16 @@ body .pg .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:
 .pg-field .pg-chips input{position:absolute;opacity:0;width:1px;height:1px}
 .pg-chips input:focus-visible+.pg-chip{outline:3px solid #30b4e8;outline-offset:3px}
 label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border-color .45s var(--ease),color .45s var(--ease)}
+/* The contact page's fields answer the pointer and typing exactly as the home page's contact form (contact-inset.css, contact-audience.css): change both together. */
+.pg-contact .pg-field :is(input[type=text],input[type=tel],input[type=email],textarea){transition:border-color .2s,background-color .2s}
+.pg.pg .pg-contact .pg-field :is(input,textarea):focus{outline:1px solid #2ab3df;outline-offset:1px;box-shadow:none}
+.pg-contact .pg-field:not(.is-wrong) :is(input,textarea):focus{border-color:var(--blue)}
+.pg-contact .pg-field:not(.is-wrong) :is(input,textarea):hover{border-color:#83cce8}
+.pg-contact label.pg-chip{transition:background-color .2s,color .2s,border-color .2s}
+.pg-contact .pg-chips .pg-chip:hover{border-color:#83cce8}
+.pg-contact .pg-chips input:checked+.pg-chip{border-color:transparent;background:#2bb5e1;background-clip:border-box;color:#10232d;font-weight:600;box-shadow:inset 0 1px 0 #ffffff30}
+.pg-contact .pg-consent input:hover{outline:2px solid #8fdcff;outline-offset:2px}
+.pg.pg .pg-contact .pg-consent input:focus{outline:1px solid #2ab3df;outline-offset:1px}
 .pg-form-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:auto}
 .pg-form .pg-consent{margin:0;display:flex;align-items:center;gap:12px;font-size:16px;line-height:22px;color:var(--copy);cursor:pointer}
 .pg-consent a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;transition:color .2s ease}
