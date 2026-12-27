@@ -1,7 +1,7 @@
 /* December navigation: edge-to-edge photographs and a right-hand feature. */
 body #top .brand img{width:150px;max-height:74px}
 body #top .header-inner{gap:22px}
-body #top .nav-primary{gap:clamp(12px,1.15vw,22px)}
+body #top .nav-primary{gap:clamp(18px,1.6vw,28px)}
 body #top .restored-products{direction:rtl;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}
 body #top .restored-product-grid{grid-template-rows:repeat(3,minmax(102px,auto));grid-auto-flow:column;align-items:stretch;gap:12px}
 body #top .restored-product-card{position:relative;display:flex;align-items:flex-end;min-height:102px;height:auto;padding:12px;overflow:hidden;isolation:isolate;background:#101c26;border-radius:6px}
@@ -34,7 +34,7 @@ body.hero-on-stage:not(.navigation-open) #top .header-socials a:is(:hover,:focus
 @media(min-width:1101px) and (max-width:1370px){
  body #top .brand img{width:132px;max-height:68px}
  body #top .header-inner{gap:12px}
- body #top .nav-primary{gap:10px}
+ body #top .nav-primary{gap:15px}
  body #top .nav-trigger{gap:5px}
  body #top .nav-primary>a,body #top .nav-trigger{font-size:14px}
  body #top .header-actions{gap:6px}
