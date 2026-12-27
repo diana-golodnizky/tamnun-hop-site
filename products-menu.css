@@ -1,82 +1,96 @@
-/* Products menu: category list, the models beside it, and one photo whose frame never changes size. */
-body #top #mega-products{--e:cubic-bezier(.22,.8,.24,1);--pad:var(--landing-edge);top:100%;left:0;right:0;inset-inline:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;outline:0;background:#fff;box-shadow:0 24px 40px #0c293526;color:#192832;direction:rtl;overflow:hidden;animation:pm-open .5s var(--e)}
+/* The three header menus (products, projects, more information).
+   Products: category list, the models beside it, and one photo whose frame never changes size. */
+body #top :is(#x,.pm){--e:cubic-bezier(.22,.8,.24,1);--pad:var(--landing-edge);top:100%;left:0;right:0;inset-inline:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;outline:0;background:#fff;box-shadow:0 24px 40px #0c293526;color:#192832;direction:rtl;overflow:hidden;animation:pm-open .5s var(--e)}
 @keyframes pm-open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -60px 0)}}
-#top #mega-products ul{list-style:none;margin:0;padding:0}
-#top #mega-products a{display:inline-block;text-decoration:none;background:none}
-#top #mega-products :is(a,button):focus-visible{outline:2px solid #f79212;outline-offset:3px;border-radius:3px}
-#top #mega-products svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-#top #mega-products .pm-row{display:flex;align-items:center;justify-content:space-between}
-#top #mega-products .pm-out{display:block;font-size:13px;line-height:1.3;color:#8a5200;font-weight:400}
-#top #mega-products .pm-toggle{display:none;padding:0;background:none;color:inherit}
+#top :is(#x,.pm) ul{list-style:none;margin:0;padding:0}
+#top :is(#x,.pm) a{display:inline-block;text-decoration:none;background:none}
+#top :is(#x,.pm) :is(a,button):focus-visible{outline:2px solid #f79212;outline-offset:3px;border-radius:3px}
+#top :is(#x,.pm) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#top :is(#x,.pm) .pm-row{display:flex;align-items:center;justify-content:space-between}
+#top :is(#x,.pm) .pm-out{display:block;font-size:13px;line-height:1.3;color:#8a5200;font-weight:400}
+#top :is(#x,.pm) .pm-toggle{display:none;padding:0;background:none;color:inherit}
 
 @media(min-width:1101px){
- body #top #mega-products{--list:clamp(290px,25vw,400px);--models:clamp(250px,22.5vw,360px);--gap:clamp(20px,2vw,36px);height:min(420px,calc(100dvh - 120px));max-height:none}
- #top #mega-products :is(.mega-back,.pm-photo,.pm-more){display:none}
- #top #mega-products .pm-list{position:absolute;inset:24px var(--pad);display:flex;flex-direction:column}
- #top #mega-products .pm-item{flex:1 1 0;min-height:0;display:flex}
- #top #mega-products .pm-row{width:var(--list)}
- #top #mega-products .pm-item+.pm-item .pm-row{border-top:1px solid #d8e2e8}
- #top #mega-products .pm-cat{width:100%;height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:22px;font-weight:300;line-height:1.25;letter-spacing:-.03em;color:#465d6a;transition:color .35s var(--e),padding .45s var(--e)}
- #top #mega-products .pm-cat:hover{color:#192832}
- #top #mega-products .on .pm-cat{color:#192832;font-weight:400;padding-inline-start:16px}
+ body #top :is(#x,.pm){--list:clamp(290px,25vw,400px);--models:clamp(250px,22.5vw,360px);--gap:clamp(20px,2vw,36px);height:min(420px,calc(100dvh - 120px));max-height:none}
+ #top :is(#x,.pm) :is(.mega-back,.pm-photo,.pm-more){display:none}
+ #top :is(#x,.pm) .pm-list{position:absolute;inset:24px var(--pad);display:flex;flex-direction:column}
+ #top :is(#x,.pm) .pm-item{flex:1 1 0;min-height:0;display:flex}
+ #top :is(#x,.pm) .pm-row{width:var(--list)}
+ #top :is(#x,.pm) .pm-item+.pm-item .pm-row{border-top:1px solid #d8e2e8}
+ #top :is(#x,.pm) .pm-cat{width:100%;height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:22px;font-weight:300;line-height:1.25;letter-spacing:-.03em;color:#465d6a;transition:color .35s var(--e),padding .45s var(--e)}
+ #top :is(#x,.pm) .pm-cat:hover{color:#192832}
+ #top :is(#x,.pm) .on .pm-cat{color:#192832;font-weight:400;padding-inline-start:16px}
  /* the orange marker of the home page's category bar; it slides to the category being read */
- #top #mega-products .pm-list:before{content:'';position:absolute;top:0;right:0;width:3px;height:calc(100%/7 - 22px);margin-top:11px;border-radius:2px;background:#f79c42;translate:0 calc((100% + 22px)*var(--at,1));transition:translate .5s var(--e)}
+ #top :is(#x,.pm) .pm-list:before{content:'';position:absolute;right:0;width:3px;height:32px;margin-top:-16px;border-radius:2px;background:#f79c42;top:calc(100%/var(--rows,7)*(var(--at,0) + .5));transition:top .5s var(--e)}
  /* the site's blue arrow square (.pg-tile), smaller to suit the list; its rolling arrow is .boa-action */
- #top #mega-products .pm-arrow{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:5px;background:#30b4e8;color:#192832;opacity:0;translate:12px 0;transition:opacity .25s,translate .4s var(--e),background-color .45s cubic-bezier(.215,.61,.355,1)}
- #top #mega-products .pm-cat:is(:hover,:focus-visible) .pm-arrow{background:#68cbef}
- #top #mega-products .pm-arrow svg{width:18px;height:18px;stroke-width:1.8}
- #top #mega-products .on .pm-arrow{opacity:1;translate:0 0}
+ #top :is(#x,.pm) .pm-arrow{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:5px;background:#30b4e8;color:#192832;opacity:0;translate:12px 0;transition:opacity .25s,translate .4s var(--e),background-color .45s cubic-bezier(.215,.61,.355,1)}
+ #top :is(#x,.pm) .pm-cat:is(:hover,:focus-visible) .pm-arrow{background:#68cbef}
+ #top :is(#x,.pm) .pm-arrow svg{width:18px;height:18px;stroke-width:1.8}
+ #top :is(#x,.pm) .on .pm-arrow{opacity:1;translate:0 0}
 
  /* the models sit on the site's light card, as tall as the list and the photo */
- #top #mega-products .pm-sub{position:absolute;top:0;bottom:0;right:calc(var(--list) + var(--gap));width:var(--models);padding:10px 22px;border-radius:8px;background:#f4f7f9;visibility:hidden}
- #top #mega-products .on .pm-sub{visibility:visible}
- #top #mega-products .pm-sub li{opacity:0;translate:0 10px}
- #top #mega-products .pm-sub li:not(:first-child,.pm-model){border-top:1px solid #d8e2e8}
- #top #mega-products .on .pm-sub li{opacity:1;translate:0 0;transition:opacity .4s calc(60ms + var(--i)*45ms),translate .55s var(--e) calc(60ms + var(--i)*45ms)}
- #top #mega-products .pm-sub a{font-size:18px;font-weight:400;line-height:1.35;letter-spacing:-.01em;margin-block:16px;color:#192832}
- #top #mega-products .pm-sub .pm-model{padding-inline-start:18px}
- #top #mega-products .pm-sub .pm-model a{color:#465d6a;font-size:16px;font-weight:300;margin-block:0 13px}
+ #top :is(#x,.pm) .pm-sub{position:absolute;top:0;bottom:0;right:calc(var(--list) + var(--gap));width:var(--models);padding:10px 22px;border-radius:8px;background:#f4f7f9;visibility:hidden}
+ #top :is(#x,.pm) .on .pm-sub{visibility:visible}
+ #top :is(#x,.pm) .pm-sub li{opacity:0;translate:0 10px}
+ #top :is(#x,.pm) .pm-sub li:not(:first-child,.pm-model){border-top:1px solid #d8e2e8}
+ #top :is(#x,.pm) .on .pm-sub li{opacity:1;translate:0 0;transition:opacity .4s calc(60ms + var(--i)*45ms),translate .55s var(--e) calc(60ms + var(--i)*45ms)}
+ #top :is(#x,.pm) .pm-sub a{font-size:18px;font-weight:400;line-height:1.35;letter-spacing:-.01em;margin-block:16px;color:#192832}
+ #top :is(#x,.pm) .pm-sub .pm-model{padding-inline-start:18px}
+ #top :is(#x,.pm) .pm-sub .pm-model a{color:#465d6a;font-size:16px;font-weight:300;margin-block:0 13px}
 
- #top #mega-products .pm-stage{position:absolute;inset:24px calc(var(--pad) + var(--list) + var(--models) + var(--gap) + 24px) 24px var(--pad);overflow:hidden;border-radius:8px;background:#dbe4e9}
- #top #mega-products .pm-stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
+ #top :is(#x,.pm) .pm-stage{position:absolute;inset:24px calc(var(--pad) + var(--list) + var(--models) + var(--gap) + 24px) 24px var(--pad);overflow:hidden;border-radius:8px;background:#dbe4e9}
+ #top :is(#x,.pm) .pm-stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
  /* one photo melts into the next while it settles */
- #top #mega-products .pm-stage img{opacity:0;scale:1.06}
- #top #mega-products .pm-stage img:is(.on,.was){opacity:1;scale:1}
- #top #mega-products .pm-stage img.on{transition:opacity .6s ease-in-out,scale 1.4s var(--e)}
- #top #mega-products .pm-all{position:absolute;bottom:40px;left:calc(var(--pad) + 16px);display:inline-flex;align-items:center;gap:18px;min-height:52px;padding:6px 18px 6px 6px;border-radius:8px;background:#30b4e8;color:#192832;font-size:16px;font-weight:700;line-height:1.3;transition:background .2s}
- #top #mega-products .pm-all:is(:hover,:focus-visible){background:#68cbef;color:#192832}
- #top #mega-products .pm-all svg{width:24px;height:24px;stroke-width:1.8}
- #top #mega-products .pm-all i{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#ffffff38}
+ #top :is(#x,.pm) .pm-stage img{opacity:0;scale:1.06}
+ #top :is(#x,.pm) .pm-stage img:is(.on,.was){opacity:1;scale:1}
+ #top :is(#x,.pm) .pm-stage img.on{transition:opacity .6s ease-in-out,scale 1.4s var(--e)}
+ #top :is(#x,.pm) .pm-all{position:absolute;bottom:40px;left:calc(var(--pad) + 16px);display:inline-flex;align-items:center;gap:18px;min-height:52px;padding:6px 18px 6px 6px;border-radius:8px;background:#30b4e8;color:#192832;font-size:16px;font-weight:700;line-height:1.3;transition:background .2s}
+ #top :is(#x,.pm) .pm-all:is(:hover,:focus-visible){background:#68cbef;color:#192832}
+ #top :is(#x,.pm) .pm-all svg{width:24px;height:24px;stroke-width:1.8}
+ #top :is(#x,.pm) .pm-all i{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#ffffff38}
+
+ /* projects and more information have no models: a wider list in larger type, the photo exactly as in products */
+ #top :is(#x,.pm-flat) .pm-row{width:calc(var(--list) + var(--gap) + var(--models))}
+ #top :is(#x,.pm-flat) .pm-cat{font-size:clamp(26px,2.1vw,34px);letter-spacing:-.04em}
+ #top :is(#x,.pm-flat) .pm-name{flex:1}
+ #top :is(#x,.pm-flat) .pm-thumb{display:none}
 
  /* opening: the lines of the list settle one after the other, then the photo */
- #top #mega-products .pm-row{animation:pm-rise .55s calc(80ms + var(--n)*35ms) var(--e) backwards}
- #top #mega-products .pm-stage{animation:pm-rise .7s .16s var(--e) backwards}
- #top #mega-products .pm-all{animation:pm-rise .6s .3s var(--e) backwards}
+ #top :is(#x,.pm) .pm-row{animation:pm-rise .55s calc(80ms + var(--n)*35ms) var(--e) backwards}
+ #top :is(#x,.pm) .pm-stage{animation:pm-rise .7s .16s var(--e) backwards}
+ #top :is(#x,.pm) .pm-all{animation:pm-rise .6s .3s var(--e) backwards}
  @keyframes pm-rise{from{opacity:0;translate:0 14px}}
 }
 
 @media(max-width:1100px){
- body #top #mega-products{height:calc(100dvh - 70px);max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 32px}
- #top #mega-products :is(.pm-stage,.pm-all,.pm-solo .pm-sub,.pm-arrow){display:none}
- #top #mega-products .mega-back{display:flex;align-items:center;gap:10px;min-height:48px;padding:0;font-size:16px}
- #top #mega-products .pm-item{display:flex;flex-direction:column}
- #top #mega-products .pm-item+.pm-item{border-top:1px solid #d8e2e8}
- #top #mega-products .pm-row{order:-1;cursor:pointer}
- #top #mega-products .pm-cat{flex:1;font-size:21px;font-weight:400;line-height:1.35;letter-spacing:-.02em;padding-block:15px;color:#192832}
- #top #mega-products .on .pm-cat{font-weight:600}
- #top #mega-products .pm-toggle{display:grid;place-items:center;width:44px;height:44px;flex:none}
- #top #mega-products .pm-toggle svg{width:24px;height:24px;transition:rotate .35s var(--e)}
- #top #mega-products .on .pm-toggle svg{rotate:180deg}
- #top #mega-products .pm-photo{display:block;width:100%;height:0;object-fit:cover;border-radius:8px;transition:height .45s var(--e),margin .45s}
- #top #mega-products .on .pm-photo{height:180px;margin-bottom:8px}
- #top #mega-products .pm-sub{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--e),visibility .45s}
- #top #mega-products .on .pm-sub{grid-template-rows:1fr;visibility:visible}
- #top #mega-products .pm-sub>div{overflow:hidden;min-height:0;border-radius:8px;background:#f4f7f9;padding-inline:16px}
- #top #mega-products .on .pm-sub{margin-bottom:18px}
- #top #mega-products .pm-sub li:not(:first-child,.pm-model){border-top:1px solid #d8e2e8}
- #top #mega-products .pm-sub a{display:block;font-size:18px;line-height:1.4;padding-block:12px;color:#192832}
- #top #mega-products .pm-sub .pm-model a{padding-inline-start:18px;font-size:17px;padding-block:0 12px;color:#465d6a}
- #top #mega-products .pm-more a{color:#087e9f;font-weight:600}
+ body #top :is(#x,.pm){height:calc(100dvh - 70px);max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 32px}
+ #top :is(#x,.pm) :is(.pm-stage,.pm-all,.pm-solo .pm-sub,.pm-arrow){display:none}
+ #top :is(#x,.pm) .mega-back{display:flex;align-items:center;gap:10px;min-height:48px;padding:0;font-size:16px}
+ #top :is(#x,.pm) .pm-item{display:flex;flex-direction:column}
+ #top :is(#x,.pm) .pm-item+.pm-item{border-top:1px solid #d8e2e8}
+ #top :is(#x,.pm) .pm-row{order:-1;cursor:pointer}
+ #top :is(#x,.pm) .pm-cat{flex:1;font-size:21px;font-weight:400;line-height:1.35;letter-spacing:-.02em;padding-block:15px;color:#192832}
+ #top :is(#x,.pm) .on .pm-cat{font-weight:600}
+ #top :is(#x,.pm) .pm-toggle{display:grid;place-items:center;width:44px;height:44px;flex:none}
+ #top :is(#x,.pm) .pm-toggle svg{width:24px;height:24px;transition:rotate .35s var(--e)}
+ #top :is(#x,.pm) .on .pm-toggle svg{rotate:180deg}
+ #top :is(#x,.pm) .pm-photo{display:block;width:100%;height:0;object-fit:cover;border-radius:8px;transition:height .45s var(--e),margin .45s}
+ #top :is(#x,.pm) .on .pm-photo{height:180px;margin-bottom:8px}
+ #top :is(#x,.pm) .pm-sub{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--e),visibility .45s}
+ #top :is(#x,.pm) .on .pm-sub{grid-template-rows:1fr;visibility:visible}
+ #top :is(#x,.pm) .pm-sub>div{overflow:hidden;min-height:0;border-radius:8px;background:#f4f7f9;padding-inline:16px}
+ #top :is(#x,.pm) .on .pm-sub{margin-bottom:18px}
+ #top :is(#x,.pm) .pm-sub li:not(:first-child,.pm-model){border-top:1px solid #d8e2e8}
+ #top :is(#x,.pm) .pm-sub a{display:block;font-size:18px;line-height:1.4;padding-block:12px;color:#192832}
+ #top :is(#x,.pm) .pm-sub .pm-model a{padding-inline-start:18px;font-size:17px;padding-block:0 12px;color:#465d6a}
+ #top :is(#x,.pm) .pm-more a{color:#087e9f;font-weight:600}
+ /* projects and more information: one link per row, with its photo */
+ #top :is(#x,.pm-flat) .pm-row{gap:16px;min-height:88px}
+ #top :is(#x,.pm-flat) .pm-cat{padding-block:12px}
+ #top :is(#x,.pm-flat) .pm-thumb{width:92px;height:64px;flex:none;object-fit:cover;border-radius:6px}
+ #top :is(#x,.pm-flat) .pm-name{flex:1}
+ #top :is(#x,.pm-flat) .pm-item .pm-row .pm-arrow{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:5px;background:#30b4e8;color:#192832}
+ #top :is(#x,.pm-flat) .pm-arrow svg{width:18px;height:18px;stroke-width:1.8}
 }
-@media(min-width:601px) and (max-width:1100px){#top #mega-products .on .pm-photo{height:300px}}
-@media(prefers-reduced-motion:reduce){body #top #mega-products,#top #mega-products *{animation:none!important;transition:none!important}}
+@media(min-width:601px) and (max-width:1100px){#top :is(#x,.pm) .on .pm-photo{height:300px}}
+@media(prefers-reduced-motion:reduce){body #top :is(#x,.pm),#top :is(#x,.pm) *{animation:none!important;transition:none!important}}

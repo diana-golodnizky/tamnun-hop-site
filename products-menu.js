@@ -1,6 +1,5 @@
-// Products menu. Opening and closing the panel itself stays in app.js.
-const panel = document.querySelector('#mega-products');
-if (panel) {
+// The header menus: products, projects, more information. Opening and closing them stays in app.js.
+document.querySelectorAll('.mega-panel.pm').forEach(panel => {
   const wide = matchMedia('(min-width: 1101px)');
   const stage = panel.querySelector('.pm-stage');
   const all = panel.querySelector('.pm-all');
@@ -39,8 +38,10 @@ if (panel) {
     if (!item) return;
     panel.style.setProperty('--at', items.indexOf(item));
     const cat = item.querySelector('.pm-cat');
-    all.href = cat.getAttribute('href');
-    all.firstElementChild.textContent = item.dataset.all;
+    if (all) {
+      all.href = cat.getAttribute('href');
+      all.firstElementChild.textContent = item.dataset.all;
+    }
     photo(item.dataset.photo, item.dataset.position);
   };
 
@@ -77,6 +78,6 @@ if (panel) {
   });
 
   new MutationObserver(() => {
-    if (!panel.hidden) pick(wide.matches ? items.find(item => item.dataset.first) : null);
+    if (!panel.hidden) pick(wide.matches ? items.find(item => item.dataset.first) || items[0] : null);
   }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-}
+});
