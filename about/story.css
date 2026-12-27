@@ -80,14 +80,15 @@ dl div:after{opacity:1;transform-origin:100% 0;transform:scaleX(0);transition:tr
 /* carved in the stone: the sheet is one stone wide (400) and four courses high (200 each), and no joint crosses a word (story.js closes the two that would) */
 .wall.stone:not(.flat){display:block;width:400px;height:800px;mix-blend-mode:normal;color:#3d3831}
 .stone:not(.flat) :is(.l,p,dl,dl>div){position:absolute;margin:0;white-space:nowrap}
-.stone:not(.flat) .l{top:32px;right:9px;font-size:118px;font-weight:500;line-height:.98}.stone:not(.flat) .l+.l{right:411px}
+.stone:not(.flat) .l{top:42px;right:9px;font-size:118px;font-weight:500;line-height:.98}.stone:not(.flat) .l+.l{right:411px}
 .wall:not(.flat) :is(.l,dd){color:#5d564c;filter:url(#carve)}
 .wall:not(.flat) :is(p,dt){font-weight:500;text-shadow:-1px 1px 0 #ffffffb0}
-.stone:not(.flat) p{top:261px;right:20px;font-size:30px;line-height:37px}.stone:not(.flat) .row{display:block}
-.stone:not(.flat) dl{inset:0;width:auto;display:block}.stone:not(.flat) dl>div{top:408px;right:18px;padding:0}.stone:not(.flat) dl>div+div{right:262px}
+.stone:not(.flat) p{top:219px;right:20px;font-size:30px;line-height:37px}.stone:not(.flat) .row{display:block}
+.stone:not(.flat) dl{inset:0;width:auto;display:block}.stone:not(.flat) dl>div{top:408px;right:18px;padding:0}.stone:not(.flat) dl>div+div{right:282px}
 .stone:not(.flat) dl>div:before,.stone:not(.flat) dl>div:after{display:none}
 .stone:not(.flat) dd{font-size:106px;font-weight:500;line-height:1}.stone:not(.flat) dd small{font-size:38px}
 .stone:not(.flat) dt{margin-top:5px;font-size:23px;line-height:26px;max-width:none}
+.locks{display:block;white-space:nowrap}.stone:not(.flat) .locks{font-size:20px;letter-spacing:-.02em}.stone.flat .locks{font-size:min(3.4vw,16px);letter-spacing:-.02em}
 .stone.flat h2{white-space:nowrap}.stone.flat .l{display:inline-block;padding-inline:0;margin-block:-.2em}.stone.flat br{display:none}
 dl{margin:62px 0 0;width:640px;display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
 dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start;padding-top:22px}dl div:before,dl div:after{height:2px}dl div:nth-child(2){--i:3}

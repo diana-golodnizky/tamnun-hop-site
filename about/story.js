@@ -179,13 +179,15 @@ function words(ch){
   $('#about').style.opacity=1-span(ch,.005,.035);$('#veil').style.opacity=beats[0].v;
   document.body.classList.toggle('moved',ch>.05);document.body.classList.toggle('ended',i===7&&p>.96);
   shades.forEach((s,k)=>{let v=0;for(const b of beats)if(b!==beats[0])v=Math.max(v,b.v*SHADE[b.i][k]*(b===beats[1]&&k===0?0:1));s.style.opacity=v});
-  const e=span(p,.44,.8);if(i===3)$('#deg').textContent=Math.round(Math.max(0,Math.min(150,DEG(frameAt(ch)))))+'°';
+  const e=span(p,.44,.8);if(i===3)$('#deg').textContent=LOCKS.findLast(a=>DEG(frameAt(ch))>=a-3)+'°';
   if(i===4){const m=clamp(Math.floor(span(p,.52,.85)*5),0,4);steps.forEach((l,k)=>l.classList.toggle('on',k===m))}
   const c=Math.min(i,6);document.body.classList.toggle('hero-on-stage',narrow()||!(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
   if(c!==on){on=c;nav.forEach((a,k)=>a.classList.toggle('on',k===c));const n=$('#chapters'),a=nav[c];n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
 }
 // from the opening message to the first title, and from there on a little over one screen at a time
 $$('.go').forEach(b=>b.addEventListener('click',()=>scrollTo({top:chapter()<.06?hs[0]*.12:scrollY+innerHeight*1.2,behavior:still?'auto':'smooth'})));
+// The number shows the last locking angle the rack has reached. It also locks at 180, but in the film it opens to 150.
+const LOCKS=[0,90,130,150];
 // angle of the rack in the film, read off the clip: second in clip E -> degrees
 const ANG=[[0,0],[.7,0],[1.3,18],[1.7,35],[2,55],[2.35,85],[2.7,105],[3,120],[3.35,130],[3.7,138],[4.2,146],[4.8,150],[9,150]];
 function DEG(f){const c=clips.find(c=>c.name==='E');if(!c)return 0;const t=(f-c.from)/24;if(t<=0)return 0;let i=0;while(i<ANG.length-2&&t>ANG[i+1][0])i++;return mix(ANG[i][1],ANG[i+1][1],span(t,ANG[i][0],ANG[i+1][0]))}
