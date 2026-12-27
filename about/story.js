@@ -8,7 +8,7 @@ const secs=$$('main>section'), nav=$$('#chapters a'), steps=$$('.steps li'), sha
 const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind')}));
 
 // Clip K goes in through the helicopter's window, where 1987 stands in the reflection.
-// Clip P comes out of the hall to the city, Q flies on to the terrace on the nearest roof, all in one movement; T turns to its stone wall, where the words are, and then up to the pergola.
+// Clip P comes out of the hall to the city, Q flies on to the terrace on the nearest roof, all in one movement; U turns a little to its stone wall, where the words are, and then up to the pergola.
 // Clip J joins F to S: the opening profiles of F with the hall of S behind them, so the hall only ever moves forward.
 // F is used up to where J starts and S from where J ends ("cut" in film.json: pictures left out at the start of a clip).
 // [chapter, place in chapter 0-1, clip, second in clip]. Two stops on the same second hold the picture while people read.
@@ -19,8 +19,8 @@ const STOPS=[
  [3,0,'D',2.6],[3,.32,'D',6],[3,.44,'E',.7],[3,.8,'E',4.9],[3,.9,'E',5],
  [4,0,'F',2.8],[4,.22,'J',1.08],[4,.46,'S',1.6],[4,.86,'S',4.3],
  [5,0,'P',0],[5,.3,'P',2.7],[5,.84,'P',3],
- [6,0,'Q',1.5],[6,.33,'Q',5.5],[6,.5,'T',2.92],[6,.88,'T',3.1],
- [7,0,'T',3.6],[7,.5,'T',7.96],[7,1,'T',8]];
+ [6,0,'Q',1.5],[6,.31,'Q',5.5],[6,.54,'U',2.92],[6,.88,'U',3.1],
+ [7,0,'U',3.6],[7,.52,'U',7.96],[7,1,'U',8]];
 // how dark the scrim behind the words is, per chapter: right, bottom, top, centre
 const SHADE=[[.6,.25,0,0],[0,.6,0,0],[.6,0,0,0],[0,0,0,0],[0,0,0,1],[0,.95,.55,0],[0,0,0,0],[0,.9,0,.45]];
 const LIGHT=[0,0,0,1,0,0,1,0];
@@ -75,7 +75,7 @@ let W=0,H=0,D=1;
 function size(){D=Math.min(devicePixelRatio||1,narrow()?2:1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);shown=-1;for(const b of beats)if(b.wall)b.e.classList.toggle('flat',narrow())}
 addEventListener('resize',size);size();
 // on phones the picture fills the top 64%; this says which part of the wide frame to centre there, per chapter
-const FOCUS=[.42,.5,.4,.38,.5,.42,.24,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
+const FOCUS=[.42,.5,.4,.38,.5,.42,.3,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
 // wide screens: [chapter, zoom, move right, move down] makes room for the words
 const CAM=[[0,1.13,0,-.06],[.14,1.13,0,-.06],[.4,1.025,0,0],[2.2,1.025,0,0],[2.46,1.15,-.12,0],[2.84,1.15,-.12,0],[3.1,1.025,0,0],[8,1.025,0,0]];
 // 1987: while its words are on screen the camera stands back, so the whole number fits between them in any window
@@ -142,12 +142,12 @@ function front(p,f){const need=rect&&matData&&beats.some(b=>b.behind&&b.v>.01),m
   let c0=.702;sh(+shades[0].style.opacity,'#080f16',w,0,w*.48,0);c0=.878;sh(+shades[1].style.opacity,'#080f16',0,h,0,h*.42);sh(+shades[2].style.opacity,'#0a2536',0,0,0,h*.62)}
 // 2. walls: a flat sheet of type is laid on the stone and on the plaster, and moves with them. Corners in film pixels (1920 x 1080).
 // The stone sheet follows the joints: its corners are where they meet.
-const SHEET={E:[400,800],H:[540,403]},QUAD={E:[[1405,153],[1843,110],[1843,996],[1405,929]]};
-// where the words lie on the terrace wall: picture number (from the start of clip T), then the four corners
-const TRACK=[[0,2041.8,280.9,3422.0,-140.1,3422.0,1307.1,2041.8,851.6],[4,2031.3,282.0,3392.9,-133.7,3392.9,1299.9,2031.3,850.3],[8,2001.8,284.9,3312.8,-116.2,3312.8,1280.2,2001.8,846.7],[12,1957.0,289.4,3195.3,-90.8,3195.3,1251.5,1957.0,841.4],[16,1900.6,294.8,3054.4,-60.8,3054.4,1217.6,1900.6,834.9],[20,1836.1,300.7,2902.3,-28.9,2902.3,1181.7,1836.1,827.7],[24,1766.7,306.8,2748.2,2.6,2748.2,1146.1,1766.7,820.4],[28,1695.0,312.7,2598.7,32.3,2598.7,1112.6,1695.0,813.3],[32,1623.1,318.2,2457.9,59.5,2457.9,1082.0,1623.1,806.7],[36,1552.8,323.1,2328.1,83.6,2328.1,1054.8,1552.8,800.8],[40,1485.5,327.5,2210.4,104.5,2210.4,1031.2,1485.5,795.6],[44,1422.2,331.1,2105.4,122.4,2105.4,1011.0,1422.2,791.2],[48,1364.0,334.1,2013.3,137.4,2013.3,994.1,1364.0,787.6],[52,1311.8,336.4,1934.1,149.7,1934.1,980.3,1311.8,784.8],[56,1266.7,338.2,1868.0,159.5,1868.0,969.2,1266.7,782.6],[60,1229.6,339.6,1815.2,167.0,1815.2,960.8,1229.6,781.0],[64,1201.5,340.4,1776.3,172.3,1776.3,954.7,1201.5,780.0],[68,1183.8,340.9,1752.0,175.5,1752.0,951.1,1183.8,779.4],[72,1177.6,341.1,1743.6,176.6,1743.6,949.9,1177.6,779.2],[76,1177.9,341.1,1744.2,176.5,1744.3,950.1,1177.9,779.3],[80,1180.3,341.1,1748.5,175.9,1748.7,951.9,1180.3,780.4],[84,1186.4,341.1,1759.2,174.3,1759.9,956.5,1186.5,783.1],[88,1197.5,341.1,1779.0,171.4,1780.6,965.0,1197.8,788.1],[92,1214.9,341.1,1809.9,166.9,1812.9,978.1,1215.4,795.9],[96,1239.6,341.2,1853.7,160.6,1859.0,996.6,1240.5,806.9],[100,1272.7,341.6,1912.2,152.4,1920.8,1021.4,1274.2,821.4],[104,1315.0,342.3,1987.2,142.2,2000.4,1053.0,1317.5,839.8],[108,1367.6,343.4,2080.5,129.7,2100.2,1092.1,1371.5,862.3],[112,1431.3,345.2,2194.0,114.9,2222.7,1139.5,1437.1,889.2],[116,1506.9,347.5,2329.4,97.4,2370.4,1195.9,1515.4,920.7],[120,1594.9,350.6,2488.5,77.0,2546.2,1262.0,1607.1,956.8],[124,1695.7,354.3,2673.1,53.3,2753.0,1338.5,1712.7,997.5]];
+const SHEET={E:[400,800],H:[540,407]},QUAD={E:[[1405,153],[1843,110],[1843,996],[1405,929]]};
+// where the words lie on the terrace wall: picture number (from the start of clip U), then the four corners
+const TRACK=[[0,1829.2,290.8,2627.0,-16.3,2627.0,1089.2,1829.2,802.0],[4,1823.4,291.4,2616.2,-14.0,2616.2,1087.0,1823.4,801.5],[8,1807.1,292.9,2586.1,-7.6,2586.1,1080.7,1807.1,799.9],[12,1782.0,295.1,2540.2,2.0,2540.2,1071.1,1782.0,797.5],[16,1749.8,298.0,2482.4,14.0,2482.4,1059.3,1749.8,794.5],[20,1712.3,301.2,2416.5,27.5,2416.5,1045.9,1712.3,791.1],[24,1670.9,304.7,2345.9,41.7,2345.9,1032.0,1670.9,787.5],[28,1627.2,308.1,2273.3,55.9,2273.3,1017.9,1627.2,783.8],[32,1582.5,311.5,2201.1,69.7,2201.1,1004.3,1582.5,780.3],[36,1537.9,314.6,2131.2,82.6,2131.2,991.5,1537.9,777.0],[40,1494.5,317.5,2065.0,94.5,2065.0,979.8,1494.5,774.0],[44,1453.2,320.1,2003.6,105.2,2003.6,969.2,1453.2,771.3],[48,1414.9,322.3,1947.9,114.6,1947.9,960.0,1414.9,768.9],[52,1380.3,324.2,1898.8,122.6,1898.8,952.1,1380.3,767.0],[56,1350.2,325.7,1856.9,129.2,1856.9,945.5,1350.2,765.4],[60,1325.4,326.9,1822.9,134.4,1822.9,940.4,1325.4,764.1],[64,1306.6,327.7,1797.5,138.3,1797.5,936.6,1306.6,763.2],[68,1294.7,328.2,1781.5,140.6,1781.5,934.3,1294.7,762.7],[72,1290.5,328.4,1776.0,141.4,1776.0,933.5,1290.5,762.5],[76,1290.9,328.4,1776.5,141.3,1776.5,933.7,1290.9,762.7],[80,1293.0,328.3,1780.1,140.7,1780.3,935.4,1293.0,763.7],[84,1298.3,328.2,1789.1,139.1,1789.8,939.6,1298.5,766.3],[88,1308.1,328.1,1805.7,136.2,1807.3,947.3,1308.4,771.2],[92,1323.3,327.9,1831.3,131.7,1834.5,959.2,1324.0,778.6],[96,1344.8,327.7,1867.5,125.7,1873.0,976.0,1346.0,789.1],[100,1373.3,327.8,1915.4,117.9,1924.1,998.2,1375.3,803.0],[104,1409.6,328.1,1976.0,108.3,1989.2,1026.3,1412.7,820.6],[108,1454.2,328.9,2050.3,97.2,2069.6,1060.7,1458.8,842.0],[112,1507.6,330.4,2139.1,84.4,2166.4,1101.8,1514.3,867.4],[116,1570.2,332.6,2243.0,70.0,2280.8,1149.9,1579.6,897.0],[120,1642.2,335.8,2362.3,54.2,2413.7,1205.2,1655.0,930.7],[124,1723.4,339.9,2497.0,36.8,2565.7,1267.6,1740.6,968.4]];
 function moved(f){let i=0;while(i<TRACK.length-2&&f>TRACK[i+1][0])i++;const a=TRACK[i],b=TRACK[i+1],k=clamp((f-a[0])/(b[0]-a[0]));return[1,3,5,7].map(j=>[mix(a[j],b[j],k),mix(a[j+1],b[j+1],k)])}
 function lay(b,f){const flat=!rect;b.e.classList.toggle('flat',flat);if(flat){b.e.style.transform='';return}
-  const k=rect.w/1920/D,[SW,SH]=SHEET[b.wall],[p0,p1,p2,p3]=(b.wall==='H'?moved(f-clips.find(c=>c.name==='T').from):QUAD.E).map(([x,y])=>[x*k+rect.x/D,y*k+rect.y/D]);
+  const k=rect.w/1920/D,[SW,SH]=SHEET[b.wall],[p0,p1,p2,p3]=(b.wall==='H'?moved(f-clips.find(c=>c.name==='U').from):QUAD.E).map(([x,y])=>[x*k+rect.x/D,y*k+rect.y/D]);
   // unit square -> quad
   const dx1=p1[0]-p2[0],dx2=p3[0]-p2[0],dx3=p0[0]-p1[0]+p2[0]-p3[0],dy1=p1[1]-p2[1],dy2=p3[1]-p2[1],dy3=p0[1]-p1[1]+p2[1]-p3[1],q=dx1*dy2-dx2*dy1,G=(dx3*dy2-dx2*dy3)/q,Hh=(dx1*dy3-dx3*dy1)/q;
   const m=[p1[0]-p0[0]+G*p1[0],p1[1]-p0[1]+G*p1[1],0,G,p3[0]-p0[0]+Hh*p3[0],p3[1]-p0[1]+Hh*p3[1],0,Hh,0,0,1,0,p0[0],p0[1],0,1];
@@ -207,7 +207,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);if(beats[0].v>.004)soften(beats[0].v);front(pic,seen);close(pic,beats.find(b=>b.wall==='E').v);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
 (async()=>{
-  const all=await(await fetch('film.json?v=8')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
+  const all=await(await fetch('film.json?v=9')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
   clips=list.map(c=>{const o={...c,name:c.file[2],n:c.at.length,from,desc:Uint8Array.from(atob(c.head),x=>x.charCodeAt(0)),img:new Image()};from+=o.n;return o});
   build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster;total=from;
   first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster});
