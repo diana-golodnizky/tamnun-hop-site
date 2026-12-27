@@ -21,8 +21,7 @@ body #top .button{font-size:var(--landing-text-action);font-weight:700;line-heig
 body .site-header #navigation :is(a,button),body .mega-back,body .mega-all,body .mega-tile strong{font-size:15px;font-weight:500;line-height:1.65;letter-spacing:normal}
 body :is(.mega-tile small,.mega-feature small){font-size:15px;font-weight:400}
 body .mega-feature strong{font-size:var(--landing-text-card);font-weight:700;line-height:1.3}
-body #main .contact-phone{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
-@media(max-width:900px){body #main .hero-description p{font-size:16px}body #main .contact-phone{font-size:23px}}
+@media(max-width:900px){body #main .hero-description p{font-size:16px}}
 @media(600px < width <= 900px){body #main .hero-v2 h1{font-size:clamp(54px,7.6vw,70px)}}
 @media(max-width:650px){:root{--landing-text-body:17px;--landing-text-action:15px;--landing-text-question:18px;--landing-text-card:22px}body #main .partners>.wrap>p{font-size:16px}}
 @media(max-width:600px){body #main .hero-v2 h1{font-size:clamp(38px,10.5vw,62px)}}

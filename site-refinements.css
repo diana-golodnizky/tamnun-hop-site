@@ -37,8 +37,6 @@ body #main #needs .need:not([open]) .need-plus{color:#b3ebff}
 body #main :is(#contact,#quick-contact) :is(input:not([type=checkbox]),select,textarea){color:var(--text-inverse)}
 body #main :is(#contact,#quick-contact) :is(input,textarea)::placeholder{color:var(--contact-field-placeholder);opacity:1}
 body #main :is(#contact,#quick-contact) .consent a{color:var(--text-inverse-link)}
-body #main #contact .contact-direct-links .contact-phone{color:var(--text-primary)}
-body #main #contact .contact-direct-links .contact-phone svg{color:var(--text-link)}
 body #main :is(a.button,button.button,.solution-page-link,.project-topic-link,.hero-submit){color:var(--text-primary)}
 body #main :is(#hero-form-status,#form-status) a{color:var(--text-inverse-link);text-decoration:underline}
 body #top .restored-product-copy li a{color:var(--text-secondary)}

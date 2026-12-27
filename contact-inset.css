@@ -6,12 +6,16 @@ body #main #contact .contact-layout{display:grid;grid-template-columns:minmax(0,
 body #main #contact .contact-story{position:static;min-width:0;padding-top:48px}
 body #main #contact #contact-title{max-width:none;margin:0;font-size:var(--landing-text-section);font-weight:800;line-height:1.16;letter-spacing:-.045em}
 body #main #contact .contact-story>.contact-intro{width:100%;max-width:none;margin:28px 0 0;font-size:var(--landing-text-body);font-weight:300;line-height:1.65;letter-spacing:normal;color:var(--dark-copy);text-align:right}
-body #main #contact .contact-direct-links{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px;width:100%;margin:32px 0 0;padding-top:28px;border-top:1px solid #72b9ff26;direction:rtl}
-/* Restore the original landing-style direct-contact buttons. */
-body #main #contact .contact-direct-links .contact-phone{display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;min-height:46px;margin:0;padding:8px 12px;background:#ffffffed;border:1px solid #c5dce5;border-inline-start:3px solid var(--blue);border-radius:8px;color:var(--ink);font-size:20px;font-weight:500;line-height:1.15;letter-spacing:normal;text-decoration:none;white-space:nowrap;box-shadow:none;transition:background-color .2s,border-color .2s}
-body #main #contact .contact-direct-links .contact-phone:is(:hover,:focus-visible){background:#fff;border-color:var(--blue)}
-body #main #contact .contact-direct-links .contact-phone svg{width:24px;height:24px;flex:0 0 24px;color:var(--blue)}
-body #main #contact .contact-direct-links .contact-whatsapp svg{fill:currentColor;stroke:none}
+/* Phone and WhatsApp: the same lines as the contact page's card (.pg-contact-card in pages.css). */
+body #main #contact .contact-lines{margin:28px 0 0;padding:12px 0 0;font-weight:400;text-align:right;color:#fff;border-top:1px solid #72b9ff26;list-style:none}
+body #main #contact .contact-lines li{margin:0;padding:0}
+body #main #contact .contact-lines li+li{border-top:1px solid #ffffff1f}
+body #main #contact .contact-lines a{display:flex;align-items:center;gap:16px;min-height:79px;color:#fff;text-decoration:none}
+body #main #contact .contact-lines .pg-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:8px;background:#30b4e829}
+body #main #contact .contact-lines .pg-ic svg{width:20px;height:20px;stroke:none}
+body #main #contact .contact-lines small{display:block;margin-bottom:2px;font-size:14px;line-height:19px;color:#dde8ee}
+body #main #contact .contact-lines strong{display:block;font-size:19px;font-weight:500;line-height:26px}
+@media(max-width:1180px){body #main #contact .contact-lines strong{font-size:17px}}
 body #main #contact .contact-form-panel{width:100%;max-width:none;min-width:0;margin:0;padding:32px;background:#ffffff0d;border:1px solid #72b9ff26;border-radius:8px;box-shadow:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 body #main #contact #contact-form{display:flex;flex-direction:column;gap:16px;width:100%;max-width:none;margin:0}
 body #main #contact .contact-form-panel h3{margin:0;padding-bottom:20px;border-bottom:1px solid #ffffff20;font-size:32px;font-weight:600;line-height:1.35;letter-spacing:-.025em;text-align:right;color:#f4f7f9}
@@ -40,8 +44,6 @@ body #main #contact .form-status:not(:empty){margin:0;color:#f4f7f9;font-size:16
  body #main #contact .contact-story{padding-top:40px}
  body #main #contact .contact-form-panel{padding:24px}
  body #main #contact .form-row{gap:16px 20px}
- body #main #contact .contact-direct-links{gap:12px}
- body #main #contact .contact-direct-links .contact-phone{font-size:19px}
 }
 @media(max-width:800px){
  body #main #contact{padding-block:56px}
@@ -49,14 +51,12 @@ body #main #contact .form-status:not(:empty){margin:0;color:#f4f7f9;font-size:16
  body #main #contact .contact-story{padding:0}
  body #main #contact #contact-title{font-size:var(--landing-text-section)}
  body #main #contact .contact-story>.contact-intro{max-width:640px;margin-top:24px;font-size:var(--landing-text-body)}
- body #main #contact .contact-direct-links{margin-top:28px;padding-top:24px}
 }
 @media(max-width:500px){
  body #main #contact{padding-block:48px}
  body #main #contact .contact-layout{gap:28px}
  body #main #contact #contact-title{font-size:var(--landing-text-section);line-height:1.24}
  body #main #contact .contact-story>.contact-intro{font-size:var(--landing-text-body);line-height:1.65}
- body #main #contact .contact-direct-links{gap:12px;flex-wrap:wrap}
  body #main #contact .contact-form-panel{padding:22px 20px}
  body #main #contact #contact-form{gap:16px}
  body #main #contact .form-row{grid-template-columns:1fr;gap:16px}
