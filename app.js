@@ -34,14 +34,16 @@ const triggers=[...document.querySelectorAll('.nav-trigger')],panels=[...documen
 document.querySelector('[data-open-products]')?.addEventListener('click',()=>{
  const productsTrigger=document.querySelector('[aria-controls="mega-products"].nav-trigger');
  if(productsTrigger.getAttribute('aria-expanded')!=='true')productsTrigger.click();
- document.querySelector('#mega-products .pm-cat').focus({preventScroll:true});
+ document.querySelector('#mega-products .pm-cat[href]').focus({preventScroll:true});
 });
 let activeTrigger=null;
 function syncBackdrop(){const open=!!activeTrigger||nav.classList.contains('open');backdrop.hidden=!open;document.body.classList.toggle('navigation-open',open);document.body.classList.toggle('mobile-navigation-open',mobile.matches&&open)}
 function closePanel(returnFocus=false){const previous=activeTrigger;panels.forEach(p=>p.hidden=true);triggers.forEach(t=>t.setAttribute('aria-expanded','false'));activeTrigger=null;header.classList.remove('submenu-open');syncBackdrop();if(returnFocus&&previous)previous.focus()}
 function closeMenu(returnFocus=false){closePanel();nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','פתיחת תפריט');syncBackdrop();if(returnFocus)menu.focus()}
-triggers.forEach(trigger=>trigger.addEventListener('click',event=>{const wasOpen=trigger===activeTrigger;closePanel();if(wasOpen)return;activeTrigger=trigger;trigger.setAttribute('aria-expanded','true');const panel=document.getElementById(trigger.getAttribute('aria-controls'));panel.hidden=false;header.classList.add('submenu-open');syncBackdrop();if(mobile.matches)panel.querySelector('.mega-back').focus();else if(event.detail===0)panel.querySelector('a')?.focus({preventScroll:true})}));
+triggers.forEach(trigger=>trigger.addEventListener('click',event=>{const wasOpen=trigger===activeTrigger;closePanel();if(wasOpen)return;activeTrigger=trigger;trigger.setAttribute('aria-expanded','true');const panel=document.getElementById(trigger.getAttribute('aria-controls'));panel.hidden=false;header.classList.add('submenu-open');syncBackdrop();if(mobile.matches)panel.querySelector('.mega-back').focus();else if(event.detail===0)panel.querySelector('a[href]')?.focus({preventScroll:true})}));
 menu.addEventListener('click',()=>{if(nav.classList.contains('open')){closeMenu();return}nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','סגירת תפריט');syncBackdrop()});
+// The words beside the arrows open the same menu; they lead to no page.
+document.querySelectorAll('.nav-split>a:not([href])').forEach(word=>word.addEventListener('click',()=>word.nextElementSibling.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}))));
 document.querySelectorAll('.mega-back').forEach(button=>button.addEventListener('click',()=>closePanel(true)));
 backdrop.addEventListener('click',()=>closeMenu());
 header.addEventListener('click',e=>{if(e.target.closest('a[href]'))closeMenu()});
