@@ -8,7 +8,7 @@ const secs=$$('main>section'), nav=$$('#chapters a'), steps=$$('.steps li'), sha
 const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind')}));
 
 // Clip K goes in through the helicopter's window, where 1987 stands in the reflection.
-// Clip P comes out of the hall to the city, Q flies on to the terrace on the nearest roof, all in one movement; V moves in to the stone wall that faces the camera, where the words are, and then up to the pergola.
+// Clip X comes out of the hall to the city, Y flies on to the terrace on the nearest roof, all in one movement; W moves in to the stone wall that faces the camera, where the words are, and then up to the pergola.
 // Clip J joins F to S: the opening profiles of F with the hall of S behind them, so the hall only ever moves forward.
 // F is used up to where J starts and S from where J ends ("cut" in film.json: pictures left out at the start of a clip).
 // [chapter, place in chapter 0-1, clip, second in clip]. Two stops on the same second hold the picture while people read.
@@ -18,9 +18,9 @@ const STOPS=[
  [2,0,'C',1.7],[2,.46,'C',6.6],[2,.82,'C',7],
  [3,0,'D',2.6],[3,.32,'D',6],[3,.44,'E',.7],[3,.8,'E',4.9],[3,.9,'E',5],
  [4,0,'F',2.8],[4,.22,'J',1.08],[4,.46,'S',1.6],[4,.86,'S',4.3],
- [5,0,'P',0],[5,.3,'P',2.7],[5,.84,'P',3],
- [6,0,'Q',1.5],[6,.31,'Q',5.5],[6,.54,'V',3.42],[6,.88,'V',3.58],
- [7,0,'V',4],[7,.52,'V',7.46],[7,1,'V',7.5]];
+ [5,0,'X',0],[5,.3,'X',2.7],[5,.84,'X',3],
+ [6,0,'Y',1.5],[6,.31,'Y',5.5],[6,.54,'W',3.42],[6,.88,'W',3.58],
+ [7,0,'W',4],[7,.52,'W',7.46],[7,1,'W',7.5]];
 // how dark the scrim behind the words is, per chapter: right, bottom, top, centre
 const SHADE=[[.6,.25,0,0],[0,.6,0,0],[.6,0,0,0],[0,0,0,0],[0,0,0,1],[0,.95,.55,0],[0,0,0,0],[0,.9,0,.45]];
 const LIGHT=[0,0,0,1,0,0,1,0];
@@ -143,11 +143,11 @@ function front(p,f){const need=rect&&matData&&beats.some(b=>b.behind&&b.v>.01),m
 // 2. walls: a flat sheet of type is laid on the stone and on the plaster, and moves with them. Corners in film pixels (1920 x 1080).
 // The stone sheet follows the joints: its corners are where they meet.
 const SHEET={E:[400,800],H:[540,540]},QUAD={E:[[1405,153],[1843,110],[1843,996],[1405,929]]};
-// where the words lie on the terrace wall: picture number (from the start of clip V), then the four corners
+// where the words lie on the terrace wall: picture number (from the start of clip W), then the four corners
 const TRACK=[[0,1057.0,424.0,1247.0,424.0,1247.0,614.0,1057.0,614.0],[4,1057.4,423.5,1248.4,423.5,1248.4,614.6,1057.4,614.6],[8,1058.4,422.1,1252.5,422.1,1252.5,616.2,1058.4,616.2],[12,1060.1,419.8,1259.1,419.8,1259.1,618.8,1060.1,618.8],[16,1062.5,416.7,1268.1,416.7,1268.1,622.3,1062.5,622.3],[20,1065.4,412.7,1279.4,412.7,1279.4,626.8,1065.4,626.8],[24,1068.9,408.0,1293.0,408.0,1293.0,632.1,1068.9,632.1],[28,1073.0,402.5,1308.8,402.5,1308.8,638.3,1073.0,638.3],[32,1077.6,396.3,1326.6,396.3,1326.6,645.4,1077.6,645.4],[36,1082.7,389.4,1346.4,389.4,1346.4,653.2,1082.7,653.2],[40,1088.3,381.9,1368.0,381.9,1368.0,661.7,1088.3,661.7],[44,1094.2,373.9,1391.1,373.9,1391.1,670.8,1094.2,670.8],[48,1100.5,365.5,1415.4,365.5,1415.4,680.3,1100.5,680.3],[52,1107.0,356.8,1440.4,356.8,1440.4,690.2,1107.0,690.2],[56,1113.5,348.0,1465.6,348.0,1465.6,700.1,1113.5,700.1],[60,1119.9,339.4,1490.4,339.4,1490.4,709.9,1119.9,709.9],[64,1126.0,331.2,1513.9,331.2,1513.9,719.1,1126.0,719.1],[68,1131.5,323.8,1535.3,323.8,1535.3,727.5,1131.5,727.5],[72,1136.2,317.4,1553.5,317.4,1553.5,734.7,1136.2,734.7],[76,1139.9,312.5,1567.7,312.5,1567.7,740.3,1139.9,740.3],[80,1142.3,309.3,1576.9,309.3,1576.9,743.9,1142.3,743.9],[84,1143.1,308.2,1580.1,308.2,1580.1,745.2,1143.1,745.2],[88,1144.5,310.6,1581.1,310.6,1581.2,747.2,1144.5,747.2],[92,1148.5,317.7,1583.9,317.4,1584.3,752.8,1148.6,752.8],[96,1154.9,328.7,1588.4,328.1,1589.3,761.7,1155.1,761.8],[100,1163.3,343.3,1594.5,342.3,1595.9,773.4,1163.7,773.7],[104,1173.5,360.8,1601.8,359.4,1604.0,787.7,1174.1,788.1],[108,1185.1,380.7,1610.3,378.9,1613.4,804.1,1186.0,804.5],[112,1198.0,402.5,1619.8,400.3,1623.8,822.1,1199.2,822.6],[116,1211.7,425.6,1630.0,423.0,1635.2,841.5,1213.4,842.0],[120,1226.1,449.7,1640.9,446.7,1647.2,861.8,1228.3,862.4],[124,1241.0,474.3,1652.3,471.0,1659.8,882.8,1243.7,883.3],[128,1256.0,499.0,1664.0,495.5,1672.8,904.1,1259.4,904.5],[132,1271.1,523.5,1675.8,519.8,1685.9,925.5,1275.2,925.6]];
 function moved(f){let i=0;while(i<TRACK.length-2&&f>TRACK[i+1][0])i++;const a=TRACK[i],b=TRACK[i+1],k=clamp((f-a[0])/(b[0]-a[0]));return[1,3,5,7].map(j=>[mix(a[j],b[j],k),mix(a[j+1],b[j+1],k)])}
 function lay(b,f){const flat=!rect;b.e.classList.toggle('flat',flat);if(flat){b.e.style.transform='';return}
-  const k=rect.w/1920/D,[SW,SH]=SHEET[b.wall],[p0,p1,p2,p3]=(b.wall==='H'?moved(f-clips.find(c=>c.name==='V').from):QUAD.E).map(([x,y])=>[x*k+rect.x/D,y*k+rect.y/D]);
+  const k=rect.w/1920/D,[SW,SH]=SHEET[b.wall],[p0,p1,p2,p3]=(b.wall==='H'?moved(f-clips.find(c=>c.name==='W').from):QUAD.E).map(([x,y])=>[x*k+rect.x/D,y*k+rect.y/D]);
   // unit square -> quad
   const dx1=p1[0]-p2[0],dx2=p3[0]-p2[0],dx3=p0[0]-p1[0]+p2[0]-p3[0],dy1=p1[1]-p2[1],dy2=p3[1]-p2[1],dy3=p0[1]-p1[1]+p2[1]-p3[1],q=dx1*dy2-dx2*dy1,G=(dx3*dy2-dx2*dy3)/q,Hh=(dx1*dy3-dx3*dy1)/q;
   const m=[p1[0]-p0[0]+G*p1[0],p1[1]-p0[1]+G*p1[1],0,G,p3[0]-p0[0]+Hh*p3[0],p3[1]-p0[1]+Hh*p3[1],0,Hh,0,0,1,0,p0[0],p0[1],0,1];
@@ -207,7 +207,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);if(beats[0].v>.004)soften(beats[0].v);front(pic,seen);close(pic,beats.find(b=>b.wall==='E').v);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
 (async()=>{
-  const all=await(await fetch('film.json?v=10')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
+  const all=await(await fetch('film.json?v=11')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
   clips=list.map(c=>{const o={...c,name:c.file[2],n:c.at.length,from,desc:Uint8Array.from(atob(c.head),x=>x.charCodeAt(0)),img:new Image()};from+=o.n;return o});
   build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster;total=from;
   first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster});
