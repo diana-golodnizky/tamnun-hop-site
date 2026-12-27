@@ -7,23 +7,28 @@ if (panel) {
   const items = [...panel.querySelectorAll('.pm-item')];
   let shown = '', timer = 0;
 
-  // Each photo opens over the last one like slats, inside one fixed frame.
+  // Each photo fades in over the last one, inside one fixed frame.
   const photo = (src, position) => {
     if (!wide.matches || !src || src === shown) return;
+    const first = !shown;
     shown = src;
-    stage.querySelectorAll('.was').forEach(old => old.remove());
-    stage.querySelectorAll('.on').forEach(old => { old.className = 'was'; });
     const image = new Image();
     image.alt = '';
     image.src = src;
     if (position) image.style.objectPosition = position;
-    stage.append(image);
     image.decode().catch(() => {}).then(() => {
+      if (shown !== src) return;
+      const old = [...stage.children];
+      stage.append(image);
+      if (first) image.style.transition = 'none';
       image.getBoundingClientRect();
-      if (image.isConnected && shown === src) image.className = 'on';
+      old.forEach(photo => { photo.className = 'was'; });
+      image.className = 'on';
+      setTimeout(() => { old.forEach(photo => photo.remove()); image.style.transition = ''; }, first ? 0 : 1000);
     });
   };
 
+  items.forEach((item, i) => item.style.setProperty('--n', i));
   const clearModel = () => panel.querySelectorAll('.pm-sub a.on').forEach(link => link.classList.remove('on'));
   const pick = item => {
     items.forEach(other => {
@@ -32,6 +37,7 @@ if (panel) {
     });
     clearModel();
     if (!item) return;
+    panel.style.setProperty('--at', items.indexOf(item));
     const cat = item.querySelector('.pm-cat');
     all.href = cat.getAttribute('href');
     all.firstElementChild.textContent = item.dataset.all;
