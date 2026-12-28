@@ -435,6 +435,10 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
 .pg-contact .pg-consent input:hover{outline:2px solid #8fdcff;outline-offset:2px}
 .pg.pg .pg-contact .pg-consent input:focus{outline:1px solid #2ab3df;outline-offset:1px}
 .pg-form-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:auto}
+.pg-honey{display:none}
+.pg-form .pg-btn[aria-disabled=true]{opacity:.65;cursor:progress}
+.pg-form .pg-send-error{margin-top:-8px!important;font-size:16px;line-height:23px}
+.pg-send-error a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .pg-form .pg-consent{margin:0;display:flex;align-items:center;gap:12px;font-size:16px;line-height:22px;color:var(--copy);cursor:pointer}
 .pg-consent a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;transition:color .2s ease}
 .pg-consent a:hover{color:var(--active,#087e9f)}
