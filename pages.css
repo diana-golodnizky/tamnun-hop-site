@@ -368,12 +368,14 @@ body .pg .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:
 .pg-dark .pg-chip small{color:var(--on-dark)}
 .pg-dark .pg-chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:var(--ink)}
 .pg-dark .pg-chip[aria-pressed=true] small{color:var(--ink)}
-.pg-dark .pg-card:not(.is-wide){border-color:var(--glass-line);background:#14222d;color:#fff}
+/* lifted off the ground: a clearly lighter face, a visible edge and a deep shadow */
+.pg-dark .pg-card{box-shadow:0 0 0 1px #8cc8ff4d,0 22px 44px -8px #000000b3}
+.pg-dark .pg-card:not(.is-wide){border-color:transparent;background:#2a4152;color:#fff}
 .pg-dark .pg-card .pg-read{color:var(--on-dark)}
 .pg-dark .pg-foot .pg-line{background:#ffffff26}
 .pg-dark .pg-foot p{color:var(--on-dark)}
 @media(hover:hover){
- .pg-dark .pg-card:not(.is-wide):hover{background:#1f2e39;box-shadow:0 16px 40px #0006}
+ .pg-dark .pg-card:not(.is-wide):hover{background:#355164;box-shadow:0 26px 50px -6px #000000cc}
  .pg-dark .pg-card:not(.is-wide):hover .pg-read{color:#fff}
 }
 .pg .pg-dark .pg-card.boa-action{transition:border-color .45s var(--ease),background-color .45s var(--ease),box-shadow .45s var(--ease)!important}
