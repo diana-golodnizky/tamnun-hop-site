@@ -297,14 +297,17 @@ if(jobs){
  $$('input[name=job]').forEach(input=>input.addEventListener('change',()=>choose(Object.keys(jobs).find(key=>jobs[key].title===input.value))));
 }
 
-/* ---- Forms: validated here, sent through WhatsApp like the home page ---- */
+/* ---- Forms: validated here, sent straight to the business's email by FormSubmit (formsubmit.co) ----
+   Changing the address: the first submission to a new one only sends it a confirmation email,
+   and forms reach it after the link there is clicked. Until then visitors get the WhatsApp way out. */
+const FORM_URL='https://formsubmit.co/ajax/info@tamnun-hop.co.il',FILE_LIMIT=10*1024*1024;
 $$('form.pg-form').forEach(form=>{
  form.noValidate=true;
  const file=$('input[type=file]',form),drop=$('.pg-drop',form),jobsForm=form.dataset.kind==='jobs';
  const chosen=()=>file?.files?.[0]?.name||'';
  if(file){
   const label=$('[data-file]',drop),rest=label.textContent;
-  file.addEventListener('change',()=>{label.textContent=chosen()||rest});
+  file.addEventListener('change',()=>{label.textContent=chosen()||rest;checkFile()});
   for(const type of ['dragover','dragenter'])drop.addEventListener(type,event=>{event.preventDefault();drop.classList.add('is-over')});
   drop.addEventListener('dragleave',()=>drop.classList.remove('is-over'));
   drop.addEventListener('drop',event=>{event.preventDefault();drop.classList.remove('is-over');if(event.dataTransfer.files.length){file.files=event.dataTransfer.files;file.dispatchEvent(new Event('change'))}});
@@ -321,25 +324,50 @@ $$('form.pg-form').forEach(form=>{
   phone:value=>/^[\d\s()+-]+$/.test(value)&&value.replace(/\D/g,'').length>=9&&value.replace(/\D/g,'').length<=15?'':value?'יש למלא מספר טלפון תקין':'יש למלא מספר טלפון',
   email:value=>/^\S+@\S+\.\S+$/.test(value)?'':value?'יש למלא כתובת אימייל תקינה':'יש למלא כתובת אימייל',
  };
+ const checkFile=()=>!file||fail(file,(file.files[0]?.size||0)<FILE_LIMIT?'':'הקובץ גדול מדי. אפשר לצרף קובץ עד 10MB');
  const check=name=>{const input=form.elements[name];return !input||fail(input,rules[name](input.value.trim()))};
  for(const name of Object.keys(rules))form.elements[name]?.addEventListener('input',()=>{if(form.elements[name].getAttribute('aria-invalid')==='true')check(name)});
  const consent=form.elements.consent,checkConsent=()=>fail(consent,consent.checked?'':'יש לאשר את מדיניות הפרטיות');
  consent.addEventListener('change',checkConsent);
- form.addEventListener('submit',event=>{
+ const deliver=async(data,get)=>{
+  const mail=new FormData(),add=(name,value)=>{if(value)mail.append(name,value)};
+  add('_subject',jobsForm?`מועמדות חדשה מהאתר: ${get('job')}`:`פנייה חדשה מהאתר: ${get('subject')}`);
+  add('_template','table');add('_captcha','false');add('_honey',get('_honey'));
+  add('שם',get('name'));add('טלפון',get('phone'));add('email',get('email'));
+  add(jobsForm?'משרה':'נושא',get(jobsForm?'job':'subject'));add('הודעה',get('message'));
+  add('מדיניות הפרטיות','אושרה');
+  if(chosen())mail.append('attachment',file.files[0]);
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),chosen()?90000:30000);
+  try{
+   const reply=await fetch(FORM_URL,{method:'POST',headers:{Accept:'application/json'},body:mail,signal:stop.signal});
+   return reply.ok&&String((await reply.json()).success)==='true';
+  }catch{return false}finally{clearTimeout(timer)}
+ };
+ let busy=false;
+ form.addEventListener('submit',async event=>{
   event.preventDefault();
-  const valid=[...Object.keys(rules).map(check),checkConsent()].every(Boolean);
+  if(busy)return;
+  const valid=[...Object.keys(rules).map(check),checkFile(),checkConsent()].every(Boolean);
   if(!valid){$('[aria-invalid=true]',form)?.focus();return}
   const data=new FormData(form),get=name=>String(data.get(name)||'').trim();
   const lines=jobsForm?[`שלום תמנון הופ, אשמח להגיש מועמדות למשרת ${get('job')}.`]:[`שלום תמנון הופ, אשמח לשוחח על ${get('subject')}.`];
   lines.push(`שם: ${get('name')}`,`טלפון: ${get('phone')}`);
   if(get('email'))lines.push(`אימייל: ${get('email')}`);
   if(get('message'))lines.push(`הודעה: ${get('message')}`);
-  const url='https://wa.me/972548006030?text='+encodeURIComponent(lines.join('\n'));
+  const button=$('button[type=submit]',form),caption=$('span',button),rest=caption.textContent;
+  $('.pg-send-error',form)?.remove();
+  busy=true;button.setAttribute('aria-disabled','true');caption.textContent='שולחים...';
+  const delivered=await deliver(data,get);
+  busy=false;button.removeAttribute('aria-disabled');caption.textContent=rest;
+  if(!delivered){
+   const note=document.createElement('p'),chat=document.createElement('a');
+   note.className='pg-error pg-send-error';note.setAttribute('role','alert');
+   chat.href='https://wa.me/972548006030?text='+encodeURIComponent(lines.join('\n'));chat.target='_blank';chat.rel='noopener';chat.textContent='לשלוח את הפרטים ב-WhatsApp';
+   note.append('השליחה לא הצליחה. אפשר לנסות שוב, או ',chat);
+   $('.pg-form-end',form).after(note);return;
+  }
   const sent=$('template',form).content.cloneNode(true);
-  $('[data-open]',sent).href=url;
-  const note=$('[data-cv]',sent);if(note)note.hidden=!chosen();
   form.style.minHeight=`${form.offsetHeight}px`;form.replaceChildren(sent);
   const heading=$('h2',form);heading.tabIndex=-1;heading.focus({preventScroll:true});glide(form);
-  open(url,'_blank','noopener,noreferrer');
  });
 });
