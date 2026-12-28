@@ -360,6 +360,8 @@ body .pg .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:
 
 /* The articles list stands on plain white, like the opening above it, so it needs less space on top. */
 .pg-page-articles .pg-list{padding-top:clamp(20px,2.8vw,44px);background:#fff}
+/* Its cards take the site's light grey card colour. */
+.pg-page-articles .pg-list .pg-card:not(.is-wide){background:var(--light)}
 
 /* The projects list on the dark ground: glass cards, light text. The glows keep a
    fixed reach, because the list grows long with "more". */
