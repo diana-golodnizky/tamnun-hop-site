@@ -358,7 +358,7 @@ body .pg .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:
 .pg-foot .pg-line i{width:100%;transform:scaleX(var(--done,.4));transform-origin:right}
 .pg-foot p{font-size:15px;line-height:20px;color:var(--copy)}
 
-/* The projects list on the dark ground: glass cards, light text. The glows keep a
+/* The projects and articles lists on the dark ground: glass cards, light text. The glows keep a
    fixed reach, because the list grows long with "more". */
 .pg-dark.pg-list{background:radial-gradient(76vw 900px at 92% 60px,#30b4e847,#30b4e800),radial-gradient(76vw 900px at 3% calc(100% - 60px),#ff9c3636,#ff9c3600),var(--dark)}
 .pg-dark .pg-chip{border-color:#72b9ff40;background:var(--glass);color:#fff}
@@ -374,6 +374,11 @@ body .pg .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:
  .pg-dark .pg-card:not(.is-wide):hover .pg-read{color:#fff}
 }
 .pg .pg-dark .pg-card.boa-action{transition:border-color .45s var(--ease),background-color .45s var(--ease),box-shadow .45s var(--ease)!important}
+.pg-dark .pg-card .pg-empty{background:#1d303b;color:#8fb0c0}
+.pg-dark .pg-card time{color:var(--on-dark)}
+/* Two dark sections in a row (articles) read as one ground: cyan above, orange below, no seam. */
+.pg-dark.pg-list:has(+.pg-dark){background:radial-gradient(76vw 900px at 92% 60px,#30b4e847,#30b4e800),var(--dark)}
+.pg-dark.pg-list+.pg-dark{background:radial-gradient(78.4% 76.3% at 3% 92%,#ff9c3636,#ff9c3600),var(--dark)}
 
 /* One article. */
 .pg-read-bar{position:sticky;top:var(--header-h,80px);z-index:20;height:3px;background:var(--line)}
