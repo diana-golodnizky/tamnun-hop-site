@@ -26,17 +26,3 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky-contact>a>.sticky-label,.back-top{transition:none}}
 /* The arrow points up from the first paint: on the home page it is measured while still hidden. */
 body .back-top .boa-icon-window{--boa-rest-transform:rotate(90deg)!important}
-/* The floating buttons keep to the page's side margin, and step aside where a picture or a card fills it (app.js). */
-@media(min-width:901px){
- .sticky-contact{left:max(4px,min(15px,calc(4.4444vw - 52px)))}
- .back-top{right:max(4px,min(15px,calc(4.4444vw - 50px)))}
-}
-@media(min-width:901px) and (max-width:1259px){
- .sticky-contact{left:max(2px,calc(4.4444vw - 42px))}
- .sticky-contact>a{width:38px;height:42px}
- .sticky-contact>a>.sticky-label{left:46px}
- .back-top{right:max(2px,calc(4.4444vw - 42px));width:38px;height:42px}
-}
-.sticky-contact{transition:opacity .25s,visibility .25s}
-@media(min-width:901px){.sticky-contact.is-aside{opacity:0;visibility:hidden;pointer-events:none}}
-body .back-top.is-aside{opacity:0;visibility:hidden;pointer-events:none}
