@@ -30,6 +30,33 @@ document.querySelector('[data-home-link]')?.addEventListener('click',returnToHer
 let scrollFrame=false;
 function updateScroll(){if(scrollFrame)return;scrollFrame=true;requestAnimationFrame(()=>{const y=scrollY,showBackTop=y>650;header.classList.toggle('scrolled',y>12);if(backTop){backTop.classList.toggle('visible',showBackTop);backTop.setAttribute('aria-hidden',String(!showBackTop));backTop.tabIndex=showBackTop?0:-1}scrollFrame=false})}
 addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+// Floating buttons never cover content. Beside a full-width picture or card they step aside;
+// on phones, where there is no margin, the way back to the top shows while scrolling up and leaves when reading.
+const rail=$('.sticky-contact'),phone=matchMedia('(max-width: 900px)');
+const fills='.pg-windows,.pg-track,.pg-belt,.architecture-world,.company-portrait,.engineering-media,.partner-box,.testimonials-marquee,.footer-follow,.footer-brand';
+let asideFrame=0,lastY=scrollY,idle=0;
+function stepAside(){
+ asideFrame=0;
+ const boxes=[...document.querySelectorAll(fills)].map(item=>item.getBoundingClientRect());
+ for(const control of [rail,backTop]){
+  if(!control||(control===backTop&&phone.matches))continue;
+  const own=control.getBoundingClientRect();if(!own.width)continue;
+  control.classList.toggle('is-aside',boxes.some(box=>box.width&&box.left<own.right+4&&box.right>own.left-4&&box.top<own.bottom+8&&box.bottom>own.top-8));
+ }
+}
+const queueAside=()=>{asideFrame||=requestAnimationFrame(stepAside)};
+function phoneBackTop(){
+ const y=scrollY,up=y<lastY-2,down=y>lastY+2,end=y+innerHeight>=document.documentElement.scrollHeight-60;
+ if(!up&&!down)return;
+ lastY=y;clearTimeout(idle);
+ backTop.classList.toggle('is-aside',!up&&!end);
+ if(up&&!end)idle=setTimeout(()=>{if(phone.matches&&document.activeElement!==backTop)backTop.classList.add('is-aside')},1800);
+}
+if(rail&&backTop&&header){
+ const refresh=()=>{clearTimeout(idle);if(phone.matches)backTop.classList.add('is-aside');queueAside()};
+ addEventListener('scroll',()=>{if(phone.matches)phoneBackTop();queueAside()},{passive:true});
+ addEventListener('resize',queueAside);addEventListener('load',queueAside);phone.addEventListener('change',refresh);refresh();
+}
 const triggers=[...document.querySelectorAll('.nav-trigger')],panels=[...document.querySelectorAll('.mega-panel')],mobile=matchMedia('(max-width: 1100px)');
 document.querySelector('[data-open-products]')?.addEventListener('click',()=>{
  const productsTrigger=document.querySelector('[aria-controls="mega-products"].nav-trigger');
