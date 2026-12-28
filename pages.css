@@ -533,29 +533,37 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
 .pg-lightbox img{width:100%;height:auto}
 .pg-lightbox button{position:absolute;top:12px;left:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:var(--blue);color:var(--ink)}
 .pg-lightbox[open]{animation:pg-rise .6s cubic-bezier(.16,1,.3,1)}
-/* Projects: the large photo with its name and the way to ask about it */
+/* Projects: the large photo, more photos of the same project, and its details */
 .pg-page-projects :is(.pg-card,.pg-feature .pg-btn){cursor:pointer}
 .pg-page-projects .pg-card:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-.pg-viewer{width:min(1240px,calc(100% - 40px));padding:0;overflow:hidden}
-.pg-viewer[open]{display:flex;flex-direction:column}
-.pg-viewer-photo{height:min(66vh,720px);background:var(--dark)}
-.pg-viewer .pg-viewer-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.pg-viewer{width:min(1240px,calc(100% - 40px));max-height:calc(100dvh - 32px);padding:0;overflow:hidden auto}
+.pg-viewer [hidden]{display:none!important}
+.pg-viewer-photo{position:relative;height:min(56vh,640px);background:var(--dark)}
+.pg-viewer .pg-viewer-photo>img{display:block;width:100%;height:100%;object-fit:contain}
 .pg-viewer>button[data-close]{z-index:1}
-.pg-viewer-copy{display:flex;align-items:center;gap:24px 32px;padding:24px 32px}
-.pg-viewer-copy>div:first-child{flex:1;min-width:0}
-.pg-viewer-meta{display:flex;gap:16px;font-size:14px;line-height:19px;color:var(--on-dark)}
-.pg-viewer-meta b{font-weight:600;color:var(--blue)}
-.pg-viewer h2{margin-top:6px;font-size:clamp(24px,2.1vw,32px);line-height:1.2;letter-spacing:-.035em;color:#fff}
-.pg-viewer .pg-actions{margin:0;flex:none}
-.pg-viewer .pg-nav{flex:none}
-.pg-viewer .pg-nav button{position:static}
+.pg-viewer-thumbs{position:absolute;right:24px;bottom:20px;display:flex;gap:8px}
+.pg-viewer .pg-viewer-thumbs button{position:static;display:block;width:84px;height:56px;padding:0;border:2px solid #ffffff73;border-radius:6px;background:var(--dark);overflow:hidden;transition:border-color .3s var(--ease)}
+.pg-viewer .pg-viewer-thumbs button:is(:hover,[aria-pressed=true]){border-color:var(--blue)}
+.pg-viewer .pg-viewer-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.pg-viewer button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pg-viewer-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;padding:28px 32px 30px}
+.pg-viewer h2{font-size:clamp(24px,2.2vw,32px);line-height:1.2;letter-spacing:-.035em;color:#fff}
+.pg-viewer-text p{margin-top:8px;font-size:17px;font-weight:300;line-height:1.5;color:var(--on-dark)}
+.pg-viewer-side{display:flex;align-items:center;gap:20px;font-size:14px;color:var(--on-dark)}
+.pg-viewer .pg-nav button{position:static;width:48px;height:48px}
 .pg-viewer .pg-nav button[data-prev]{background:transparent;border:1px solid #ffffff4d;color:#fff}
-.pg-viewer .pg-nav button{width:48px;height:48px}
-@media(max-width:1000px){
- .pg-viewer-copy{flex-wrap:wrap;padding:20px}
- .pg-viewer-copy>div:first-child{flex-basis:45%}
- .pg-viewer .pg-actions{order:3;flex-basis:100%}
- .pg-viewer .pg-viewer-photo{height:min(56vh,560px)}
+.pg-viewer dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 0;margin:0;padding-top:20px;border-top:1px solid #ffffff26}
+.pg-viewer dl>div{flex:1 1 150px;padding-left:20px}
+.pg-viewer dt{font-size:14px;line-height:20px;color:var(--blue)}
+.pg-viewer dd{margin:2px 0 0;font-size:17px;line-height:1.45;color:#fff}
+@media(max-width:700px){
+ .pg-viewer-photo{height:min(46vh,420px)}
+ .pg-viewer-thumbs{right:12px;bottom:12px}
+ .pg-viewer .pg-viewer-thumbs button{width:60px;height:44px}
+ .pg-viewer-copy{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}
+ .pg-viewer-side{order:3;justify-content:space-between}
+ .pg-viewer dl{display:grid;grid-template-columns:1fr 1fr}
+ .pg-viewer dl>div{padding-left:12px}
 }
 @keyframes pg-rise{from{opacity:0;transform:translateY(24px)}}
 

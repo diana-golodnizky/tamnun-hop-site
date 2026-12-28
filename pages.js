@@ -11,7 +11,7 @@ for(const [type,selector]of Object.entries({
  words:'.pg-card h3,.pg-row h3,.pg-ask h3,.pg-aside-help h3,.pg-block h3,.pg-more h3,.pg-model-row>b',
  lines:'.pg-row p,.pg-ask p,.pg-aside-help p,.pg-window-copy small,.pg-block figcaption',
 }))$$(selector,page).forEach(text=>{if(!text.closest('[data-rio],[data-rio-text],[data-live]')&&!text.hasAttribute('data-d'))text.dataset.rioText=type});
-$$('.pg-card time,.pg-card .pg-read,.pg-more .pg-read,.pg-aside nav a,.pg-rows-side>.pg-btn,.pg-reel-side>.pg-btn,.pg-reviews-head>.pg-btn,.pg-ask .pg-btn,.pg-aside-help .pg-btn,.pg-actions>.pg-btn,.pg-list-head .pg-chip,.pg-article-meta>*',page).forEach(item=>{if(!item.closest('[data-rio],.pg-viewer'))item.dataset.rio='fade'});
+$$('.pg-card time,.pg-card .pg-read,.pg-more .pg-read,.pg-aside nav a,.pg-rows-side>.pg-btn,.pg-reel-side>.pg-btn,.pg-reviews-head>.pg-btn,.pg-ask .pg-btn,.pg-aside-help .pg-btn,.pg-actions>.pg-btn,.pg-list-head .pg-chip,.pg-article-meta>*',page).forEach(item=>{if(!item.closest('[data-rio]'))item.dataset.rio='fade'});
 $$('.pg-cards b',page).forEach(item=>{if(!item.closest('[data-rio]'))item.dataset.rio='rise'});
 const ready=(async()=>{
  if(document.readyState!=='complete'&&!(window.gsap&&window.ScrollTrigger&&window.SplitText))await new Promise(done=>{
@@ -205,34 +205,61 @@ $$('.pg-list').forEach(list=>{
  if(location.hash)addEventListener('load',()=>setTimeout(()=>{if(chips.some(chip=>`#${chip.dataset.topic}`===location.hash))glide(list)},600),{once:true});
 });
 
-/* ---- Projects: a click opens the large photo, and the arrows go through the chosen topic ---- */
+/* ---- Projects: a click opens the large photo with the project's details; the arrows go through the chosen topic ----
+   A card may carry data-model, data-photos (more photos), data-large (a better first photo) and data-about, data-place,
+   data-year, data-work. Whatever the business has not sent yet shows placeholder text. */
 const viewer=$('.pg-viewer');
 if(viewer){
- const cards=$$('.pg-grid .pg-card'),photo=$('.pg-viewer-photo img',viewer),name=$('h2',viewer),topicName=$('[data-topic-name]',viewer),place=$('[data-place]',viewer);
+ const about={
+  pergolas:'פרגולות אלומיניום למרפסת, לגינה ולמרחבים משותפים, בהתאמה למבנה ולרמת ההצללה הרצויה',
+  screens:'מסתורי אלומיניום לאזורי כביסה ולמערכות מיזוג, המשתלבים בחזית המבנה',
+  cladding:'חיפויי אלומיניום לקירות פנים וחוץ, ללובי ולמעטפת המבנה, בהתאמה לתכנון האדריכלי',
+  railings:'מעקות אלומיניום, זכוכית ופלדה, בהתאמה לפרויקט ועם תשומת לב לבטיחות ולגמר',
+  shades:'הצללות מאלומיניום בהתאמה אישית לבית, לעסק ולמוסדות',
+ };
+ const missing={about:'לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית',place:'לורם איפסום',year:'לורם',work:'לורם איפסום דולור סיט אמט'};
+ const cards=$$('.pg-grid .pg-card'),photo=$('.pg-viewer-photo>img',viewer),thumbs=$('.pg-viewer-thumbs',viewer),name=$('h2',viewer),text=$('.pg-viewer-text p',viewer),count=$('.pg-viewer-side>span',viewer);
  let pool=[],current=0;
- const read=item=>{const image=$('.pg-card-photo img',item)||$('.pg-hero-photo>img');return{src:image.getAttribute('src'),alt:image.alt,title:$('h3,h2',item).textContent.trim(),topic:$('.pg-tag,.pg-feature>div>span',item)?.textContent||''}};
- const load=src=>{const image=new Image();image.src=src;return image};
- function fill(index){
-  current=(index+pool.length)%pool.length;
-  const {src,alt,title,topic}=pool[current];
-  photo.src=src;photo.alt=alt;name.textContent=title;topicName.textContent=topic;place.textContent=`${pad(current+1)} / ${pad(pool.length)}`;
+ function show(src,alt){
+  photo.src=src;photo.alt=alt;
+  $$('button',thumbs).forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.src===src)));
   if(!reduce.matches)photo.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
-  if(viewer.open)for(const side of [1,-1])load(pool[(current+side+pool.length)%pool.length].src);
  }
- function open(item){
-  const topic=$('.pg-chip[aria-pressed=true]')?.dataset.topic||'all',featured=!item.matches('.pg-card');
-  const group=cards.filter(card=>featured||topic==='all'||card.dataset.topic===topic);
-  // the featured project is in the list too: its large photo takes that place
-  if(featured){const name=$('h2',item).textContent.trim(),twin=group.findIndex(card=>$('h3',card).textContent.trim()===name);if(twin<0)group.unshift(item);else group.splice(twin,1,item)}
-  pool=group.map(read);viewer.showModal();fill(group.indexOf(item));
+ const at=file=>`../assets/pages/${file}`;
+ const photosOf=card=>{
+  const {large,photos}=card.dataset;
+  return [large?at(large):$('.pg-card-photo img',card).getAttribute('src'),...(photos?photos.split(' ').map(at):[])];
+ };
+ function fill(index,first){
+  current=(index+pool.length)%pool.length;
+  const card=pool[current],data=card.dataset,title=$('h3',card).textContent.trim(),photos=photosOf(card);
+  name.textContent=title;text.textContent=(data.about??about[data.topic])||missing.about;
+  count.textContent=`${pad(current+1)} / ${pad(pool.length)}`;
+  const facts={topic:$('.pg-tag',card).textContent,model:data.model,place:data.place||missing.place,year:data.year||missing.year,work:data.work||missing.work};
+  for(const [key,value] of Object.entries(facts)){const fact=$(`[data-fact=${key}]`,viewer);fact.textContent=value||'';fact.parentElement.hidden=!value}
+  thumbs.hidden=photos.length<2;
+  thumbs.replaceChildren(...(photos.length<2?[]:photos).map((src,n)=>{
+   const button=document.createElement('button'),image=new Image();
+   button.type='button';button.dataset.src=src;button.setAttribute('aria-label',`תמונה ${n+1} מתוך ${photos.length}`);
+   image.src=src;image.alt='';button.append(image);button.addEventListener('click',()=>show(src,title));return button;
+  }));
+  show(photos.includes(first)?first:photos[0],title);
+  for(const side of [1,-1])new Image().src=photosOf(pool[(current+side+pool.length)%pool.length])[0];
  }
- const feature=$('.pg-feature'),opener=$('.pg-feature .pg-btn');
- [...cards,opener].forEach(control=>{
-  const item=control===opener?feature:control;
+ function open(card,first){
+  const topic=first?'all':$('.pg-chip[aria-pressed=true]')?.dataset.topic||'all';
+  pool=cards.filter(item=>topic==='all'||item.dataset.topic===topic);
+  viewer.showModal();viewer.scrollTop=0;fill(pool.indexOf(card),first);
+ }
+ const actionable=(control,run)=>{
   control.setAttribute('role','button');control.tabIndex=0;control.setAttribute('aria-haspopup','dialog');
-  control.addEventListener('click',()=>open(item));
-  control.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open(item)}});
- });
+  control.addEventListener('click',run);
+  control.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();run()}});
+ };
+ cards.forEach(card=>actionable(card,()=>open(card)));
+ // The featured project is one of the cards; it opens on its own large photo.
+ const feature=$('.pg-feature'),twin=cards.find(card=>$('h3',card).textContent.trim()===$('h2',feature).textContent.trim());
+ if(twin)actionable($('.pg-btn',feature),()=>open(twin,$('.pg-hero-photo>img').getAttribute('src')));
  $('[data-next]',viewer).addEventListener('click',()=>fill(current+1));$('[data-prev]',viewer).addEventListener('click',()=>fill(current-1));
  viewer.addEventListener('keydown',event=>{if(event.key==='ArrowLeft')fill(current+1);else if(event.key==='ArrowRight')fill(current-1)});
  viewer.addEventListener('click',event=>{if(event.target===viewer||event.target.closest('[data-close]'))viewer.close()});
