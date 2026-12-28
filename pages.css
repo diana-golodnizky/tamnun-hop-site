@@ -125,6 +125,17 @@ body .pg .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:
 .pg-top-lead{--h1:clamp(42px,4.2361vw,81px);position:absolute;right:calc(100% - 19.0972vw);width:336px;font-size:19px;line-height:28px;letter-spacing:-.009em;color:#476071}
 .pg-windows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:25px}
 .pg-windows.is-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.pg-windows.is-five #balcony>img{object-position:54% 50%}
+@media(min-width:1001px){
+ .pg-windows.is-five{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .pg-windows.is-five .pg-window-copy h2{font-size:clamp(34px,3.4vw,62px)}
+ .pg-windows.is-five .pg-window-copy p{min-height:72px;font-size:16px;line-height:24px}
+}
+@media(min-width:1001px) and (max-width:1300px){
+ .pg-windows.is-five .pg-window-copy{right:20px;left:70px}
+ .pg-windows.is-five .pg-window-copy p{min-height:96px}
+}
+@media(min-width:641px) and (max-width:1000px){.pg-windows.is-five>:last-child{grid-column:1/-1}}
 .pg-window{position:relative;display:block;height:clamp(500px,40.8333vw,784px);padding:0;border:0;background:var(--dark);color:#fff;text-align:right;overflow:hidden;isolation:isolate}
 .pg-window>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease)}
 .pg-window::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#080f164a,#080f1600),linear-gradient(#080f1600,#080f16e0)}
