@@ -358,29 +358,10 @@ body .pg .pg-nav button[type]:not(:disabled):focus-visible .boa-icon-window>svg:
 .pg-foot .pg-line i{width:100%;transform:scaleX(var(--done,.4));transform-origin:right}
 .pg-foot p{font-size:15px;line-height:20px;color:var(--copy)}
 
-/* The articles list stands on plain white, like the opening above it, so it needs less space on top. */
-.pg-page-articles .pg-list{padding-top:clamp(20px,2.8vw,44px);background:#fff}
-/* Its cards take the site's light grey card colour. */
-.pg-page-articles .pg-list .pg-card:not(.is-wide){background:var(--light)}
-
-/* The projects list on the dark ground: glass cards, light text. The glows keep a
-   fixed reach, because the list grows long with "more". */
-.pg-dark.pg-list{background:radial-gradient(76vw 900px at 92% 60px,#30b4e847,#30b4e800),radial-gradient(76vw 900px at 3% calc(100% - 60px),#ff9c3636,#ff9c3600),var(--dark)}
-.pg-dark .pg-chip{border-color:#72b9ff40;background:var(--glass);color:#fff}
-.pg-dark .pg-chip small{color:var(--on-dark)}
-.pg-dark .pg-chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:var(--ink)}
-.pg-dark .pg-chip[aria-pressed=true] small{color:var(--ink)}
-/* lifted off the ground: a clearly lighter face, a visible edge and a deep shadow */
-.pg-dark .pg-card{box-shadow:0 0 0 1px #8cc8ff4d,0 22px 44px -8px #000000b3}
-.pg-dark .pg-card:not(.is-wide){border-color:transparent;background:#2a4152;color:#fff}
-.pg-dark .pg-card .pg-read{color:var(--on-dark)}
-.pg-dark .pg-foot .pg-line{background:#ffffff26}
-.pg-dark .pg-foot p{color:var(--on-dark)}
-@media(hover:hover){
- .pg-dark .pg-card:not(.is-wide):hover{background:#355164;box-shadow:0 26px 50px -6px #000000cc}
- .pg-dark .pg-card:not(.is-wide):hover .pg-read{color:#fff}
-}
-.pg .pg-dark .pg-card.boa-action{transition:border-color .45s var(--ease),background-color .45s var(--ease),box-shadow .45s var(--ease)!important}
+/* The articles and projects lists stand on plain white, like the opening above them, so they need less space on top. */
+.pg:is(.pg-page-articles,.pg-page-projects) .pg-list{padding-top:clamp(20px,2.8vw,44px);background:#fff}
+/* Their cards take the site's light grey card colour. */
+.pg:is(.pg-page-articles,.pg-page-projects) .pg-list .pg-card:not(.is-wide){background:var(--light)}
 
 /* One article. */
 .pg-read-bar{position:sticky;top:var(--header-h,80px);z-index:20;height:3px;background:var(--line)}
