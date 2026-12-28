@@ -552,18 +552,12 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
 .pg-viewer-side{display:flex;align-items:center;gap:20px;font-size:14px;color:var(--on-dark)}
 .pg-viewer .pg-nav button{position:static;width:48px;height:48px}
 .pg-viewer .pg-nav button[data-prev]{background:transparent;border:1px solid #ffffff4d;color:#fff}
-.pg-viewer dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 0;margin:0;padding-top:20px;border-top:1px solid #ffffff26}
-.pg-viewer dl>div{padding-left:72px}
-.pg-viewer dt{font-size:14px;line-height:20px;color:var(--blue)}
-.pg-viewer dd{margin:2px 0 0;font-size:17px;line-height:1.45;color:#fff}
 @media(max-width:700px){
  .pg-viewer-photo{height:min(46vh,420px)}
  .pg-viewer-thumbs{right:12px;bottom:12px}
  .pg-viewer .pg-viewer-thumbs button{width:60px;height:44px}
  .pg-viewer-copy{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}
  .pg-viewer-side{order:3;justify-content:space-between}
- .pg-viewer dl{display:grid;grid-template-columns:1fr 1fr}
- .pg-viewer dl>div{padding-left:12px}
 }
 @keyframes pg-rise{from{opacity:0;transform:translateY(24px)}}
 

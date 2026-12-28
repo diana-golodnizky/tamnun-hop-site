@@ -205,8 +205,8 @@ $$('.pg-list').forEach(list=>{
  if(location.hash)addEventListener('load',()=>setTimeout(()=>{if(chips.some(chip=>`#${chip.dataset.topic}`===location.hash))glide(list)},600),{once:true});
 });
 
-/* ---- Projects: a click opens the large photo with the project's details; the arrows go through the chosen topic ----
-   A card may carry data-model, data-photos (more photos), data-large (a better first photo) and data-about
+/* ---- Projects: a click opens the large photo with the project's name; the arrows go through the chosen topic ----
+   A card may carry data-photos (more photos), data-large (a better first photo) and data-about
    (its own line of text; empty shows placeholder text). */
 const viewer=$('.pg-viewer');
 if(viewer){
@@ -235,8 +235,6 @@ if(viewer){
   const card=pool[current],data=card.dataset,title=$('h3',card).textContent.trim(),photos=photosOf(card);
   name.textContent=title;text.textContent=(data.about??about[data.topic])||missing;
   count.textContent=`${pad(current+1)} / ${pad(pool.length)}`;
-  const facts={topic:$('.pg-tag',card).textContent,model:data.model};
-  for(const [key,value] of Object.entries(facts)){const fact=$(`[data-fact=${key}]`,viewer);fact.textContent=value||'';fact.parentElement.hidden=!value}
   thumbs.hidden=photos.length<2;
   thumbs.replaceChildren(...(photos.length<2?[]:photos).map((src,n)=>{
    const button=document.createElement('button'),image=new Image();
