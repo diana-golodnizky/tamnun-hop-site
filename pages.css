@@ -531,6 +531,30 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
 .pg-lightbox img{width:100%;height:auto}
 .pg-lightbox button{position:absolute;top:12px;left:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:var(--blue);color:var(--ink)}
 .pg-lightbox[open]{animation:pg-rise .6s cubic-bezier(.16,1,.3,1)}
+/* Projects: the large photo with its name and the way to ask about it */
+.pg-page-projects :is(.pg-card,.pg-feature .pg-btn){cursor:pointer}
+.pg-page-projects .pg-card:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.pg-viewer{width:min(1240px,calc(100% - 40px));padding:0;overflow:hidden}
+.pg-viewer[open]{display:flex;flex-direction:column}
+.pg-viewer-photo{height:min(66vh,720px);background:var(--dark)}
+.pg-viewer .pg-viewer-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.pg-viewer>button[data-close]{z-index:1}
+.pg-viewer-copy{display:flex;align-items:center;gap:24px 32px;padding:24px 32px}
+.pg-viewer-copy>div:first-child{flex:1;min-width:0}
+.pg-viewer-meta{display:flex;gap:16px;font-size:14px;line-height:19px;color:var(--on-dark)}
+.pg-viewer-meta b{font-weight:600;color:var(--blue)}
+.pg-viewer h2{margin-top:6px;font-size:clamp(24px,2.1vw,32px);line-height:1.2;letter-spacing:-.035em;color:#fff}
+.pg-viewer .pg-actions{margin:0;flex:none}
+.pg-viewer .pg-nav{flex:none}
+.pg-viewer .pg-nav button{position:static}
+.pg-viewer .pg-nav button[data-prev]{background:transparent;border:1px solid #ffffff4d;color:#fff}
+.pg-viewer .pg-nav button{width:48px;height:48px}
+@media(max-width:1000px){
+ .pg-viewer-copy{flex-wrap:wrap;padding:20px}
+ .pg-viewer-copy>div:first-child{flex-basis:45%}
+ .pg-viewer .pg-actions{order:3;flex-basis:100%}
+ .pg-viewer .pg-viewer-photo{height:min(56vh,560px)}
+}
 @keyframes pg-rise{from{opacity:0;transform:translateY(24px)}}
 
 /* Opening letters, as in the home hero. Words are masked until the script runs. */
@@ -646,6 +670,6 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
  .pg-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-logos li{height:112px}
  .pg-clients .pg-hero-photo{display:block}
  .pg-clients .pg-hero-photo>div{right:20px;left:20px;bottom:150px}.pg-clients .pg-hero-photo>.pg-nav{right:20px;left:auto;bottom:82px}
- .pg-lightbox{padding:64px 14px 24px}
+ .pg-lightbox:not(.pg-viewer){padding:64px 14px 24px}
 }
 @media(prefers-reduced-motion:reduce){.pg *,.pg *::before,.pg *::after{transition:none!important;animation:none!important}.pg-motion .pg h1:not([data-ready]){visibility:visible}}

@@ -81,3 +81,11 @@ body #top .header-socials .brand-social-icon,body .copied-footer-scope .footer .
 body .copied-footer-scope .footer-follow .brand-social-icon{width:24px;height:24px}
 body .copied-footer-scope .footer-follow .social-labels a{min-height:44px}
 body .copied-footer-scope .footer-follow .social-labels .brand-social-icon{box-sizing:content-box;padding:6px;background:#fff;border-radius:8px;flex-shrink:0}
+/* The email address stays on one line, and its column is wide enough for it. */
+body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact .footer-email bdi{white-space:nowrap;overflow-wrap:normal}
+@media(min-width:1101px){body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-top{grid-template-columns:minmax(140px,1.2fr) minmax(150px,1.1fr) minmax(120px,.9fr) minmax(204px,1fr) minmax(250px,1.5fr)}}
+@media(max-width:650px){
+ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-top{grid-template-columns:minmax(0,1fr) max-content;column-gap:14px}
+ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact .footer-email bdi{font-size:14px!important}
+}
+@media(max-width:374px){body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-top{grid-template-areas:"brand brand" "address address" "contact contact" "policy policy" "social social"}}

@@ -11,7 +11,7 @@ for(const [type,selector]of Object.entries({
  words:'.pg-card h3,.pg-row h3,.pg-ask h3,.pg-aside-help h3,.pg-block h3,.pg-more h3,.pg-model-row>b',
  lines:'.pg-row p,.pg-ask p,.pg-aside-help p,.pg-window-copy small,.pg-block figcaption',
 }))$$(selector,page).forEach(text=>{if(!text.closest('[data-rio],[data-rio-text],[data-live]')&&!text.hasAttribute('data-d'))text.dataset.rioText=type});
-$$('.pg-card time,.pg-card .pg-read,.pg-more .pg-read,.pg-aside nav a,.pg-rows-side>.pg-btn,.pg-reel-side>.pg-btn,.pg-reviews-head>.pg-btn,.pg-ask .pg-btn,.pg-aside-help .pg-btn,.pg-actions>.pg-btn,.pg-list-head .pg-chip,.pg-article-meta>*',page).forEach(item=>{if(!item.closest('[data-rio]'))item.dataset.rio='fade'});
+$$('.pg-card time,.pg-card .pg-read,.pg-more .pg-read,.pg-aside nav a,.pg-rows-side>.pg-btn,.pg-reel-side>.pg-btn,.pg-reviews-head>.pg-btn,.pg-ask .pg-btn,.pg-aside-help .pg-btn,.pg-actions>.pg-btn,.pg-list-head .pg-chip,.pg-article-meta>*',page).forEach(item=>{if(!item.closest('[data-rio],.pg-viewer'))item.dataset.rio='fade'});
 $$('.pg-cards b',page).forEach(item=>{if(!item.closest('[data-rio]'))item.dataset.rio='rise'});
 const ready=(async()=>{
  if(document.readyState!=='complete'&&!(window.gsap&&window.ScrollTrigger&&window.SplitText))await new Promise(done=>{
@@ -205,6 +205,42 @@ $$('.pg-list').forEach(list=>{
  if(location.hash)addEventListener('load',()=>setTimeout(()=>{if(chips.some(chip=>`#${chip.dataset.topic}`===location.hash))glide(list)},600),{once:true});
 });
 
+/* ---- Projects: a click opens the large photo, and the arrows go through the chosen topic ---- */
+const viewer=$('.pg-viewer');
+if(viewer){
+ const cards=$$('.pg-grid .pg-card'),photo=$('.pg-viewer-photo img',viewer),name=$('h2',viewer),topicName=$('[data-topic-name]',viewer),place=$('[data-place]',viewer);
+ let pool=[],current=0;
+ const read=item=>{const image=$('.pg-card-photo img',item)||$('.pg-hero-photo>img');return{src:image.getAttribute('src'),alt:image.alt,title:$('h3,h2',item).textContent.trim(),topic:$('.pg-tag,.pg-feature>div>span',item)?.textContent||''}};
+ const load=src=>{const image=new Image();image.src=src;return image};
+ function fill(index){
+  current=(index+pool.length)%pool.length;
+  const {src,alt,title,topic}=pool[current];
+  photo.src=src;photo.alt=alt;name.textContent=title;topicName.textContent=topic;place.textContent=`${pad(current+1)} / ${pad(pool.length)}`;
+  if(!reduce.matches)photo.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
+  if(viewer.open)for(const side of [1,-1])load(pool[(current+side+pool.length)%pool.length].src);
+ }
+ function open(item){
+  const topic=$('.pg-chip[aria-pressed=true]')?.dataset.topic||'all',featured=!item.matches('.pg-card');
+  const group=cards.filter(card=>featured||topic==='all'||card.dataset.topic===topic);
+  // the featured project is in the list too: its large photo takes that place
+  if(featured){const name=$('h2',item).textContent.trim(),twin=group.findIndex(card=>$('h3',card).textContent.trim()===name);if(twin<0)group.unshift(item);else group.splice(twin,1,item)}
+  pool=group.map(read);viewer.showModal();fill(group.indexOf(item));
+ }
+ const feature=$('.pg-feature'),opener=$('.pg-feature .pg-btn');
+ [...cards,opener].forEach(control=>{
+  const item=control===opener?feature:control;
+  control.setAttribute('role','button');control.tabIndex=0;control.setAttribute('aria-haspopup','dialog');
+  control.addEventListener('click',()=>open(item));
+  control.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open(item)}});
+ });
+ $('[data-next]',viewer).addEventListener('click',()=>fill(current+1));$('[data-prev]',viewer).addEventListener('click',()=>fill(current-1));
+ viewer.addEventListener('keydown',event=>{if(event.key==='ArrowLeft')fill(current+1);else if(event.key==='ArrowRight')fill(current-1)});
+ viewer.addEventListener('click',event=>{if(event.target===viewer||event.target.closest('[data-close]'))viewer.close()});
+ let from=null;
+ $('.pg-viewer-photo',viewer).addEventListener('touchstart',event=>{from=event.touches.length===1?event.touches[0].clientX:null},{passive:true});
+ $('.pg-viewer-photo',viewer).addEventListener('touchend',event=>{if(from===null)return;const move=event.changedTouches[0].clientX-from;from=null;if(Math.abs(move)>45)fill(current+(move>0?1:-1))},{passive:true});
+}
+
 /* ---- Article: reading progress and the current heading ---- */
 const body=$('.pg-content');
 if(body){
@@ -251,7 +287,7 @@ if(logos){
 }
 
 /* ---- Reviews: pairs of opposite belts that pause, and a zoom window ---- */
-const lightbox=$('.pg-lightbox');
+const lightbox=$('.pg-lightbox:not(.pg-viewer)');
 $$('.pg-belt').forEach((belt,place)=>{
  const index=place%2;
  const strip=$('div',belt),row=$('ul',strip),copy=row.cloneNode(true);
