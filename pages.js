@@ -206,8 +206,8 @@ $$('.pg-list').forEach(list=>{
 });
 
 /* ---- Projects: a click opens the large photo with the project's details; the arrows go through the chosen topic ----
-   A card may carry data-model, data-photos (more photos), data-large (a better first photo) and data-about, data-place,
-   data-year, data-work. Whatever the business has not sent yet shows placeholder text. */
+   A card may carry data-model, data-photos (more photos), data-large (a better first photo) and data-about
+   (its own line of text; empty shows placeholder text). */
 const viewer=$('.pg-viewer');
 if(viewer){
  const about={
@@ -217,7 +217,7 @@ if(viewer){
   railings:'מעקות אלומיניום, זכוכית ופלדה, בהתאמה לפרויקט ועם תשומת לב לבטיחות ולגמר',
   shades:'הצללות מאלומיניום בהתאמה אישית לבית, לעסק ולמוסדות',
  };
- const missing={about:'לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית',place:'לורם איפסום',year:'לורם',work:'לורם איפסום דולור סיט אמט'};
+ const missing='לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית';
  const cards=$$('.pg-grid .pg-card'),photo=$('.pg-viewer-photo>img',viewer),thumbs=$('.pg-viewer-thumbs',viewer),name=$('h2',viewer),text=$('.pg-viewer-text p',viewer),count=$('.pg-viewer-side>span',viewer);
  let pool=[],current=0;
  function show(src,alt){
@@ -233,9 +233,9 @@ if(viewer){
  function fill(index,first){
   current=(index+pool.length)%pool.length;
   const card=pool[current],data=card.dataset,title=$('h3',card).textContent.trim(),photos=photosOf(card);
-  name.textContent=title;text.textContent=(data.about??about[data.topic])||missing.about;
+  name.textContent=title;text.textContent=(data.about??about[data.topic])||missing;
   count.textContent=`${pad(current+1)} / ${pad(pool.length)}`;
-  const facts={topic:$('.pg-tag',card).textContent,model:data.model,place:data.place||missing.place,year:data.year||missing.year,work:data.work||missing.work};
+  const facts={topic:$('.pg-tag',card).textContent,model:data.model};
   for(const [key,value] of Object.entries(facts)){const fact=$(`[data-fact=${key}]`,viewer);fact.textContent=value||'';fact.parentElement.hidden=!value}
   thumbs.hidden=photos.length<2;
   thumbs.replaceChildren(...(photos.length<2?[]:photos).map((src,n)=>{

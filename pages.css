@@ -553,7 +553,7 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
 .pg-viewer .pg-nav button{position:static;width:48px;height:48px}
 .pg-viewer .pg-nav button[data-prev]{background:transparent;border:1px solid #ffffff4d;color:#fff}
 .pg-viewer dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 0;margin:0;padding-top:20px;border-top:1px solid #ffffff26}
-.pg-viewer dl>div{flex:1 1 150px;padding-left:20px}
+.pg-viewer dl>div{padding-left:72px}
 .pg-viewer dt{font-size:14px;line-height:20px;color:var(--blue)}
 .pg-viewer dd{margin:2px 0 0;font-size:17px;line-height:1.45;color:#fff}
 @media(max-width:700px){
