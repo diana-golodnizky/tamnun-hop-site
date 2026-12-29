@@ -1,5 +1,6 @@
 // Text entrances of the story, in the home page's own motion: the opening title
-// letter by letter, headings word by word, copy line by line.
+// letter by letter, headings word by word, copy line by line. Each chapter's words
+// enter once per visit; on the way back they simply stand in place.
 import {rioMotion} from '../rio-motion.js';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const beats=[...document.querySelectorAll('.beat')].map(root=>({root,parts:[],splits:[],tweens:[]}));
@@ -54,7 +55,8 @@ function clear(beat){
  beat.tweens=[];beat.splits=[];beat.parts=[];
 }
 function play(beat){
- beat.tweens.forEach(tween=>tween.progress(1).kill());
+ if(beat.played)return;
+ beat.played=true;
  beat.tweens=beat.parts.map(([targets,motion])=>gsap.from(targets,{...motion}));
 }
 async function start(){

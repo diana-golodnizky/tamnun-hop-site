@@ -15,6 +15,7 @@ const riseSelector='#contact .form-row,#contact .contact-message-field,#contact 
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const entries=new Map();let context,gsap,ScrollTrigger,SplitText,refreshFrame=0;
+// Every entrance plays once per visit: scrolling up and down again leaves it in place.
 const scrollConfig=trigger=>{
  // Sticky content changes its viewport position during ScrollTrigger refreshes.
  // Reveal it from its stationary section, before the first card is encountered.
@@ -23,7 +24,7 @@ const scrollConfig=trigger=>{
  const stationarySection=categorySection||engineeringSection;
  return stationarySection
   ?{trigger:stationarySection,start:'top 90%',once:true,toggleActions:'play none none none'}
-  :{trigger,start:'top bottom',end:'top 90%',toggleActions:'none play none reset'};
+  :{trigger,start:'top bottom',end:'top 90%',once:true,toggleActions:'none play none none'};
 };
 // Inline title leaves can have clientWidth=0 despite a visible measured box.
 const isMeasurable=element=>element.getClientRects().length&&(element.clientWidth>0||element.getBoundingClientRect().width>0);
@@ -32,13 +33,18 @@ const canRevealText=element=>isAvailable(element)&&element.textContent.trim()&&!
 
 function registerText(element,type){
  if(entries.has(element)||!canRevealText(element))return;
- const entry={element,type,tween:null,split:null};entries.set(element,entry);element.dataset.rioType=type;
+ const entry={element,type,tween:null,split:null,started:false,done:false};entries.set(element,entry);element.dataset.rioType=type;
  entry.split=SplitText.create(element,{
   type,mask:type,wordsClass:'rio-word',linesClass:'rio-line',aria:'none',autoSplit:true,
   onSplit(self){
    // SplitText recreates measured lines after width/font changes and preserves
    // tween progress. Nested links, explicit line breaks and RTL copy survive.
-   entry.tween=gsap.from(self[type],{...rioMotion[type],...(element.closest('.project-topic-panel')?{}:{scrollTrigger:scrollConfig(element)})});
+   // A text that has already entered is only split again, never replayed.
+   entry.tween?.scrollTrigger?.kill();
+   if(entry.done){entry.tween=null;return;}
+   entry.tween=gsap.from(self[type],{...rioMotion[type],
+    onStart(){entry.started=true},onComplete(){entry.done=true},
+    ...(entry.started||element.closest('.project-topic-panel')?{}:{scrollTrigger:scrollConfig(element)})});
    return entry.tween;
   },
  });
@@ -87,7 +93,7 @@ async function start(){
  document.addEventListener('site:intro-complete',()=>ScrollTrigger.refresh());
  document.addEventListener('focusin',event=>{
   for(const entry of entries.values())if(entry.element.contains(event.target)){
-   entry.tween?.scrollTrigger?.kill(false,true);entry.tween?.progress(1).pause();
+   entry.started=entry.done=true;entry.tween?.scrollTrigger?.kill(false,true);entry.tween?.progress(1).pause();
   }
  });
  for(const selector of ['#solutions-accordion','#testimonial-reel','#partners']){
