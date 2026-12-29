@@ -23,29 +23,30 @@ def fill(name,f):
     return FILL.get(name,'ss')
 # the stone wall as a plane: four courses of 200 by 400, corners in film pixels
 M=cv2.getPerspectiveTransform(np.float32([[0,0],[400,0],[400,800],[0,800]]),np.float32([[1405,153],[1843,110],[1843,996],[1405,929]]))
-# Above the picture the wall goes on in courses of one height, all parallel to its top joint, so that carved lines lie on them
-# as they do on wide screens. The joints between the stones stand where no word crosses them (film pixels, per course from below).
-COURSE=168;JOINT=[[1290],[672,1450],[420,1330],[715,1500],[480,1130],[800,1500],[500,1200]]
+# Above the picture the wall goes on as one plain sheet of the same stone, without joints: the words stand on it, straight.
 def line(x,y):
     """height, in film pixels, of the wall's joint at plane height y, at film column x"""
     a,b=(cv2.perspectiveTransform(np.float32([[[u,y]]]),M)[0,0] for u in(0,400));return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])
 def plate():
     v=cv2.VideoCapture(f'{SRC}/l-E.mp4');_,img=v.read();img=cv2.resize(img,(1920,1080),interpolation=cv2.INTER_AREA)
     U0,UW=-1900,2500;R=cv2.warpPerspective(img,np.array([[1,0,-U0],[0,1,0],[0,0,1]],float)@np.linalg.inv(M),(UW,400),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
-    joint=[R[:200,-U0-12:-U0+12].copy(),R[200:,200-U0-12:200-U0+12].copy()];C=R.copy()
+    C=R.copy()
     for r in(0,1): # the upright joints of the two courses are covered with the stone beside them
         for u in((-1510,-1142,-768,-383,0,400),(-1700,-1335,-960,-580,-197,198))[r]:
             c=u-U0
             if 60<c<UW-60:
                 a=np.clip(np.minimum(np.arange(44),np.arange(44)[::-1])/10,0,1)[None,:,None];q=slice(200*r,200*r+200);C[q,c-22:c+22]=C[q,c-22:c+22]*(1-a)+R[q,c+24:c+68]*a
-    X=np.arange(1920,dtype=np.float32);top=line(X,0);up=1000;Y=np.arange(-up,300,dtype=np.float32)[:,None]
-    k=(top[None]-Y)/COURSE;i=np.floor(k).astype(int);u=np.float32([cv2.perspectiveTransform(np.float32([[[x,t]]]),np.linalg.inv(M))[0,0,0] for x,t in zip(X,top)])
-    u=np.where(X<350,2*u[350]-u,u) # behind the door frame there is no stone to copy: the stone beside it, mirrored
-    r=np.clip(i,0,99)%2;my=(1-(k-i))*199+200*r;E=cv2.remap(C,np.repeat((u-U0)[None],len(Y),0).astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-    for n,xs in enumerate(JOINT):
-        for x in xs:
-            for d in range(-7,8):
-                m=i[:,x+d]==n;v=np.clip(((1-(k-i))*199)[m,x+d].astype(int),0,199);a=min(1,(8-abs(d))/3);src=joint[n%2][v,12+d];E[m,x+d]=E[m,x+d]*(1-a)+src*a
+    X=np.arange(1920,dtype=np.float32);top=line(X,0);up=1000;N=up+300;Y=np.arange(-up,300,dtype=np.float32)[:,None]
+    # its light: that of the top course, column by column, a little deeper upwards; its grain: pieces of the real stones, melted together
+    under=img[np.clip(top+60,0,1079).astype(int),np.arange(1920)].astype(np.float32);under[:360]=under[360:420].mean(0)
+    base=cv2.GaussianBlur(np.stack([img[int(t)+20:int(t)+150,x].mean(0) if x>=350 else under[0] for x,t in enumerate(top)]).astype(np.float32)[None],(0,0),sigmaX=90,sigmaY=.1)
+    E=np.repeat(base,N,0)*np.interp(Y[:,0],[-1000,200],[.95,1]).astype(np.float32)[:,None,None]
+    flat=np.stack([C[12:188,500:2290],C[212:388,500:2290]]);fine=np.stack([q-cv2.GaussianBlur(q,(0,0),24) for q in flat]);g=np.random.default_rng(7)
+    ph,pw=176,300;win=(np.sin(np.linspace(0,np.pi,ph))[:,None]*np.sin(np.linspace(0,np.pi,pw))[None]).astype(np.float32)[...,None];sumv=np.zeros((N+2*ph,1920+2*pw,3),np.float32);sumw=np.full((N+2*ph,1920+2*pw,1),1e-3,np.float32)
+    for y in range(0,N+ph,ph//2):
+        for x in range(0,1920+pw,pw//2):
+            q=fine[g.integers(2)];a=g.integers(0,q.shape[1]-pw);t=q[:,a:a+pw][:,::g.choice([-1,1])][::g.choice([-1,1])];sumv[y:y+ph,x:x+pw]+=t*win;sumw[y:y+ph,x:x+pw]+=win**2
+    E+=(sumv/np.sqrt(sumw))[ph:ph+N,pw:pw+1920]*.8
     # the balcony door, left of column 343, keeps its frame; the stone over it is lit like the rest
     low=np.where(X<343,64-(X-200)*.19,top);return E,np.clip((low[None]-Y)/np.where(X<343,3,8)[None],0,1)[...,None],up
 PLATE=None

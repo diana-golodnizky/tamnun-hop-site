@@ -182,8 +182,11 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .beat.beat.side{align-items:flex-start;text-align:right;padding-inline:24px}
  .beat.beat.side p{text-wrap:pretty}
  #air .side p{font-size:max(min(17px,2.25vh),2.3vw);line-height:1.55}
- /* 1987: its words above and under the number, which stands between 37% and 53% of the height */
- .beat.beat.year{justify-content:flex-start;padding:calc(33.4lvh - 9vw) 20px 0}.beat.beat.year p{margin-top:22.6lvh}
+ /* 1987: the number stands between 37% and 53% of the height, its words spread out over and under it */
+ .beat.beat.year{justify-content:flex-start;padding:0 20px}
+ .beat.beat.year h2{position:absolute;inset:auto 12px calc(100% - 30.5lvh);font-size:min(13.4vw,7.4vh);line-height:.98;white-space:normal;text-wrap:balance;padding-inline:max(0px,50% - 4.4em)}
+ .beat.beat.year p{position:absolute;inset:60.5lvh 28px auto;margin:0;font-size:max(min(19px,2.6vh),2.6vw);line-height:1.6}
+ .high.beat{padding-top:max(112px,17vh)}
  .hero.beat h1{text-wrap:balance}.top.beat h2.big{white-space:nowrap;font-size:12.2vw}
  .wall.up.beat{padding:0;text-align:right;align-items:flex-start;color:#3d3831}
  .wall.up.beat p{max-width:none;margin:0;text-wrap:initial}
@@ -195,12 +198,10 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .stone.up.beat dt{position:absolute;top:190px;right:0;margin:0;font-size:34px;line-height:44px}
  .stone.up.beat .locks{font-size:29px}
  .plaster.up.beat p{font-size:35px;line-height:1.35;margin-top:34px;text-wrap:balance}
- /* all six names stand still in the sky, none cut by the edge */
- .logo-strip{width:100%;margin-top:3.2vh}.partner-marquee{overflow:visible}.partner-belt{width:100%;transform:none!important}
- .partner-grid[aria-hidden]{display:none}.partner-grid{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
- .partner-box{margin:0;height:max(56px,8.6vh)}
+ /* the moving names, low over the city, as on wide screens */
+ .logo-strip{position:absolute;inset:auto 0 118px;width:auto;margin:0}.logo-strip:before{display:block;inset:-90px 0 -118px}
+ .partner-box{flex-basis:34vw;height:23vw;margin-inline:2.5vw}
 }
-@media(prefers-reduced-motion:reduce){.go .boa-icon-window{animation:none}.beat *{transition:none!important}}
 /* a phone lying on its side: headings keep clear of the menu */
 @media(max-height:480px) and (min-aspect-ratio:1/1){
  .beat.year h2{font-size:3.3vw;white-space:nowrap}

@@ -141,8 +141,8 @@ function front(p,f){const need=rect&&matData&&beats.some(b=>b.behind&&b.v>.01),m
   let c0=.702;sh(+shades[0].style.opacity,'#080f16',w,0,w*.48,0);c0=.878;sh(+shades[1].style.opacity,'#080f16',0,h,0,h*.42);sh(+shades[2].style.opacity,'#0a2536',0,0,0,h*.62)}
 // 2. walls: a flat sheet of type is laid on the stone and on the plaster, and moves with them. Corners in film pixels (1920 x 1080).
 // The stone sheet follows the joints: its corners are where they meet.
-// On upright screens the rack hangs lower and the words stand above it, on four courses of the same wall.
-const SHEET={E:[400,800],H:[540,540],up:[710,672]},UPQUAD=[[320,-412.5],[1030,-482.2],[1030,189.8],[320,259.5]],
+// On upright screens the rack hangs lower and the words stand above it, straight, on the plain stone over it.
+const SHEET={E:[400,800],H:[540,540],up:[710,672]},UPQUAD=[[320,-484],[1030,-484],[1030,188],[320,188]],
 // where the wide picture stands inside the upright one while the words show: left, top, size (P in tools/about-upright.py)
 CROP={E:[26,410,.58],H:[-805,0,.9]},QUAD={E:[[1405,153],[1843,110],[1843,996],[1405,929]]};
 // where the words lie on the terrace wall: picture number (from the start of clip W), then the four corners
@@ -219,6 +219,6 @@ function open(){ // also when the phone is turned: the upright and the wide film
   loadAll();
 }
 addEventListener('resize',()=>{if(films&&(playing==='v')!==upright())open()});
-(async()=>{films=await(await fetch('film.json?v=0eb35522')).json();open()})().catch(e=>console.error('film',e.message));
+(async()=>{films=await(await fetch('film.json?v=c097879d')).json();open()})().catch(e=>console.error('film',e.message));
 requestAnimationFrame(tick);
 }
