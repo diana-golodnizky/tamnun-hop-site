@@ -44,8 +44,11 @@ async function group(c,k){ // decode one group of 12 pictures, starting at its k
     const end=c.keys[k+1]??c.n;
     for(let i=c.keys[k];i<end;i++)dec.decode(new EncodedVideoChunk({type:i===c.keys[k]?'key':'delta',timestamp:(c.from+i)*1000,data:c.data.subarray(c.at[i],c.at[i]+c.size[i])}));
     await dec.flush();
-  }catch(e){dec=null}
+  }catch(e){dec=null;if(c.data)mend(c)}
   queued.delete(id);busy--}
+// a clip that will not decode is fetched afresh, and after that played as an ordinary video: the film never stands still
+async function mend(c){if(c.mending)return;c.bad=(c.bad||0)+1;if(c.bad<2)return;c.mending=true;c.data=null;c.plain=c.again;c.again=true;c.bad=0;
+  try{await load(c,true)}catch(e){}tried.clear();c.mending=false}
 let running=false;
 async function pump(){ // nearest missing pictures first, then ahead in the direction of the scroll
   if(running)return;running=true;
@@ -60,9 +63,10 @@ const tried=new Map();
 
 // ---------- loading: the chapter on screen first, then the rest in order ----------
 const hasDecoder='VideoDecoder' in self&&'createImageBitmap' in self;
-async function load(c){c.loading=true;
-  const r=await fetch('./'+c.file);if(!r.ok)throw Error(c.file);
-  if(hasDecoder)c.data=new Uint8Array(await r.arrayBuffer());
+// film.json holds byte positions, so a clip and film.json must be of the same day: every clip's address carries its own stamp (?v=).
+async function load(c,again){c.loading=true;
+  const r=await fetch('./'+c.file+'?v='+c.v,again?{cache:'reload'}:{});if(!r.ok)throw Error(c.file);
+  if(hasDecoder&&!c.plain)c.data=new Uint8Array(await r.arrayBuffer());
   else{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(await r.blob());await new Promise(d=>{v.onloadeddata=d;v.onerror=d;v.load()});c.video=v}}
 async function loadAll(){let left=clips.slice();
   const lane=async()=>{while(left.length){const here=clips.indexOf(clipAt(want));left.sort((a,b)=>rank(a,here)-rank(b,here));const c=left.shift();
@@ -210,11 +214,11 @@ const kind=()=>upright()?'v':narrow()||Math.min(screen.width,screen.height)<600?
 function open(){ // also when the phone is turned: the upright and the wide film hold the same moments, picture for picture
   const list=films[playing=kind()];let from=0;for(const p of pics.values())p.close();pics.clear();tried.clear();try{dec?.close()}catch(e){}dec=null;
   clips=list.map(c=>{const o={...c,name:c.file[2],n:c.at.length,from,desc:Uint8Array.from(atob(c.head),x=>x.charCodeAt(0)),img:new Image()};from+=o.n;return o});
-  build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster;total=from;
-  first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster});
+  build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster+'?v='+first.v;total=from;
+  first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster+'?v='+c.v});
   loadAll();
 }
 addEventListener('resize',()=>{if(films&&(playing==='v')!==upright())open()});
-(async()=>{films=await(await fetch('film.json?v=17')).json();open()})().catch(e=>console.error('film',e.message));
+(async()=>{films=await(await fetch('film.json?v=0eb35522')).json();open()})().catch(e=>console.error('film',e.message));
 requestAnimationFrame(tick);
 }

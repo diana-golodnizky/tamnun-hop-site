@@ -14,4 +14,12 @@ for s in film['s']:
     if cut:e['cut']=cut
     out.append(e)
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'{D}/{f}','-vf',f'select=eq(n\\,{cut})','-frames:v','1','-quality','78',f'{D}/v-{x}.webp'],check=True)
-film['v']=out;json.dump(film,open(D+'/film.json','w'),separators=(',',':'))
+film['v']=out
+# every clip carries a stamp of its content, and story.js the stamp of film.json: an old copy in a browser never meets new byte positions
+import hashlib,re
+sha=lambda b:hashlib.sha1(b).hexdigest()[:8]
+for k in film:
+    for e in film[k]:
+        e['v']=sha(open(f"{D}/{e['file']}",'rb').read()+open(f"{D}/{e['poster']}",'rb').read())
+t=json.dumps(film,separators=(',',':'));open(D+'/film.json','w').write(t)
+q=open(D+'/story.js',newline='').read();q2=re.sub(r"film\.json\?v=\w+","film.json?v="+sha(t.encode()),q);assert q2.count('film.json?v=')==1;open(D+'/story.js','w',newline='').write(q2)
