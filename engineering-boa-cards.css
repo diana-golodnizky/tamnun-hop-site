@@ -98,3 +98,7 @@ body #main #engineering .engineering-media img.is-on{clip-path:inset(0);scale:1}
  .commitment-photo{display:block;width:calc(100% + 48px);max-width:none;height:clamp(190px,52vw,340px);margin:0 -24px 26px;object-fit:cover;object-position:58% 45%}
 }
 @media(max-width:600px){body #main #engineering .commitment-photo{width:calc(100% + 32px);margin-inline:-16px}}
+/* The architect's sheet: the facade stays whole, only the section beside it may be cropped */
+body #main #engineering .engineering-media img[src*="sheet"]{object-position:left center}
+body #main #engineering .commitment-photo[src*="sheet"]{height:auto}
+@media(max-width:1250px){body #main #engineering .engineering-media img[src*="sheet"]{object-position:16% center}}
