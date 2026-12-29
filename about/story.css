@@ -199,14 +199,14 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .stone.up.beat .locks{font-size:29px}
  .plaster.up.beat p{font-size:35px;line-height:1.35;margin-top:34px;text-wrap:balance}
  /* the clients, arranged as on wide screens: heading and its line in the sky, the city under them, the moving names low over the darkened streets */
- .beat.beat.top{padding:max(96px,13vh) 0 0}
- .beat.beat.top h2.big{font-size:12.4vw;white-space:nowrap}
- .beat.beat.top p{margin-top:1.8vh;font-size:3.6vw;white-space:nowrap}
- .logo-strip{position:absolute;inset:auto 0 max(140px,17.5vh);width:auto;margin:0}.logo-strip:before{display:block;inset:-110px 0 -150px}
- .partner-box{flex-basis:30vw;height:20vw;margin-inline:3.6vw}
+ .beat.beat.top{justify-content:flex-end;padding:0 0 calc(100dvh - 39.5lvh)}
+ .beat.beat.top h2.big{width:min(100%,5.6em);font-size:min(16.4vw,9vh);line-height:.88;text-wrap:balance}
+ .beat.beat.top p{margin-top:14px;font-size:3.6vw;font-weight:400;white-space:nowrap}
+ .logo-strip{position:absolute;inset:auto 0 max(122px,15vh);width:auto;margin:0}.logo-strip:before{display:block;inset:-90px 0 -150px}
+ .partner-box{flex-basis:46vw;height:30vw;margin-inline:1.5vw}
  /* the opening words stand a little higher over the scroll button */
  .hero.beat.beat,#air .side.beat.beat{padding-bottom:calc(132px + max(0px,(100vh - 540px)*.13))}
- .end.beat.beat{justify-content:center;padding:70px 20px 60px}
+ .end.beat.beat{justify-content:center;padding:70px 20px 60px}.end.beat.beat h2.big{font-size:min(16.4vw,9vh);line-height:.88;text-wrap:balance}.end.beat.beat h2 .l{white-space:normal}
 }
 /* a phone lying on its side: headings keep clear of the menu */
 @media(max-height:480px) and (min-aspect-ratio:1/1){
