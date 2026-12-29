@@ -81,3 +81,9 @@ document.querySelectorAll('.mega-panel.pm').forEach(panel => {
     if (!panel.hidden) pick(wide.matches ? items.find(item => item.dataset.first) || items[0] : null);
   }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
 });
+
+// On phones the lists open in the frame of the main menu, so they take its height.
+const mainMenu = document.querySelector('#navigation');
+if (mainMenu) new ResizeObserver(() => {
+  if (mainMenu.offsetHeight) document.querySelector('#top').style.setProperty('--frame', mainMenu.getBoundingClientRect().height + 'px');
+}).observe(mainMenu);

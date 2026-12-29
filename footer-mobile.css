@@ -1,0 +1,53 @@
+/* The footer on phones, on every page that has one. One right-hand edge for everything, a line between subjects,
+   one size of heading: contact, address and hours, the two lists of links side by side, social networks, rights. */
+@media(max-width:650px){
+ body :is(#x,.footer-editorial){padding-block:36px calc(120px + env(safe-area-inset-bottom,0px))}
+ body :is(#x,.footer-editorial) .footer-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start}
+ body :is(#x,.footer-editorial) .footer-top{display:contents}
+ body :is(#x,.footer-editorial) :is(.footer-brand,.footer-contact,.footer-address,.footer-nav,.footer-policy,.footer-follow,.footer-bottom){grid-area:auto;order:0;width:auto;max-width:none;min-width:0;margin:0;padding:26px 0;border:0;text-align:right;justify-self:stretch;align-self:stretch}
+ body :is(#x,.footer-editorial) :is(.footer-brand,.footer-contact,.footer-address,.footer-follow,.footer-bottom){grid-column:1/-1}
+ body :is(#x,.footer-editorial) :is(.footer-contact,.footer-address,.footer-nav,.footer-policy){border-top:1px solid #d8e2e8}
+
+ body :is(#x,.footer-editorial) .footer-brand{order:1;display:block;padding:0 0 26px}
+ body :is(#x,.footer-editorial) .footer-brand>a{display:block!important;width:max-content;min-height:0;margin:0;padding:0;background:none}
+ body :is(#x,.footer-editorial) .footer-brand img{display:block;width:170px;height:auto;margin:0;object-fit:contain}
+ body :is(#x,.footer-editorial) .footer-contact{order:2}
+ body :is(#x,.footer-editorial) .footer-address{order:3}
+ body :is(#x,.footer-editorial) .footer-nav{order:4}
+ body :is(#x,.footer-editorial) .footer-policy{order:5}
+ body :is(#x,.footer-editorial) .footer-follow{order:6}
+ body :is(#x,.footer-editorial) .footer-bottom{order:7}
+
+ body :is(#x,.footer-editorial) :is(.footer-contact,.footer-address,.footer-policy,.footer-follow)>h2,
+ body :is(#x,.footer-editorial) .footer-nav::before{content:none;display:block;width:auto;margin:0 0 10px;padding:0;font-size:17px!important;font-weight:700;line-height:1.5;letter-spacing:0;text-align:right;color:#192832}
+ body :is(#x,.footer-editorial) .footer-nav::before{content:"ניווט"}
+
+ /* rows of one height, icons in one column */
+ body :is(#x,.footer-editorial) :is(.footer-contact,.footer-policy,.footer-nav){display:flex;flex-direction:column;align-items:flex-start;gap:0}
+ body :is(#x,.footer-editorial) :is(.footer-contact,.footer-policy,.footer-nav)>:is(a,button){display:flex;align-items:center;justify-content:flex-start;gap:12px;width:auto;min-height:44px;margin:0;padding:0;font-size:16px!important;font-weight:400;line-height:1.5;text-align:right;color:#192832}
+ body :is(#x,.footer-editorial) .footer-contact>a :is(span,bdi){font-size:16px!important}
+ body :is(#x,.footer-editorial) .footer-contact>a[data-phone]{order:1}
+ body :is(#x,.footer-editorial) .footer-contact>a[data-whatsapp]{order:2}
+ body :is(#x,.footer-editorial) .footer-contact>a:not([data-phone],[data-whatsapp]){order:3}
+ body :is(#x,.footer-editorial) :is(.footer-contact>a,.footer-address>p,.footer-hours-group) .icon{position:static;flex:none;width:20px;height:20px;margin:0}
+
+ body :is(#x,.footer-editorial) .footer-address>p{display:flex;align-items:center;gap:12px;width:max-content;min-height:44px;margin:0;padding:0}
+ body :is(#x,.footer-editorial) .footer-address :is(p,span,dt,dd,bdi){font-size:16px!important}
+ body :is(#x,.footer-editorial) .footer-hours-group{display:flex;align-items:flex-start;gap:12px;margin:0;padding:9px 0 0}
+ body :is(#x,.footer-editorial) .footer-hours-group>.icon{margin-top:3px}
+ body :is(#x,.footer-editorial) .footer-hours{display:grid;gap:6px;width:auto;margin:0;padding:0}
+ body :is(#x,.footer-editorial) .footer-hours>div{display:grid;grid-template-columns:56px auto;justify-content:start;gap:0;width:auto;margin:0;padding:0;border:0}
+ body :is(#x,.footer-editorial) .footer-hours :is(dt,dd){margin:0;padding:0;text-align:right}
+
+ body :is(#x,.footer-editorial) .footer-follow{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:0;padding:22px 20px 20px;border-radius:8px}
+ body :is(#x,.footer-editorial) .footer-follow>h2{margin-bottom:4px;color:#fff}
+ body :is(#x,.footer-editorial) .footer-follow>h2::after{display:none!important}
+ body :is(#x,.footer-editorial) .footer-follow>p{margin:0!important;text-align:right}
+ body :is(#x,.footer-editorial) .footer-follow .social-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:none;margin:18px 0 0;padding:0}
+ body :is(#x,.footer-editorial) .footer-follow .social-labels>a{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;width:auto;min-width:0;min-height:52px;margin:0;padding:8px;border-radius:6px;background:#ffffff14;font-size:15px!important}
+ body :is(#x,.footer-editorial) .footer-follow .social-labels>a>span:last-child{font-size:15px!important}
+ body :is(#x,.footer-editorial) .footer-bottom{display:block;padding:20px 0}
+ body :is(#x,.footer-editorial) .footer-bottom p{margin:0;font-size:14px!important;text-align:right}
+}
+/* narrow phones: the word אינסטגרם keeps its distance from the edge */
+@media(max-width:360px){body :is(#x,.footer-editorial) .footer-follow .social-labels{gap:8px}body :is(#x,.footer-editorial) .footer-follow{padding-inline:14px}body :is(#x,.footer-editorial) .footer-follow .social-labels>a{gap:8px;padding:8px 6px}}

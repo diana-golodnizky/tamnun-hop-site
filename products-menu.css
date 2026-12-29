@@ -63,13 +63,20 @@ body #top :is(#x,.pm){--e:cubic-bezier(.22,.8,.24,1);--pad:var(--landing-edge);t
 }
 
 @media(max-width:1100px){
- body #top :is(#x,.pm){height:calc(100dvh - 70px);max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 32px}
+ /* a list opens inside the frame of the menu itself: same place, size and shape, only the content changes.
+    --frame is the height of the main list, kept by products-menu.js */
+ body #top :is(#x,.pm){top:calc(100% + 16px);inset-inline:var(--landing-edge);height:var(--frame,auto);max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain;padding:0 20px 16px;border-radius:8px;box-shadow:none;animation:none}
+ /* measured from the same box on every page, so the menu and its lists always share their edges */
+ body #top .header-inner{position:relative}
+ body #top .header-inner #navigation{inset-inline:0}
+ #top :is(#x,.pm)>*,#top.site-header:not(.submenu-open) #navigation>*{animation:pm-content .35s var(--e,ease)}
+ @keyframes pm-content{from{opacity:0;translate:0 8px}}
  #top :is(#x,.pm) :is(.pm-stage,.pm-all,.pm-solo .pm-sub,.pm-arrow){display:none}
- #top :is(#x,.pm) .mega-back{display:flex;align-items:center;gap:10px;min-height:48px;padding:0;font-size:16px}
+ #top :is(#x,.pm) .mega-back{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:14px 0 6px;background:#fff;font-size:16px}
  #top :is(#x,.pm) .pm-item{display:flex;flex-direction:column}
  #top :is(#x,.pm) .pm-item+.pm-item{border-top:1px solid #d8e2e8}
  #top :is(#x,.pm) .pm-row{order:-1;cursor:pointer}
- #top :is(#x,.pm) .pm-cat{flex:1;font-size:21px;font-weight:400;line-height:1.35;letter-spacing:-.02em;padding-block:15px;color:#192832}
+ #top :is(#x,.pm) .pm-cat{flex:1;font-size:min(21px,5.1vw);font-weight:400;line-height:1.35;letter-spacing:-.02em;padding-block:15px;color:#192832}
  #top :is(#x,.pm) .on .pm-cat{font-weight:600}
  #top :is(#x,.pm) .pm-toggle{display:grid;place-items:center;width:44px;height:44px;flex:none}
  #top :is(#x,.pm) .pm-toggle svg{width:24px;height:24px;transition:rotate .35s var(--e)}
@@ -85,9 +92,9 @@ body #top :is(#x,.pm){--e:cubic-bezier(.22,.8,.24,1);--pad:var(--landing-edge);t
  #top :is(#x,.pm) .pm-sub .pm-model a{padding-inline-start:18px;font-size:17px;padding-block:0 12px;color:#465d6a}
  #top :is(#x,.pm) .pm-more a{color:#087e9f;font-weight:600}
  /* projects and more information: one link per row, with its photo */
- #top :is(#x,.pm-flat) .pm-row{gap:16px;min-height:88px}
+ #top :is(#x,.pm-flat) .pm-row{gap:14px;min-height:80px}
  #top :is(#x,.pm-flat) .pm-cat{padding-block:12px}
- #top :is(#x,.pm-flat) .pm-thumb{width:92px;height:64px;flex:none;object-fit:cover;border-radius:6px}
+ #top :is(#x,.pm-flat) .pm-thumb{width:clamp(60px,18vw,92px);height:56px;flex:none;object-fit:cover;border-radius:6px}
  #top :is(#x,.pm-flat) .pm-name{flex:1}
  #top :is(#x,.pm-flat) .pm-item .pm-row .pm-arrow{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:5px;background:#30b4e8;color:#192832}
  #top :is(#x,.pm-flat) .pm-arrow svg{width:18px;height:18px;stroke-width:1.8}
@@ -95,25 +102,30 @@ body #top :is(#x,.pm){--e:cubic-bezier(.22,.8,.24,1);--pad:var(--landing-edge);t
 @media(min-width:601px) and (max-width:1100px){#top :is(#x,.pm) .on .pm-photo{height:300px}}
 @media(prefers-reduced-motion:reduce){body #top :is(#x,.pm),#top :is(#x,.pm) *{animation:none!important;transition:none!important}}
 
-/* The menu button: three lines, which cross into an X when it is open */
-#top .menu-toggle{--g:5.5px;gap:calc(var(--g)*2)!important}
-#top .menu-toggle::before{content:"";position:absolute;top:50%;left:50%;width:24px;height:1.5px;margin:-.75px 0 0 -12px;background:currentColor;transition:opacity .2s,scale .2s}
-body.hero-on-stage:not(.navigation-open) #top .menu-toggle::before{background:#fff}
+/* The menu button: three lines, which cross into an X when it is open. Whole pixels only: a 1.5px line
+   is rounded by its place on the screen, so one of the three came out thinner than the others.
+   Lines 8px apart also land alike on Android screens of 2.625 and 2.75. */
+#top .menu-toggle :is(#x,span),#top .menu-toggle::before{content:"";position:absolute;top:21px;left:50%;width:24px;height:0;margin:0 0 0 -12px;border-top:2px solid currentColor;background:none;transition:transform .2s,opacity .2s,scale .2s}
+#top .menu-toggle :is(#x,span:first-child){top:13px}
+#top .menu-toggle :is(#x,span:last-child){top:29px}
+body.hero-on-stage:not(.navigation-open) #top .menu-toggle{color:#fff}
+body.hero-on-stage:not(.navigation-open) #top .menu-toggle>span{background:none}
 #top .menu-toggle[aria-expanded=true]::before{opacity:0;scale:0 1}
-#top .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(calc(var(--g) + .75px)) rotate(45deg)}
-#top .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(calc(var(--g)*-1 - .75px)) rotate(-45deg)}
-@media(prefers-reduced-motion:reduce){#top .menu-toggle::before{transition:none}}
+#top .menu-toggle[aria-expanded=true] :is(#x,span:first-child){transform:translateY(8px) rotate(45deg)}
+#top .menu-toggle[aria-expanded=true] :is(#x,span:last-child){transform:translateY(-8px) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){#top .menu-toggle :is(#x,span),#top .menu-toggle::before{transition:none}}
 
-/* On phones the menu's arrows are the site's own: a dark arrow on a small blue square. It points left where a list opens
-   beside the menu, down where the models open under their category, and right on the way back. */
+/* On phones, the arrows that move inside the menu are the light version of the site's arrow square: a blue arrow on a
+   pale ground. Left opens a list, down opens the models under their category, right goes back. The solid blue square
+   stays for the rows that lead to a page. */
 @media(max-width:1100px){
- body #top{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23192832' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5m6-6-6 6 6 6'/%3E%3C/svg%3E")}
- body #top .nav-trigger .nav-chevron,#top :is(#x,.pm) .pm-toggle::before,#top :is(#x,.pm) .mega-back>span{content:"";display:block;flex:none;width:32px;height:32px;border:0;border-radius:6px;background:#30b4e8 var(--arrow) center/20px no-repeat;transition:background-color .2s,rotate .35s cubic-bezier(.22,.8,.24,1)}
+ body #top{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23087e9f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5m6-6-6 6 6 6'/%3E%3C/svg%3E")}
+ body #top .nav-trigger .nav-chevron,#top :is(#x,.pm) .pm-toggle::before,#top :is(#x,.pm) .mega-back>span{content:"";display:block;flex:none;width:32px;height:32px;border:0;border-radius:6px;background:#e3f4fc var(--arrow) center/20px no-repeat;transition:background-color .2s,rotate .35s cubic-bezier(.22,.8,.24,1)}
  body #top .nav-trigger .nav-chevron svg,#top :is(#x,.pm) .pm-toggle svg{display:none}
  #top :is(#x,.pm) .mega-back>span{font-size:0;rotate:180deg}
  #top :is(#x,.pm) .pm-toggle{position:relative}
  #top :is(#x,.pm) .pm-toggle::before{position:absolute;inset:6px auto auto 0;rotate:-90deg}
  #top :is(#x,.pm) .on .pm-toggle::before{rotate:90deg}
  #top :is(#x,.pm) .mega-back{gap:12px}
- body #top :is(.nav-trigger,.mega-back,.pm-toggle):active :is(.nav-chevron,span),#top :is(#x,.pm) .pm-toggle:active::before{background-color:#68cbef}
+ body #top :is(.nav-trigger,.mega-back,.pm-toggle):active :is(.nav-chevron,span),#top :is(#x,.pm) .pm-toggle:active::before{background-color:#c4e9f9}
 }
