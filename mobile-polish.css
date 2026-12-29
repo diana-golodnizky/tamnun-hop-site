@@ -1,15 +1,5 @@
 /* Phones only. Loaded last on the home page and the inner pages; nothing here reaches the desktop layout. */
 
-/* Footer: both headings on one line, so the two columns start level; links in even rows */
-@media(max-width:650px){
- body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-top>:is(.footer-address,.footer-contact,.footer-policy)>h2{font-size:clamp(15px,4.1vw,17px)!important;white-space:nowrap}
- body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-nav{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;justify-items:center;column-gap:44px;row-gap:0}
- body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact>a .icon{flex:none;width:17px;height:17px}
- body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact>a{gap:12px;align-items:center}
- body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact>.footer-email .icon{margin-top:0}
- body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact>.footer-email{align-items:center}
-}
-
 /* Home: consent comes after the fields it refers to */
 @media(max-width:760px){
  body #main #quick-contact .hero-enquiry-heading{display:contents}
