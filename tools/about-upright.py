@@ -4,18 +4,18 @@ import sys,subprocess,os,cv2,numpy as np
 SRC,OUT=sys.argv[1:3];W,H=810,1080
 # clip: [(picture, zoom, centre x 0-1, top 0-1)], top fill, bottom fill
 P={
-'A':[(0,.60,.47,.09),(60,.60,.45,.09),(120,.56,.50,.10)],
-'K':[(0,.56,.50,.10),(24,.62,.49,.09),(56,1,.47,0),(100,1,.46,0),(122,.315,.505,.28),(144,.315,.505,.28)],
-'C':[(0,.315,.49,.28),(8,.315,.49,.28),(44,1,.5,0),(130,1,.5,0),(160,.64,.5,.36),(168,.64,.5,.36)],
-'D':[(0,.64,.5,.36),(30,.9,.48,.1),(44,1,.47,0),(114,1,.41,0),(144,.76,.40,.24)],
-'E':[(0,.76,.40,.24),(120,.76,.385,.24)],
-'F':[(0,.76,.385,.24),(26,1,.42,0),(48,1,.5,0),(143,1,.5,0)],
+'A':[(0,.46,.555,.13),(60,.46,.50,.13),(120,.46,.38,.13)],
+'K':[(0,.46,.38,.13),(24,.52,.42,.11),(56,1,.47,0),(100,1,.46,0),(122,.288,.505,.30),(144,.288,.505,.30)],
+'C':[(0,.288,.495,.30),(8,.288,.495,.30),(44,1,.5,0),(130,1,.5,0),(160,.58,.5,.42),(168,.58,.5,.42)],
+'D':[(0,.58,.5,.42),(30,.9,.48,.1),(44,1,.47,0),(114,1,.41,0),(144,.58,.34,.38)],
+'E':[(0,.58,.34,.38),(120,.58,.34,.38)],
+'F':[(0,.58,.34,.38),(26,1,.42,0),(48,1,.5,0),(143,1,.5,0)],
 'J':[(0,1,.5,0),(28,1,.5,0)],
 'S':[(0,1,.5,0),(143,1,.5,0)],
 'X':[(0,1,.5,0),(24,.85,.42,.15),(72,.8,.42,.2)],
 'Y':[(0,.8,.42,.2),(50,.9,.47,.1),(84,1,.47,0),(143,1,.45,0)],
-'W':[(0,1,.45,0),(70,1,.655,0),(96,1,.655,0),(150,1,.5,0),(180,1,.5,0)]}
-FILL={'A':'sw','K':'sr','C':'br','D':'bm','E':'wm','F':'wm'}
+'W':[(0,1,.45,0),(70,.9,.70,0),(96,.9,.70,0),(150,1,.5,0),(180,1,.5,0)]}
+FILL={'A':'sw','K':'sr','C':'br','D':'bm','E':'wm','F':'wm','W':'sm'}
 def fill(name,f):
     if name=='K' and f<60:return 'sw'
     if name=='C' and f<60:return 'sr'
@@ -23,19 +23,39 @@ def fill(name,f):
     return FILL.get(name,'ss')
 # the stone wall as a plane: four courses of 200 by 400, corners in film pixels
 M=cv2.getPerspectiveTransform(np.float32([[0,0],[400,0],[400,800],[0,800]]),np.float32([[1405,153],[1843,110],[1843,996],[1405,929]]))
-UP=M@np.array([[1,0,0],[0,1,200],[0,0,1]],float)@np.linalg.inv(M)
-def courses(img,n):
-    """n film lines of wall above the picture: each course repeats the one below it, along the wall's own perspective"""
-    h,w=img.shape[:2];k=w/1920;Q=np.diag([k,k,1.]);big=cv2.copyMakeBorder(img,n,0,0,0,cv2.BORDER_REPLICATE);T=np.array([[1,0,0],[0,1,n],[0,0,1]],float)
-    m=T@Q@UP@np.linalg.inv(Q)@np.linalg.inv(T)
-    for i in range(4):
-        w2=cv2.warpPerspective(big,m,(w,h+n),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
-        a=np.zeros((h+n,1,1),np.float32);a[:n]=1;a[n:n+10]=np.linspace(1,0,10)[:,None,None];big=(big*(1-a)+w2*a)
-    # left of the wall stands the glass door: it simply runs on upwards
-    lum=cv2.GaussianBlur(img[:8].mean(0).mean(1)[None].astype(np.float32),(0,0),6)[0];edge=int(np.argmax(lum>165))
-    if 40<edge<w*.3:
-        a=np.clip((edge-np.arange(w))/6+.5,0,1).astype(np.float32)[None,:,None];big[:n]=big[:n]*(1-a)+cv2.GaussianBlur(img[:12].mean(0)[None].astype(np.float32),(0,0),sigmaX=2,sigmaY=.1)*a
-    return big[:n]
+# Above the picture the wall goes on in courses of one height, all parallel to its top joint, so that carved lines lie on them
+# as they do on wide screens. The joints between the stones stand where no word crosses them (film pixels, per course from below).
+COURSE=168;JOINT=[[1290],[672,1450],[420,1330],[715,1500],[480,1130],[800,1500],[500,1200]]
+def line(x,y):
+    """height, in film pixels, of the wall's joint at plane height y, at film column x"""
+    a,b=(cv2.perspectiveTransform(np.float32([[[u,y]]]),M)[0,0] for u in(0,400));return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])
+def plate():
+    v=cv2.VideoCapture(f'{SRC}/l-E.mp4');_,img=v.read();img=cv2.resize(img,(1920,1080),interpolation=cv2.INTER_AREA)
+    U0,UW=-1900,2500;R=cv2.warpPerspective(img,np.array([[1,0,-U0],[0,1,0],[0,0,1]],float)@np.linalg.inv(M),(UW,400),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    joint=[R[:200,-U0-12:-U0+12].copy(),R[200:,200-U0-12:200-U0+12].copy()];C=R.copy()
+    for r in(0,1): # the upright joints of the two courses are covered with the stone beside them
+        for u in((-1510,-1142,-768,-383,0,400),(-1700,-1335,-960,-580,-197,198))[r]:
+            c=u-U0
+            if 60<c<UW-60:
+                a=np.clip(np.minimum(np.arange(44),np.arange(44)[::-1])/10,0,1)[None,:,None];q=slice(200*r,200*r+200);C[q,c-22:c+22]=C[q,c-22:c+22]*(1-a)+R[q,c+24:c+68]*a
+    X=np.arange(1920,dtype=np.float32);top=line(X,0);up=1000;Y=np.arange(-up,300,dtype=np.float32)[:,None]
+    k=(top[None]-Y)/COURSE;i=np.floor(k).astype(int);u=np.float32([cv2.perspectiveTransform(np.float32([[[x,t]]]),np.linalg.inv(M))[0,0,0] for x,t in zip(X,top)])
+    u=np.where(X<350,2*u[350]-u,u) # behind the door frame there is no stone to copy: the stone beside it, mirrored
+    r=np.clip(i,0,99)%2;my=(1-(k-i))*199+200*r;E=cv2.remap(C,np.repeat((u-U0)[None],len(Y),0).astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    for n,xs in enumerate(JOINT):
+        for x in xs:
+            for d in range(-7,8):
+                m=i[:,x+d]==n;v=np.clip(((1-(k-i))*199)[m,x+d].astype(int),0,199);a=min(1,(8-abs(d))/3);src=joint[n%2][v,12+d];E[m,x+d]=E[m,x+d]*(1-a)+src*a
+    # the balcony door, left of column 343, keeps its frame; the stone over it is lit like the rest
+    low=np.where(X<343,64-(X-200)*.19,top);return E,np.clip((low[None]-Y)/np.where(X<343,3,8)[None],0,1)[...,None],up
+PLATE=None
+def wall(img,n):
+    """n film lines of wall above the picture, and the picture with its own top course replaced"""
+    global PLATE
+    if PLATE is None:PLATE=plate()
+    E,a,up=PLATE;h,w=img.shape[:2];img=cv2.resize(img,(1920,1080),interpolation=cv2.INTER_AREA).astype(np.float32)
+    big=np.vstack([np.repeat(cv2.GaussianBlur(img[:12].mean(0)[None],(0,0),sigmaX=2,sigmaY=.1),n,0),img]);b=a[up-n:];m=len(b);big[:m]=big[:m]*(1-b)+E[up-n:]*b
+    return big
 WAVE=sum(cv2.GaussianBlur(np.random.default_rng(q).normal(0,1,(H,W)).astype(np.float32),(0,0),sigmaX=sx,sigmaY=sy)*g for q,sx,sy,g in((1,26,1.6,26),(2,60,4,60),(5,9,.9,9)))[:,:,None]
 def at(keys,f):
     for a,b in zip(keys,keys[1:]):
@@ -53,7 +73,10 @@ def wide(row,n):
     return np.repeat(lo,n,0)
 rng=np.random.default_rng(3);GRAIN=cv2.GaussianBlur(rng.normal(0,1,(H,W,1)).astype(np.float32),(0,0),.8)[...,None]*2.2
 def frame(img,name,f):
-    z,cx,top=at(P[name],f);h,w=img.shape[:2];s=H*z/h;tw=round(w*s);th=max(1,round(H*z))
+    z,cx,top=at(P[name],f);t,b=fill(name,f);h,w=img.shape[:2];ext=None
+    if t=='w' and top>0:
+        n=int(np.ceil(top*H/z))+1;big=wall(img,n);k=1-max(0,min(1,(z-.58)/.12)) if name!='E' else 1;ext=big[:n];k=np.maximum(k,np.clip(1-np.arange(h)/(h*.12),0,1))[:,None,None];img=(img*(1-k)+cv2.resize(big[n:],(w,h))*k).astype(np.uint8)
+    s=H*z/h;tw=round(w*s);th=max(1,round(H*z))
     im=cv2.resize(img,(tw,th),interpolation=cv2.INTER_AREA if s<1 else cv2.INTER_CUBIC).astype(np.float32)
     x=round(cx*tw-W/2);x=min(max(x,0),tw-W) if tw>=W else round((tw-W)/2)
     l,r=max(0,-x),max(0,x+W-tw);im=im[:,max(0,x):x+W]
@@ -65,10 +88,10 @@ def frame(img,name,f):
         if r:m[W-r:]=1
         m=cv2.GaussianBlur(m[None],(0,0),6)[0][None,:,None];im=im*(1-m)+soft*m
     y=round(top*H);out=np.zeros((H,W,3),np.float32);y1=min(H,y+th);out[y:y1]=im[:y1-y]
-    t,b=fill(name,f);n=y
+    n=y
     if n>0:
         if t=='w':
-            q=h/th;e=courses(img,int(np.ceil(n*q))+1);e=cv2.resize(e,(tw,round(e.shape[0]/q)),interpolation=cv2.INTER_AREA)
+            e=cv2.resize(ext,(tw,round(len(ext)*z)),interpolation=cv2.INTER_AREA)
             e=e[-n:,max(0,x):max(0,x)+W];out[:n]=cv2.copyMakeBorder(e,0,0,l,max(0,W-l-e.shape[1]),cv2.BORDER_REPLICATE)
         elif t=='b':
             top=im[:max(8,th//9)];sky=(top[...,0]>top[...,2]+38)&(top[...,0]>120);c=np.median(top[sky],0) if sky.sum()>200 else np.array([200,150,95],np.float32)

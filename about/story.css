@@ -138,7 +138,7 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
 
 .btn{font:700 16px/1 var(--mono);letter-spacing:0}
 /* phones and narrow panes: the film fills the screen, the words sit where the picture is calm */
-@media(max-width:760px),(max-aspect-ratio:1/1){
+@media(max-aspect-ratio:1/1){
  :root{--u:1vw}
  #front,#shade i:not(.c){display:none}
  /* one even, light tint while words lie on a busy picture; no gradient */
@@ -173,9 +173,37 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .steps li:not(.on){opacity:.42}.btn.line{background:#080f1699}
  .stone.beat.flat{padding-top:max(84px,10.5vh)}.stone.beat.flat h2{font-size:min(13vw,7vh)}.stone.beat.flat p{margin-top:8px}
  .stone.flat dl{margin-top:16px}.stone.flat dd{font-size:min(13vw,7vh)}
- @media(max-height:700px){.stone.beat.flat{padding-top:76px}.stone.beat.flat h2,.stone.flat dd{font-size:min(11vw,6vh)}.stone.beat.flat p{margin-top:4px;font-size:14px;line-height:1.35}.stone.flat dl{margin-top:8px}.stone.flat dt{font-size:12.5px;line-height:1.3}
-  #air .beat p{font-size:14.5px;line-height:1.45}}
  .plaster.beat.flat{align-items:flex-start;text-align:right;padding-top:24vh}.plaster.beat.flat h2{font-size:min(12vw,7vh)}.plaster.beat.flat p{width:min(56vw,30em)}
- #chapters{bottom:14px;left:12px;transform:none;right:12px;max-width:none}
+ #chapters{bottom:14px;left:12px;transform:none;right:12px;max-width:none;justify-content:space-between;gap:0}
+ #chapters a{font-size:min(3.3vw,15px);padding:9px min(1.75vw,18px)}
+}
+/* upright screens: the same type as on wide screens, right-aligned beside or under its subject, and carved into the walls */
+@media(max-aspect-ratio:1/1){
+ .beat.beat.side{align-items:flex-start;text-align:right;padding-inline:24px}
+ .beat.beat.side p{text-wrap:pretty}
+ #air .side p{font-size:max(min(17px,2.25vh),2.3vw);line-height:1.55}
+ /* 1987: its words above and under the number, which stands between 37% and 53% of the height */
+ .beat.beat.year{justify-content:flex-start;padding:calc(33.4lvh - 9vw) 20px 0}.beat.beat.year p{margin-top:22.6lvh}
+ .hero.beat h1{text-wrap:balance}.top.beat h2.big{white-space:nowrap;font-size:12.2vw}
+ .wall.up.beat{padding:0;text-align:right;align-items:flex-start;color:#3d3831}
+ .wall.up.beat p{max-width:none;margin:0;text-wrap:initial}
+ .stone.up.beat{width:710px;height:672px}
+ .stone.up.beat .l{top:24px;right:0;font-size:99px;margin:0}.stone.up.beat .l+.l{right:335px}
+ .stone.up.beat p{top:192px;right:0;font-size:43px;line-height:56px}
+ .stone.up.beat dl{margin:0}.stone.up.beat dl>div{top:336px;right:0;height:336px;padding:0}.stone.up.beat dl>div+div{right:385px}
+ .stone.up.beat dd{height:168px;font-size:112px;line-height:168px}.stone.up.beat dd small{font-size:42px}
+ .stone.up.beat dt{position:absolute;top:190px;right:0;margin:0;font-size:34px;line-height:44px}
+ .stone.up.beat .locks{font-size:29px}
+ .plaster.up.beat p{font-size:35px;line-height:1.35;margin-top:34px;text-wrap:balance}
+ /* all six names stand still in the sky, none cut by the edge */
+ .logo-strip{width:100%;margin-top:3.2vh}.partner-marquee{overflow:visible}.partner-belt{width:100%;transform:none!important}
+ .partner-grid[aria-hidden]{display:none}.partner-grid{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ .partner-box{margin:0;height:max(56px,8.6vh)}
 }
 @media(prefers-reduced-motion:reduce){.go .boa-icon-window{animation:none}.beat *{transition:none!important}}
+/* a phone lying on its side: headings keep clear of the menu */
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+ .beat.year h2{font-size:3.3vw;white-space:nowrap}
+ .beat.top{padding-top:72px}.beat.top h2.big{font-size:min(7vw,15vh)}
+ .steps.beat{padding-top:44px;padding-bottom:74px}.steps ol{font-size:8vh}
+}
