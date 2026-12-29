@@ -50,3 +50,5 @@
  body #main .hero-statement a{font-size:min(5.7vw,26px);margin-bottom:.2em;white-space:nowrap}
  body #main .hero-film-pause{right:auto;left:4.8%;bottom:30px}
 }
+/* clients: the companies' logos, smaller, with more air in their cells */
+@media(max-width:760px){.pg-logos li{height:96px}.pg-logos img{scale:.7}}
