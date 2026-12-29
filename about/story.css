@@ -140,7 +140,7 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
 /* phones and narrow panes: the film fills the screen, the words sit where the picture is calm */
 @media(max-aspect-ratio:1/1){
  :root{--u:1vw}
- #front,#shade i:not(.c){display:none}
+ #front{display:none}
  /* one even, light tint while words lie on a busy picture; no gradient */
  #shade .c{background:#080f1680}
  /* the tallest the window gets: the picture does not jump when the browser's bars come and go */
@@ -198,13 +198,15 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .stone.up.beat dt{position:absolute;top:190px;right:0;margin:0;font-size:34px;line-height:44px}
  .stone.up.beat .locks{font-size:29px}
  .plaster.up.beat p{font-size:35px;line-height:1.35;margin-top:34px;text-wrap:balance}
- /* the clients stand like 1987: a large heading, the moving names where the number stands, their line under them */
- .beat.beat.top{padding:0}
- .beat.beat.top h2.big{position:absolute;inset:auto 12px calc(100% - 30.5lvh);font-size:min(14.4vw,7.8vh);line-height:.98;white-space:normal;text-wrap:balance;padding-inline:max(0px,50% - 2.9em)}
- .beat.beat.top p{position:absolute;inset:57.5lvh 28px auto;margin:0;font-size:max(min(19px,2.6vh),2.6vw);line-height:1.6}
- .logo-strip{position:absolute;inset:36lvh 0 auto;width:auto;margin:0}.logo-strip:before{display:none}
- .partner-marquee{-webkit-mask-image:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask-image:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000)}
- .partner-box{flex-basis:min(60vw,34vh);height:17lvh;margin-inline:0}
+ /* the clients, arranged as on wide screens: heading and its line in the sky, the city under them, the moving names low over the darkened streets */
+ .beat.beat.top{padding:max(96px,13vh) 0 0}
+ .beat.beat.top h2.big{font-size:12.4vw;white-space:nowrap}
+ .beat.beat.top p{margin-top:1.8vh;font-size:3.6vw;white-space:nowrap}
+ .logo-strip{position:absolute;inset:auto 0 max(140px,17.5vh);width:auto;margin:0}.logo-strip:before{display:block;inset:-110px 0 -150px}
+ .partner-box{flex-basis:30vw;height:20vw;margin-inline:3.6vw}
+ /* the opening words stand a little higher over the scroll button */
+ .hero.beat.beat,#air .side.beat.beat{padding-bottom:calc(132px + max(0px,(100vh - 540px)*.13))}
+ .end.beat.beat{justify-content:center;padding:70px 20px 60px}
 }
 /* a phone lying on its side: headings keep clear of the menu */
 @media(max-height:480px) and (min-aspect-ratio:1/1){
