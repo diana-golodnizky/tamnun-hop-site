@@ -221,6 +221,7 @@ if(viewer){
  const cards=$$('.pg-grid .pg-card'),photo=$('.pg-viewer-photo>img',viewer),thumbs=$('.pg-viewer-thumbs',viewer),name=$('h2',viewer),text=$('.pg-viewer-text p',viewer),count=$('.pg-viewer-side>span',viewer);
  let pool=[],current=0;
  function show(src,alt){
+  turn++;land();
   photo.src=src;photo.alt=alt;
   $$('button',thumbs).forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.src===src)));
   if(!reduce.matches)photo.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
@@ -244,23 +245,56 @@ if(viewer){
   show(photos.includes(first)?first:photos[0],title);
   for(const side of [1,-1])new Image().src=photosOf(pool[(current+side+pool.length)%pool.length])[0];
  }
- function open(card,first){
+ // The card's own picture grows into the window, and shrinks back to its card on closing.
+ const plate=document.createElement('div'),glides='showPopover' in plate;let flight=null,turn=0;
+ plate.className='pg-flight';plate.popover='manual';plate.setAttribute('aria-hidden','true');plate.append(new Image());page.append(plate);
+ const fitted=()=>{
+  const box=photo.getBoundingClientRect(),w=photo.naturalWidth||3,h=photo.naturalHeight||2,k=Math.min(box.width/w,box.height/h);
+  return {left:box.left+(box.width-w*k)/2,top:box.top+(box.height-h*k)/2,width:w*k,height:h*k,radius:0};
+ };
+ const spot=element=>{const box=element.getBoundingClientRect();return {left:box.left,top:box.top,width:box.width,height:box.height,radius:8}};
+ const seen=box=>box.width>0&&box.top<innerHeight-40&&box.top+box.height>40;
+ const frame=({left,top,width,height,radius})=>({left:`${left}px`,top:`${top}px`,width:`${width}px`,height:`${height}px`,borderRadius:`${radius}px`});
+ function land(){flight?.cancel();flight=null;photo.style.visibility='';if(plate.matches(':popover-open'))plate.hidePopover()}
+ function fly(src,from,to,duration){
+  land();plate.classList.toggle('is-home',!viewer.open);plate.firstChild.src=src;plate.showPopover();
+  const now=flight=plate.animate([frame(from),frame(to)],{duration,easing:'cubic-bezier(.6,0,.15,1)',fill:'both'});
+  now.finished.then(()=>{if(flight===now)land()}).catch(()=>{});
+ }
+ async function grow(source){
+  const from=spot(source),src=source.currentSrc||source.src,mine=turn;photo.style.visibility='hidden';
+  // the window's picture must be known before its place is
+  await Promise.race([photo.decode().catch(()=>{}),new Promise(done=>setTimeout(done,400))]);
+  if(mine!==turn||!viewer.open)return;
+  photo.getAnimations().forEach(animation=>animation.cancel());
+  fly(src,from,fitted(),720);photo.style.visibility='hidden';
+ }
+ function shut(){
+  if(!viewer.open)return;
+  turn++;land();const card=pool[current],home=card&&!card.hidden&&$('.pg-card-photo',card),src=photo.currentSrc||photo.src,from=fitted();
+  viewer.close();
+  if(glides&&!reduce.matches&&home){const to=spot(home);if(seen(to))fly(src,from,to,520)}
+ }
+ function open(card,first,source){
   const topic=first?'all':$('.pg-chip[aria-pressed=true]')?.dataset.topic||'all';
   pool=cards.filter(item=>topic==='all'||item.dataset.topic===topic);
+  land();viewer.classList.toggle('is-growing',glides&&!reduce.matches);
   viewer.showModal();viewer.scrollTop=0;fill(pool.indexOf(card),first);
+  if(glides&&!reduce.matches)void grow(source);
  }
  const actionable=(control,run)=>{
   control.setAttribute('role','button');control.tabIndex=0;control.setAttribute('aria-haspopup','dialog');
   control.addEventListener('click',run);
   control.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();run()}});
  };
- cards.forEach(card=>actionable(card,()=>open(card)));
+ cards.forEach(card=>actionable(card,()=>open(card,undefined,$('.pg-card-photo img',card))));
  // The featured project is one of the cards; it opens on its own large photo.
  const feature=$('.pg-feature'),twin=cards.find(card=>$('h3',card).textContent.trim()===$('h2',feature).textContent.trim());
- if(twin)actionable($('.pg-btn',feature),()=>open(twin,$('.pg-hero-photo>img').getAttribute('src')));
+ if(twin)actionable($('.pg-btn',feature),()=>{const large=$('.pg-hero-photo>img');open(twin,large.getAttribute('src'),large)});
  $('[data-next]',viewer).addEventListener('click',()=>fill(current+1));$('[data-prev]',viewer).addEventListener('click',()=>fill(current-1));
  viewer.addEventListener('keydown',event=>{if(event.key==='ArrowLeft')fill(current+1);else if(event.key==='ArrowRight')fill(current-1)});
- viewer.addEventListener('click',event=>{if(event.target===viewer||event.target.closest('[data-close]'))viewer.close()});
+ viewer.addEventListener('click',event=>{if(event.target===viewer||event.target.closest('[data-close]'))shut()});
+ viewer.addEventListener('cancel',event=>{event.preventDefault();shut()});
  let from=null;
  $('.pg-viewer-photo',viewer).addEventListener('touchstart',event=>{from=event.touches.length===1?event.touches[0].clientX:null},{passive:true});
  $('.pg-viewer-photo',viewer).addEventListener('touchend',event=>{if(from===null)return;const move=event.changedTouches[0].clientX-from;from=null;if(Math.abs(move)>45)fill(current+(move>0?1:-1))},{passive:true});

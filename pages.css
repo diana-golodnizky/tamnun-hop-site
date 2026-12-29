@@ -538,6 +538,15 @@ label.pg-chip{cursor:pointer;transition:background-color .45s var(--ease),border
 .pg-page-projects .pg-card:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .pg-viewer{width:min(1240px,calc(100% - 40px));max-height:calc(100dvh - 32px);padding:0;overflow:hidden auto}
 .pg-viewer [hidden]{display:none!important}
+/* The picture on its way between a card and the window */
+.pg-flight{position:fixed;inset:auto;margin:0;padding:0;border:0;overflow:hidden;background:none;pointer-events:none}
+.pg-flight img{display:block;width:100%;height:100%;object-fit:cover}
+.pg-flight.is-home::backdrop{background:#080f16d9;opacity:0;animation:pg-leave .45s ease-out}
+@keyframes pg-leave{from{opacity:1}}
+.pg-viewer.is-growing[open]{animation:pg-fade .45s ease-out}
+.pg-viewer.is-growing[open]::backdrop{animation:pg-fade .5s ease-out}
+.pg-viewer.is-growing[open] .pg-viewer-copy{animation:pg-rise .6s .25s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes pg-fade{from{opacity:0}}
 .pg-viewer-photo{position:relative;height:min(56vh,640px);background:var(--dark)}
 .pg-viewer .pg-viewer-photo>img{display:block;width:100%;height:100%;object-fit:contain}
 .pg-viewer>button[data-close]{z-index:1}

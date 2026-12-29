@@ -2,6 +2,7 @@
 const section=document.querySelector('#engineering,[data-stack]');
 if(section){
  const cards=[...section.querySelectorAll('.commitment-card,.pg-step,.pg-rows li')];
+ const photos=[...section.querySelectorAll('.engineering-media img')];
  const desktop=matchMedia('(min-width:901px) and (min-height:601px)');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let frame=0,near=true;
@@ -10,6 +11,11 @@ if(section){
  if(head)new ResizeObserver(()=>{section.style.setProperty('--stack-head',`${head.offsetHeight}px`);schedule()}).observe(head);
  function update(){
   frame=0;
+  if(photos.length){
+   // the picture follows the step that has come up into view
+   let step=0;cards.forEach((card,index)=>{if(card.getBoundingClientRect().top<innerHeight*.62)step=index});
+   photos.forEach((photo,index)=>photo.classList.toggle('is-on',index<=step));
+  }
   const animate=desktop.matches&&!reduced.matches;
   cards.forEach((card,index)=>{
    const next=cards[index+1];
