@@ -89,3 +89,5 @@ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editori
  body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact .footer-email bdi{font-size:14px!important}
 }
 @media(max-width:374px){body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-top{grid-template-areas:"brand brand" "address address" "contact contact" "policy policy" "social social"}}
+/* Footer address and email are as long as their words, so the hover ground is too */
+body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial :is(.footer-address>p,.footer-contact .footer-email){width:max-content;max-width:100%}
