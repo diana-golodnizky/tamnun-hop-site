@@ -187,7 +187,7 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .beat.beat.year h2{position:absolute;inset:auto 12px calc(100% - 30.5lvh);font-size:min(13.4vw,7.4vh);line-height:.98;white-space:normal;text-wrap:balance;padding-inline:max(0px,50% - 4.4em)}
  .beat.beat.year p{position:absolute;inset:60.5lvh 28px auto;margin:0;font-size:max(min(19px,2.6vh),2.6vw);line-height:1.6}
  .high.beat{padding-top:max(112px,17vh)}
- .hero.beat h1{text-wrap:balance}.top.beat h2.big{white-space:nowrap;font-size:12.2vw}
+ .hero.beat h1{text-wrap:balance}
  .wall.up.beat{padding:0;text-align:right;align-items:flex-start;color:#3d3831}
  .wall.up.beat p{max-width:none;margin:0;text-wrap:initial}
  .stone.up.beat{width:710px;height:672px}
@@ -198,9 +198,13 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .stone.up.beat dt{position:absolute;top:190px;right:0;margin:0;font-size:34px;line-height:44px}
  .stone.up.beat .locks{font-size:29px}
  .plaster.up.beat p{font-size:35px;line-height:1.35;margin-top:34px;text-wrap:balance}
- /* the moving names, low over the city, as on wide screens */
- .logo-strip{position:absolute;inset:auto 0 118px;width:auto;margin:0}.logo-strip:before{display:block;inset:-90px 0 -118px}
- .partner-box{flex-basis:34vw;height:23vw;margin-inline:2.5vw}
+ /* the clients stand like 1987: a large heading, the moving names where the number stands, their line under them */
+ .beat.beat.top{padding:0}
+ .beat.beat.top h2.big{position:absolute;inset:auto 12px calc(100% - 30.5lvh);font-size:min(14.4vw,7.8vh);line-height:.98;white-space:normal;text-wrap:balance;padding-inline:max(0px,50% - 2.9em)}
+ .beat.beat.top p{position:absolute;inset:57.5lvh 28px auto;margin:0;font-size:max(min(19px,2.6vh),2.6vw);line-height:1.6}
+ .logo-strip{position:absolute;inset:36lvh 0 auto;width:auto;margin:0}.logo-strip:before{display:none}
+ .partner-marquee{-webkit-mask-image:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask-image:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000)}
+ .partner-box{flex-basis:min(60vw,34vh);height:17lvh;margin-inline:0}
 }
 /* a phone lying on its side: headings keep clear of the menu */
 @media(max-height:480px) and (min-aspect-ratio:1/1){
