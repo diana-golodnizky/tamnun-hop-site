@@ -1,0 +1,47 @@
+/* Phones only. Loaded last on the home page and the inner pages; nothing here reaches the desktop layout. */
+
+/* Footer: both headings on one line, so the two columns start level; links in even rows */
+@media(max-width:650px){
+ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-top>:is(.footer-address,.footer-contact,.footer-policy)>h2{font-size:clamp(15px,4.1vw,17px)!important;white-space:nowrap}
+ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-nav{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;justify-items:center;column-gap:44px;row-gap:0}
+ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact>a .icon{flex:none;width:17px;height:17px}
+ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact>a{gap:12px;align-items:center}
+ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact>.footer-email .icon{margin-top:0}
+ body .copied-footer-scope .landing-footer-page.design-boa .footer.footer-editorial .footer-contact>.footer-email{align-items:center}
+}
+
+/* Home: consent comes after the fields it refers to */
+@media(max-width:760px){
+ body #main #quick-contact .hero-enquiry-heading{display:contents}
+ body #main #quick-contact .hero-lead-form{order:1}
+ body #main #quick-contact .hero-consent{order:2;margin:0}
+}
+@media(max-width:600px){
+ /* the review pictures are wide and low: less empty card around them, so they read larger */
+ body #main #reviews .testimonial-marquee-card{width:310px;height:176px}
+ body #main #reviews .testimonial-proof{padding:12px}
+ body #main #reviews #testimonial-reel{min-height:0}
+}
+
+/* Inner pages */
+@media(max-width:1000px){
+ /* the line above "more" keeps to the list's own edges */
+ .pg .pg-foot .pg-line{margin-inline:0}
+}
+@media(max-width:640px){
+ .pg .pg-crumb{white-space:normal}
+ .pg .pg-crumb a{margin-inline:-4px}
+ .pg .pg-crumb a:first-child{margin-inline-start:-8px}
+ .pg .pg-crumb span{margin-inline-start:4px}
+ .pg :is(.pg-hero-lead,.pg-top-lead,.pg-feature,.pg-window-copy,.pg-facts,.pg-cards,.pg-place,.pg-ask,.pg-details,.pg-apply-head,.pg-clients) p{text-wrap:pretty}
+ .pg :is(.pg-hero-lead,.pg-top-lead,.pg-feature,.pg-window-copy) p{text-wrap:balance}
+ /* same air above and under each rule */
+ .pg .pg-cards{gap:28px}
+ .pg .pg-cards li{padding-top:22px}
+ /* the picture mark stays clear of a long title */
+ .pg .pg-card.is-wide .pg-empty{padding-top:76px}
+ /* nothing can be dragged on a phone */
+ .pg .pg-field>.pg-drop{padding-inline:16px;gap:14px}
+ .pg .pg-drop .pg-drag{display:none}
+ .pg .pg-drop>[data-file]{min-width:0;overflow-wrap:anywhere}
+}

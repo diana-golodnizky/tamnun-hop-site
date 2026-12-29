@@ -128,3 +128,6 @@ body.design-boa #adir-demo .company-order {
   #adir-demo .demo-steps svg { width: 19px; height: 19px; }
   body.design-boa #adir-demo .company-order { margin: auto; justify-self: center; }
 }
+
+/* phones: the four footer links in two even rows, as on the rest of the site */
+@media(max-width:650px){body.design-boa .footer.footer-editorial .footer-nav{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;justify-items:center;column-gap:44px;row-gap:0}}

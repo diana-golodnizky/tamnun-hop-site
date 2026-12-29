@@ -364,8 +364,8 @@ $$('form.pg-form').forEach(form=>{
  const file=$('input[type=file]',form),drop=$('.pg-drop',form),jobsForm=form.dataset.kind==='jobs';
  const chosen=()=>file?.files?.[0]?.name||'';
  if(file){
-  const label=$('[data-file]',drop),rest=label.textContent;
-  file.addEventListener('change',()=>{label.textContent=chosen()||rest});
+  const label=$('[data-file]',drop),rest=label.innerHTML;
+  file.addEventListener('change',()=>{if(chosen())label.textContent=chosen();else label.innerHTML=rest});
   for(const type of ['dragover','dragenter'])drop.addEventListener(type,event=>{event.preventDefault();drop.classList.add('is-over')});
   drop.addEventListener('dragleave',()=>drop.classList.remove('is-over'));
   drop.addEventListener('drop',event=>{event.preventDefault();drop.classList.remove('is-over');if(event.dataTransfer.files.length){file.files=event.dataTransfer.files;file.dispatchEvent(new Event('change'))}});
