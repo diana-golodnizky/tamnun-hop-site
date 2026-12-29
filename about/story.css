@@ -137,10 +137,16 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
 @media(hover:hover){.btn:hover{background:#68cbef}.btn.line:hover{background:#ffffff33}}
 
 .btn{font:700 16px/1 var(--mono);letter-spacing:0}
-/* phones and narrow panes: the film fills the top, the words sit under it */
+/* phones and narrow panes: the film fills the screen, the words sit where the picture is calm */
 @media(max-width:760px),(max-aspect-ratio:1/1){
  :root{--u:1vw}
- #shade,#front{display:none}
+ #front,#shade i:not(.c){display:none}
+ /* one even, light tint while words lie on a busy picture; no gradient */
+ #shade .c{background:#080f1680}
+ /* the tallest the window gets: the picture does not jump when the browser's bars come and go */
+ #film,#shade{height:100lvh}
+ body:before{height:96px;background:linear-gradient(180deg,#080f1680,#080f1600)}
+ body:not(.hero-on-stage):not(.navigation-open) #top{background:none;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
  .behind.beat{z-index:3}
  .beat.beat,.wall.beat.flat{justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 132px;color:var(--paper)}
  .beat h1,.beat h2.big{font-size:min(16.4vw,9vh)}.beat h2{font-size:min(14.4vw,8vh);line-height:.88;margin:0}
@@ -153,10 +159,23 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .top h2.big{font-size:12.6vw}.logo-strip{position:static;width:100vw;margin-top:10px}.logo-strip:before{display:none}
  h2 .l+.l{margin-top:-.33em}
  dl{margin-top:22px;width:100%;column-gap:20px}dl div{padding-top:10px;text-align:right}dt{font-size:16px;margin-top:4px}dd{font-size:15vw}dd small{font-size:5vw}
- .beat.beat p{text-wrap:balance}.top h2.big{text-shadow:0 2px 22px #080f16b3}
+ .beat.beat p{text-wrap:balance}
  /* the closing buttons stand where the scroll button was: it leaves as they come */
  body:has(.end.on) .hint{opacity:0;visibility:hidden}
  .end.beat{padding-bottom:88px}.end h2{margin-bottom:22px}.end h2.big{font-size:12vw}
+ .beat.mid:not(.intro),.steps.beat{justify-content:center;padding-bottom:96px}
+ /* in the sky, over the tower and over the city */
+ .high.beat,.top.beat{justify-content:flex-start;padding-top:max(92px,11.5vh)}
+ /* on the walls themselves, in ink, as on wide screens */
+ .wall.beat.flat{color:#261f19;justify-content:flex-start}
+ .wall.beat.flat :is(h2,p,dt){font-weight:400}
+ .stone.beat.flat :is(p,dt){text-shadow:0 0 5px #dcd8d0,0 0 5px #dcd8d0}
+ .steps li:not(.on){opacity:.42}.btn.line{background:#080f1699}
+ .stone.beat.flat{padding-top:max(84px,10.5vh)}.stone.beat.flat h2{font-size:min(13vw,7vh)}.stone.beat.flat p{margin-top:8px}
+ .stone.flat dl{margin-top:16px}.stone.flat dd{font-size:min(13vw,7vh)}
+ @media(max-height:700px){.stone.beat.flat{padding-top:76px}.stone.beat.flat h2,.stone.flat dd{font-size:min(11vw,6vh)}.stone.beat.flat p{margin-top:4px;font-size:14px;line-height:1.35}.stone.flat dl{margin-top:8px}.stone.flat dt{font-size:12.5px;line-height:1.3}
+  #air .beat p{font-size:14.5px;line-height:1.45}}
+ .plaster.beat.flat{align-items:flex-start;text-align:right;padding-top:24vh}.plaster.beat.flat h2{font-size:min(12vw,7vh)}.plaster.beat.flat p{width:min(56vw,30em)}
  #chapters{bottom:14px;left:12px;transform:none;right:12px;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){.go .boa-icon-window{animation:none}.beat *{transition:none!important}}

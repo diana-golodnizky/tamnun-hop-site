@@ -94,3 +94,12 @@ body #top :is(#x,.pm){--e:cubic-bezier(.22,.8,.24,1);--pad:var(--landing-edge);t
 }
 @media(min-width:601px) and (max-width:1100px){#top :is(#x,.pm) .on .pm-photo{height:300px}}
 @media(prefers-reduced-motion:reduce){body #top :is(#x,.pm),#top :is(#x,.pm) *{animation:none!important;transition:none!important}}
+
+/* The menu button: three lines, which cross into an X when it is open */
+#top .menu-toggle{--g:5.5px;gap:calc(var(--g)*2)!important}
+#top .menu-toggle::before{content:"";position:absolute;top:50%;left:50%;width:24px;height:1.5px;margin:-.75px 0 0 -12px;background:currentColor;transition:opacity .2s,scale .2s}
+body.hero-on-stage:not(.navigation-open) #top .menu-toggle::before{background:#fff}
+#top .menu-toggle[aria-expanded=true]::before{opacity:0;scale:0 1}
+#top .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(calc(var(--g) + .75px)) rotate(45deg)}
+#top .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(calc(var(--g)*-1 - .75px)) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){#top .menu-toggle::before{transition:none}}

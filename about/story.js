@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t, span=(x,a,b)=>clamp((x-a)/(b-a)), out=t=>1-Math.pow(1-t,3);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const narrow=()=>innerWidth<=760||innerWidth/innerHeight<=1;
+const upright=()=>innerWidth/innerHeight<=1, narrow=()=>innerWidth<=760||upright();
 const secs=$$('main>section'), nav=$$('#chapters a'), steps=$$('.steps li'), shades=$$('#shade i');
 const beats=$$('.beat').map(e=>({e,i:secs.indexOf(e.closest('section')),r:e.dataset.r.split(',').map(Number),wall:e.dataset.wall,behind:e.classList.contains('behind')}));
 
@@ -72,10 +72,9 @@ async function loadAll(){let left=clips.slice();
 
 // ---------- drawing ----------
 let W=0,H=0,D=1;
-function size(){D=Math.min(devicePixelRatio||1,narrow()?2:1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);shown=-1;for(const b of beats)if(b.wall)b.e.classList.toggle('flat',narrow())}
+function size(){D=Math.min(devicePixelRatio||1,narrow()?2:1.5);W=innerWidth;H=narrow()?cv.clientHeight||innerHeight:innerHeight;const w=Math.round(W*D),h=Math.round(H*D);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}shown=-1;for(const b of beats)if(b.wall)b.e.classList.toggle('flat',narrow())}
 addEventListener('resize',size);size();
-// on phones the picture fills the top 64%; this says which part of the wide frame to centre there, per chapter
-const FOCUS=[.42,.5,.4,.38,.5,.42,.5,.5], ZOOM=[1,.47,1,1.05,1,1.1,1.1,1.05];
+// Phones have a film of their own, upright and framed around its subjects (tools/about-upright.py): it covers the screen.
 // wide screens: [chapter, zoom, move right, move down] makes room for the words
 const CAM=[[0,1.13,0,-.06],[.14,1.13,0,-.06],[.4,1.025,0,0],[2.2,1.025,0,0],[2.46,1.15,-.12,0],[2.84,1.15,-.12,0],[3.1,1.025,0,0],[8,1.025,0,0]];
 // 1987: while its words are on screen the camera stands back, so the whole number fits between them in any window
@@ -92,11 +91,7 @@ function beyond(p,w,h,cw,chh){
 function creep(p){const t=span(p,.8,1);return .03*p*(1-t*t*(3-2*t))}
 function paint(p,ch,push){
   const w=p.width||p.videoWidth||p.naturalWidth,h=p.height||p.videoHeight||p.naturalHeight,cw=cv.width,chh=cv.height;
-  if(narrow()){const box=chh*.64,i=Math.floor(ch),k=clamp((ch-i-.75)/.25),z=mix(ZOOM[i],ZOOM[Math.min(7,i+1)],k),fx=mix(FOCUS[i],FOCUS[Math.min(7,i+1)],k);
-    let s=Math.max(box/h*z,cw/w);const hh=Math.min(h*s,box*1.1),y=(box-h*s)/2;
-    rect=null;g.fillStyle='#080f16';g.fillRect(0,0,cw,chh);const x=clamp(cw/2-w*s*fx,cw-w*s,0);g.save();g.beginPath();g.rect(0,0,cw,box);g.clip();g.drawImage(p,x,y,w*s,h*s);g.restore();
-    const top=Math.max(0,y),bot=Math.min(box,y+h*s),f=(bot-top)*.3,a=g.createLinearGradient(0,bot-f,0,bot+1);a.addColorStop(0,'#080f1600');a.addColorStop(1,'#080f16');g.fillStyle=a;g.fillRect(0,bot-f,cw,f+2);
-    if(top>0){const t=g.createLinearGradient(0,top-1,0,top+f*.6);t.addColorStop(0,'#080f16');t.addColorStop(1,'#080f1600');g.fillStyle=t;g.fillRect(0,top-1,cw,f*.6+2)}
+  if(narrow()){const s=Math.max(cw/w,chh/h);rect=null;g.drawImage(p,(cw-w*s)/2,(chh-h*s)/2,w*s,h*s)
   }else{let i=0;while(i<CAM.length-2&&ch>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=span(ch,a[0],b[0]),e=k*k*(3-2*k),back=stepBack(ch),over=Math.max(cw/w,chh/h)*(mix(a[1],b[1],e)+push),
       // no further sideways than the picture reaches, so that the move ends softly in every window
       side=c=>Math.max(c[2],-(w*Math.max(cw/w,chh/h)*c[1]/cw-1)/2),
@@ -183,7 +178,7 @@ function words(ch){
   shades.forEach((s,k)=>{let v=0;for(const b of beats)if(b!==beats[0])v=Math.max(v,b.v*SHADE[b.i][k]*(b===beats[1]&&k===0?0:1));s.style.opacity=v});
   const e=span(p,.44,.8);if(i===3)$('#deg').textContent=LOCKS.findLast(a=>DEG(frameAt(ch))>=a-3)+'°';
   if(i===4){const m=clamp(Math.floor(span(p,.52,.85)*5),0,4);steps.forEach((l,k)=>l.classList.toggle('on',k===m))}
-  const c=Math.min(i,6);document.body.classList.toggle('hero-on-stage',narrow()||!(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
+  const c=Math.min(i,6);document.body.classList.toggle('hero-on-stage',narrow()?!(i===3&&p>.24||i===4&&p<.1):!(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
   if(c!==on){on=c;nav.forEach((a,k)=>a.classList.toggle('on',k===c));const n=$('#chapters'),a=nav[c];n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
 }
 // from the opening message to the first title, and from there on a little over one screen at a time
@@ -206,12 +201,16 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1
   if(!pic&&!clip.data&&!clip.video&&clip.img?.complete&&clip.img.naturalWidth){const n=clips[clips.indexOf(clip)+1];pic=(f-clip.from)/clip.n>.6&&n?.img.complete&&n.img.naturalWidth?n.img:clip.img}
   if(pic){const push=still?0:creep(cur%1);paint(pic,c,push);if(beats[0].v>.004)soften(beats[0].v);front(pic,seen);close(pic,beats.find(b=>b.wall==='E').v);for(const b of beats)if(b.wall&&b.seen)lay(b,seen);self.__film={f,exact:pics.has(f),pics:pics.size,rect}}
 }
-(async()=>{
-  const all=await(await fetch('film.json?v=11')).json(),list=all[narrow()||Math.min(screen.width,screen.height)<600?'s':'l'];let from=0;
+let films=null,playing='';
+const kind=()=>upright()?'v':narrow()||Math.min(screen.width,screen.height)<600?'s':'l';
+function open(){ // also when the phone is turned: the upright and the wide film hold the same moments, picture for picture
+  const list=films[playing=kind()];let from=0;for(const p of pics.values())p.close();pics.clear();tried.clear();try{dec?.close()}catch(e){}dec=null;
   clips=list.map(c=>{const o={...c,name:c.file[2],n:c.at.length,from,desc:Uint8Array.from(atob(c.head),x=>x.charCodeAt(0)),img:new Image()};from+=o.n;return o});
   build();want=Math.round(frameAt(cur));const first=clipAt(want);first.img.src='./'+first.poster;total=from;
   first.img.decode?.().catch(()=>{}).finally(()=>{for(const c of clips)c.img.src||='./'+c.poster});
   loadAll();
-})().catch(e=>console.error('film',e.message));
+}
+addEventListener('resize',()=>{if(films&&(playing==='v')!==upright())open()});
+(async()=>{films=await(await fetch('film.json?v=12')).json();open()})().catch(e=>console.error('film',e.message));
 requestAnimationFrame(tick);
 }
