@@ -183,7 +183,7 @@ function words(ch){
     if(!b.wall||narrow()&&!upright())b.e.style.transform=`scale(${(push*(1-o*.1)).toFixed(4)})`}
   $('#about').style.opacity=1-span(ch,.005,.035);$('#veil').style.opacity=beats[0].v;
   document.body.classList.toggle('moved',ch>.05);document.body.classList.toggle('ended',i===7&&p>.96);
-  shades.forEach((s,k)=>{let v=0;for(const b of beats)if(b!==beats[0])v=Math.max(v,b.v*SHADE[b.i][k]*(b===beats[1]&&k===0?0:1));s.style.opacity=v});
+  shades.forEach((s,k)=>{let v=0;for(const b of beats)if(b!==beats[0])v=Math.max(v,b.v*(k===3&&b.i===5&&upright()?.9:SHADE[b.i][k])*(b===beats[1]&&k===0?0:1));s.style.opacity=v});
   const e=span(p,.44,.8);if(i===3)$('#deg').textContent=LOCKS.findLast(a=>DEG(frameAt(ch))>=a-3)+'°';
   if(i===4){const m=clamp(Math.floor(span(p,.52,.85)*5),0,4);steps.forEach((l,k)=>l.classList.toggle('on',k===m))}
   const c=Math.min(i,6);document.body.classList.toggle('hero-on-stage',narrow()?!(i===3&&p>.24||i===4&&p<.1):!(LIGHT[i]===1&&p>.2||i===4&&p<.08||i===7&&p<.1));document.body.classList.toggle('over',i===7&&p>.35);
@@ -219,6 +219,6 @@ function open(){ // also when the phone is turned: the upright and the wide film
   loadAll();
 }
 addEventListener('resize',()=>{if(films&&(playing==='v')!==upright())open()});
-(async()=>{films=await(await fetch('film.json?v=c097879d')).json();open()})().catch(e=>console.error('film',e.message));
+(async()=>{films=await(await fetch('film.json?v=d069cdcf')).json();open()})().catch(e=>console.error('film',e.message));
 requestAnimationFrame(tick);
 }
