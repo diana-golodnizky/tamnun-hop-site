@@ -374,3 +374,9 @@ body #main #solutions .architecture-detail-actions{margin-top:24px}
  .architecture-category-nav button:nth-child(3n){border-inline-end:0}
  .architecture-category-nav button:nth-child(n+4){border-bottom:0}
 }
+
+/* Evening light on the products (building-light.js): the canvas covers the still image. */
+.architecture-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:700px){
+ .architecture-world.has-light:after{content:'';display:block!important;position:absolute;inset:auto 0 100%;height:150vw;background:rgb(58 80 122/var(--night,0));box-shadow:none;mix-blend-mode:multiply;pointer-events:none}
+}
