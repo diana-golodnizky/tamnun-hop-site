@@ -47,6 +47,8 @@ function startHeroFilm(scene, reducedMotion) {
   const video = scene.querySelector('#hero-video');
   const button = scene.querySelector('.hero-film-pause');
   if (!video || !button) return;
+  // Phones get their own upright cut; preload is off, so the wide film is never fetched there.
+  if (video.dataset.phoneSrc && matchMedia('(max-width: 700px)').matches) video.src = video.dataset.phoneSrc;
   let pausedByUser = Boolean(navigator.connection?.saveData) || reducedMotion.matches;
   let visible = !('IntersectionObserver' in window);
   const showState = () => {
