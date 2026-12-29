@@ -102,5 +102,5 @@ body #main #engineering .engineering-media img.is-on{clip-path:inset(0);scale:1}
 body #main #engineering .engineering-media img[src*="sheet"]{object-position:left center}
 body #main #engineering .commitment-photo[src*="sheet"]{height:auto}
 @media(max-width:1250px){body #main #engineering .engineering-media img[src*="sheet"]{object-position:16% center}}
-/* the whole pergola stays in view */
-body #main #engineering :is(.engineering-media img,.commitment-photo)[src*="hall"]{object-position:46% center}
+/* the stacks of profiles stay in view */
+body #main #engineering :is(.engineering-media img,.commitment-photo)[src*="workshop"]{object-position:68% center}
