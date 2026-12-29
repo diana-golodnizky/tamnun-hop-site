@@ -153,6 +153,9 @@ body:not(.moved) .hint,body.ended .hint{opacity:0;visibility:hidden}
  .top h2.big{font-size:12.6vw}.logo-strip{position:static;width:100vw;margin-top:10px}.logo-strip:before{display:none}
  h2 .l+.l{margin-top:-.33em}
  dl{margin-top:22px;width:100%;column-gap:20px}dl div{padding-top:10px;text-align:right}dt{font-size:16px;margin-top:4px}dd{font-size:15vw}dd small{font-size:5vw}
+ .beat.beat p{text-wrap:balance}.top h2.big{text-shadow:0 2px 22px #080f16b3}
+ /* the closing buttons stand where the scroll button was: it leaves as they come */
+ body:has(.end.on) .hint{opacity:0;visibility:hidden}
  .end.beat{padding-bottom:88px}.end h2{margin-bottom:22px}.end h2.big{font-size:12vw}
  #chapters{bottom:14px;left:12px;transform:none;right:12px;max-width:none}
 }
