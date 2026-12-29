@@ -45,13 +45,18 @@
  .pg .pg-drop .pg-drag{display:none}
  .pg .pg-drop>[data-file]{min-width:0;overflow-wrap:anywhere}
 }
-/* Home hero: no product list on phones, only the headline and one short statement at the foot of the film. */
+/* Home hero on phones: no product list. The film is clear above; headline and statement are one block at its foot,
+   the two big lines set to the full width of the column. */
 @media(max-width:700px){
  body #main .hero-disciplines{display:none}
 }
 @media(max-width:700px) and (min-height:480px){
- body #main .hero-composition{grid-template-rows:auto 1fr;padding-bottom:26px}
- body #main .hero-architectural h1{align-self:start}
- body #main .hero-statement{place-self:end start}
- body #main .hero-film-pause{right:auto;left:4.8%;bottom:26px}
+ body #main .hero-architectural .hero-scene:before{display:none}
+ body #main .hero-architectural .hero-scene:after{background:linear-gradient(180deg,#070e1399,#070e1300 20%,#070e1300 34%,#070e1373 54%,#070e13c7 76%,#070e13e6)}
+ body #main .hero-composition{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;padding-block:92px 28px}
+ body #main .hero-architectural h1{align-self:flex-start;font-size:min(28.8vw,20svh)}
+ body #main .hero-title-lead{font-size:.26em}
+ body #main .hero-statement{place-self:stretch;margin:20px 0 0;padding-top:18px;border-top:1px solid #ffffff47;padding-inline-end:60px;font-size:min(4.1vw,18px);line-height:1.5}
+ body #main .hero-statement a{font-size:min(5.7vw,26px);margin-bottom:.2em;white-space:nowrap}
+ body #main .hero-film-pause{right:auto;left:4.8%;bottom:30px}
 }
