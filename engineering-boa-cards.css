@@ -102,3 +102,5 @@ body #main #engineering .engineering-media img.is-on{clip-path:inset(0);scale:1}
 body #main #engineering .engineering-media img[src*="sheet"]{object-position:left center}
 body #main #engineering .commitment-photo[src*="sheet"]{height:auto}
 @media(max-width:1250px){body #main #engineering .engineering-media img[src*="sheet"]{object-position:16% center}}
+/* keep both the worker and the profiles in view */
+body #main #engineering :is(.engineering-media img,.commitment-photo)[src*="production"]{object-position:92% center}
